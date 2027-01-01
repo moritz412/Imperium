@@ -1,0 +1,2550 @@
+[59] Völkerwanderung {"ep":1,"runde":34,"wahl":["rom","ostrom","hellenen"],"volk":"Oströmisches Reich","orte":26}
+[69] Mittelalter {"ep":2,"jahr":900,"runde":66,"wahl":["ostrom","byzanz","kirchenstaat"],"volk":"Byzantinisches Reich","orte":40}
+[83] Frühe Neuzeit {"ep":3,"jahr":1500,"runde":98,"wahl":["byzanz","italien_staaten"],"volk":"Rhomäerreich","orte":49}
+[104] Vor dem Wechsel {"runde":129,"jahr":1748,"herr":"Theodoros 46","haus":"Laskariden","orte":62,"titel":"Basileus der Rhomäer","aemter":"Großlogothet, Großdomestikos, Didaskalos, Baumeister, Gesandter, Protostrator, Mesazon"}
+[196]   [laden 1] ✕ Du beherrschst den Po Von der Quelle bis zur Mündung fahren die Kähne unter deinem Schutz. Weiter
+      » ✕ | Weiter
+[241] Bild a weit
+[255] Bild a nah
+[271] Bild a hof
+[285] Bild a fam
+[300] Bild a amt
+[314] Bild a stadt
+[329] Bild a ort
+[346] Bild a heer
+[360] Bild a reg
+[367]   GOLD Runde 113259 -> 115180
+[395]   [wechsel 1] Das Zeitalter der Frühen Neuzeit endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 30 große Städte 49 → 62 Orte 19 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 16. von 31 1. Aragón 60 Orte 2. Songhai 52 Orte 3. Königreich England 44 Orte 16. Rhomäerreich 62 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[409]   [wechsel 2] 1790 n. Chr. · 34 Jahre später Napoleonisches Zeitalter Massenheere und Nationen bestimmen die Zeit. Revolution und Nation Es drohen Völker, die eigene Staaten wollen, und Generäle, die nach der Krone greifen. Was jetzt hilft Fabriken und Chausseen tragen die Wirtschaft. 6 Runden Schonfrist 18 Einheiten und 109 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Andronikos aus dem Haus der Kantakuzenen folgt auf Theodoros. Wohin entwickelt sich dein Volk? Rhomäerreich Das alte Reich besteht weiter, unter seinem Kaiser. Name und Farbe bleiben. Königreich Italien Italien unter der Trikolore. Alles, was sich geändert hat
+      » Rhomäerreich Das alte Reich besteht weiter, unter  | Königreich Italien Italien unter der Trikolore. | Alles, was sich geändert hat | ✕
+[427]   [wechsel 3] Epochenwechsel · Entscheidung Die Nation erwacht Aus Untertanen werden Bürger. Sie wollen mitreden, und sie sind bereit, für ihr Land zu marschieren. Was bleibt Vermächtnis Blüte der Kultur · Ordnung +0,5 dauerhaft Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Eroberer · Angriff +5 % dauerhaft Das Volk zu den Waffen rufen Angriff +10 % für 40 Runden, Ordnung −1 für 20 Runden Reformen von oben Ordnung +1, Forschung +10 % für 40 Runden Am Alten festhalten Garnison +25 %, Forschung −10 % für 40 Runden
+      » ✕ | Das Volk zu den Waffen rufen Angriff +10 % für 40  | Reformen von oben Ordnung +1, Forschung +10 % für  | Am Alten festhalten Garnison +25 %, Forschung −10 
+[440]   [wechsel 4] Epochenwechsel · Reform Eine Reform für das Rhomäerreich Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 1250 Gold nachholen. Konskription Angriff +8 %, dauerhaft Bürgerliches Gesetzbuch Ordnung +1, dauerhaft Präfekturen Steuern +6 %, dauerhaft
+      » ✕ | Konskription Angriff +8 %, dauerhaft | Bürgerliches Gesetzbuch Ordnung +1, dauerhaft | Präfekturen Steuern +6 %, dauerhaft
+[451]   [wechsel 5] ✕ Sieg: Kultur 1790 n. Chr. · Runde 130 Das Rhomäerreich prägt Kunst, Wissen und Glauben eines ganzen Kontinents. Du kannst weiterspielen, solange du willst. Das Buch des Reiches Rückblick Weiterspielen
+      » ✕ | Das Buch des Reiches | Rückblick | Weiterspielen
+[477] Nach dem Wechsel {
+ "ep": 4,
+ "jahr": 1790,
+ "volk": "Rhomäerreich",
+ "titel": "Basileus der Rhomäer",
+ "staat": "Nationalstaat",
+ "herr": "Andronikos 44",
+ "haus": "Haus der Kantakuzenen",
+ "fam": [],
+ "hof": [
+  "Feldmarschall Nikephoros Laskaris",
+  "Hofgelehrter Romanos Laskaris",
+  "Baumeister Manuel Skleros",
+  "Reichsverweser Leon Maniakes",
+  "Diplomat Bardas Phokas",
+  "Heermeister Ioannes Palaiologos",
+  "Kanzler Andronikos Maniakes"
+ ],
+ "hofN": 7,
+ "hofV": 7,
+ "gov": [
+  "Georgios Bryennios",
+  "Konstantinos Palaiologos",
+  "Bardas Komnenos"
+ ],
+ "govAlt": 3,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Das Zeitalter der Revolutionen: Rhomäerreich – Die Zeit verlangt viel vom Rhomäerreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "ki": [
+  "Sultan von Maghreb Ali, Haus der Hafsiden",
+  "Kaiser von Spanien und Frankreich Étienne, Haus Bonaparte",
+  "Beylerbey von Wolga und Ural Mihrimah, Haus Köprülü",
+  "Imperator von Russland und Balkan Pawel, Haus Golizyn",
+  "König von Deutschland Horatio, Haus Stuart",
+  "König von Preußen Gebhard, Haus der Hohenzollern",
+  "Fürst von Schweden Georg, Haus Holstein-Gottorp",
+  "Fürst von Rumänien Tudor, Haus Sturdza",
+  "König von Persien Konstantine, Haus Dadiani",
+  "Pascha von Levante Zaynab, Haus des Muhammad Ali",
+  "Präsident von Neuspanien Guadalupe, Haus Iturbide",
+  "Präsident von Peru Agustín, Haus La Mar",
+  "Schah von Hindustan Fath Ali, Haus Zand",
+  "Sultanin von Hochland von Simbabwe und Madagaskar Fatima, Haus Yaruba"
+ ]
+}
+[477] PASS Epoche 4 erreicht
+[477] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  5 von 5
+[477] PASS Herrscher bleibt Kaiser  Basileus der Rhomäer
+[477] PASS Herrschername der Zeit  Andronikos 44, Haus der Kantakuzenen
+[477] PASS Hofämter bleiben besetzt  ["Feldmarschall Nikephoros Laskaris","Hofgelehrter Romanos Laskaris","Baumeister Manuel Skleros","Reichsverweser Leon Maniakes","Diplomat Bardas Phokas","Heermeister Ioannes Palaiologos","Kanzler Andronikos Maniakes"]
+[477] PASS Statthalter sind Nachfolger  ["Georgios Bryennios","Konstantinos Palaiologos","Bardas Komnenos"]
+[477] PASS Kein Computerreich mit Haus der Antike  []
+[478] TAFEL rom {
+ "name": "Rom",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Konstantinos Komnenos, Konstantinos Bryennios, Michael Angelos, Nikephoros Palaiologos, Manuel Phokas, Theodoros Komnenos, Theodoros Palaiologos, Nikephoros Komnenos",
+ "herr": "Alexios, Manuel, Leon, Isaak, Manuel, Isaak",
+ "frau": "Anna, Theophano, Eudokia, Maria, Irene",
+ "haus": [
+  "Colonna",
+  "Orsini",
+  "Savelli",
+  "Caetani"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_griechisch_n1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rom",
+ "kapiteltext": "Die Zeit verlangt viel von Rom. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giovanni Doria, Bartolomeo Doria, Cosimo Contarini, Francesco Morosini, Pietro Este, Lorenzo Orsini, Ludovico Sforza, Francesco Visconti",
+ "herr": "Marco, Cosimo, Giovanni, Alessandro, Pietro, Marco",
+ "frau": "Isabella, Margherita, Lucrezia, Beatrice, Costanza",
+ "haus": [
+  "Colonna",
+  "Orsini",
+  "Savelli",
+  "Caetani"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Weströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Weströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Basileios Laskaris, Manuel Phokas, Ioannes Dukas, Ioannes Laskaris, Isaak Bryennios, Romanos Kantakuzenos, Ioannes Angelos, Alexios Bryennios",
+ "herr": "Nikephoros, Alexios, Theodoros, Konstantinos, Alexios, Manuel",
+ "frau": "Helena, Irene, Theophano, Anna, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kataphrakten, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Oströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Oströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Romanos Palaiologos, Basileios Kantakuzenos, Ioannes Komnenos, Konstantinos Dukas, Konstantinos Komnenos, Manuel Kantakuzenos, Isaak Phokas, Nikephoros Angelos",
+ "herr": "Michael, Nikephoros, Nikephoros, Ioannes, Manuel, Romanos",
+ "frau": "Maria, Helena, Irene, Theodora, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kataphrakten, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Byzantinisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Byzantinischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Michael Bryennios, Manuel Kantakuzenos, Alexios Kantakuzenos, Ioannes Kantakuzenos, Konstantinos Angelos, Konstantinos Komnenos, Manuel Palaiologos, Isaak Komnenos",
+ "herr": "Basileios, Michael, Theodoros, Michael, Isaak, Andronikos",
+ "frau": "Theodora, Irene, Theodora, Zoe, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rhomäerreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Rhomäerreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore des Kirchenstaats / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Prospero Barberini, Prospero Colonna, Bartolomeo Borghese, Paolo Colonna, Marcantonio della Rovere, Camillo Savelli, Giulio Savelli, Alessandro Colonna",
+ "herr": "Paolo, Francesco, Fabrizio, Alessandro, Fabrizio, Giovanni",
+ "frau": "Vittoria, Felice, Felice, Felice, Felice",
+ "haus": [
+  "Braschi",
+  "Chiaramonti",
+  "Rezzonico"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Kirchenstaat",
+ "kapiteltext": "Die Zeit verlangt viel vom Kirchenstaat. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Italienischen Staaten / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Pietro Farnese, Ludovico Morosini, Pietro Doria, Lorenzo Morosini, Cosimo Farnese, Bartolomeo Morosini, Bartolomeo Farnese, Lorenzo Este",
+ "herr": "Bartolomeo, Lorenzo, Lorenzo, Bartolomeo, Pietro, Ludovico",
+ "frau": "Costanza, Caterina, Isabella, Beatrice, Giulia",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Italienische Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Italienischen Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL italien {
+ "name": "Königreich Italien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Antonio Fontanelli, Carlo Prina, Francesco Zucchi, Achille Fontanelli, Carlo Prina, Giovanni Lechi, Francesco Zucchi, Giuseppe Pino",
+ "herr": "Francesco, Domenico, Achille, Luigi, Antonio, Giuseppe",
+ "frau": "Giulia, Giulia, Giulia, Augusta, Luisa",
+ "haus": [
+  "Bonaparte",
+  "Savoyen",
+  "Este"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Italien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Italien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rom_rep {
+ "name": "Römische Republik",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürst der Römischen Republik / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Achille Lechi, Achille Lechi, Luigi Pino, Pietro Severoli, Domenico Melzi d’Eril, Antonio Fontanelli, Carlo Prina, Carlo Severoli",
+ "herr": "Giuseppe, Domenico, Giuseppe, Achille, Pietro, Giuseppe",
+ "frau": "Carolina, Luisa, Giulia, Augusta, Augusta",
+ "haus": [
+  "Ypsilantis",
+  "Mavrokordatos",
+  "Kantakuzenen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Römische Republik",
+ "kapiteltext": "Die Zeit verlangt viel von der Römischen Republik. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Sizilien / Königreich",
+  "König von Sizilien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Marco Medici, Lorenzo Visconti, Cosimo Gonzaga, Alessandro Contarini, Federico Este, Alessandro Este, Francesco Doria, Cosimo Gonzaga",
+ "herr": "Marco, Marco, Giovanni, Francesco, Bartolomeo, Francesco",
+ "frau": "Costanza, Margherita, Caterina, Lucrezia, Costanza",
+ "haus": [
+  "Trastámara",
+  "Aragona",
+  "Ventimiglia"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Sizilien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Sizilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Neapel / Königreich",
+  "König von Neapel / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giuseppe Carafa, Fabrizio Colonna, Giovanni Filangieri, Mario Caracciolo, Fabrizio Micheroux, Fabrizio Acton, Diego Caracciolo, Giuseppe Acton",
+ "herr": "Francesco, Fabrizio, Tiberio, Carlo, Mario, Fabrizio",
+ "frau": "Eleonora, Giovanna, Luisa, Luisa, Luisa",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Murat",
+  "Ruffo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Neapel",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Neapel. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL sardinien_p {
+ "name": "Piemont-Sardinien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore von Piemont-Sardinien / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giuseppe della Marmora, Filippo Colli, Amedeo della Marmora, Amedeo della Marmora, Amedeo Colli, Vittorio Provera, Alessandro Costa, Vittorio della Marmora",
+ "herr": "Ignazio, Filippo, Filippo, Ignazio, Amedeo, Alessandro",
+ "frau": "Maria, Clotilde, Clotilde, Giuseppina, Maria",
+ "haus": [
+  "Savoyen",
+  "Carignan"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Piemont-Sardinien",
+ "kapiteltext": "Die Zeit verlangt viel von Piemont-Sardinien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Venedig / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Ordelafo Dandolo, Andrea Emo, Ordelafo Candiano, Enrico Dandolo, Alvise Venier, Enrico Candiano, Alvise Venier, Enrico Morosini",
+ "herr": "Sebastiano, Alvise, Marco, Alvise, Francesco, Marco",
+ "frau": "Marina, Bianca, Morosina, Marina, Marina",
+ "haus": [
+  "Manin",
+  "Mocenigo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Republik Venedig",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Venedig. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL griechenland {
+ "name": "Griechenland",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürst von Griechenland / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Kitsos Kolokotronis, Georgios Kolokotronis, Theodoros Botsaris, Andreas Mavromichalis, Ioannis Kapodistrias, Odysseas Kolokotronis, Andreas Karaiskakis, Theodoros Mavromichalis",
+ "herr": "Andreas, Odysseas, Georgios, Athanasios, Theodoros, Andreas",
+ "frau": "Despo, Laskarina, Laskarina, Manto, Manto",
+ "haus": [
+  "Kapodistrias",
+  "Mavromichalis",
+  "Ypsilantis"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e4_1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Griechenland",
+ "kapiteltext": "Die Zeit verlangt viel von Griechenland. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Bey des Osmanischen Reichs / Beylik",
+  "Beylerbey von Westanatolien / Beylerbeylik",
+  "Sultan von Italien / Sultanat",
+  "Padischah von Italien und Griechenland / Osmanisches Reich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Bitikchi, Noyan der Tumen, Hofgelehrter, Baumeister, Diplomat, Heermeister, Darughachi, gov",
+ "namen": "Murad Sokollu, Ahmed Çelebi, Murad Sokollu, Süleyman Reis, Sinan Köprülü, Hüseyin Bey, Ahmed Reis, Ahmed Köprülü",
+ "herr": "Süleyman, Bayezid, Mehmed, Lala Mustafa, Hüseyin, Sinan",
+ "frau": "Safiye, Hürrem, Hafsa, Nurbanu, Hürrem",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Lanzenkrieger, Yaya-Fußkämpfer, Schützen, Timarioten, Kanonen",
+ "gesicht": [
+  "vm_arabisch_m1",
+  "vm_arabisch_x1",
+  "vm_arabisch_n1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Das Zeitalter der Revolutionen: Osmanisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Osmanischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Jean-Baptiste Kellermann, Jean-Baptiste Murat, Jean Berthier, Étienne Ney, Michel Davout, Nicolas Lannes, André Lannes, Louis-Nicolas Lannes",
+ "herr": "Joachim, Louis-Nicolas, Jean, Louis-Nicolas, Nicolas, Jean",
+ "frau": "Joséphine, Désirée, Caroline, Pauline, Pauline",
+ "haus": [
+  "Valois",
+  "Bourbon",
+  "Guise",
+  "Montmorency"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_keltisch_n1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankreich_kaiser {
+ "name": "Französisches Kaiserreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Fürst des Französischen Kaiserreichs / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Michel Masséna, Joachim Dumouriez, Pierre Murat, Laurent Augereau, Joachim Masséna, Louis Moreau, Joachim Kellermann, Joachim Marceau",
+ "herr": "Jean, Auguste, Michel, Jean-Baptiste, Jean-Baptiste, Étienne",
+ "frau": "Joséphine, Joséphine, Pauline, Germaine, Thérésa",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Garde-Grenadiere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_keltisch_n1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Französisches Kaiserreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Französischen Kaiserreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankrep {
+ "name": "Französische Republik",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Bürgerrepräsentant der Französischen Republik / Republik",
+  "Direktor von Westanatolien / Republik",
+  "Erster Konsul von Italien / Große Republik",
+  "Erster Konsul von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "André Marceau, André Dumouriez, Joachim Davout, Étienne Augereau, Lazare Carnot, André Augereau, Charles Desaix, Jean-Baptiste Carnot",
+ "herr": "Joachim, André, Charles, Laurent, Lazare, Louis",
+ "frau": "Germaine, Thérésa, Hortense, Pauline, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Französische Republik",
+ "kapiteltext": "Die Zeit verlangt viel von der Französischen Republik. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL grossbritannien {
+ "name": "Großbritannien",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Fürst von Großbritannien / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Arthur Collingwood, David Howe, Ralph Jervis, William Graham, Henry Howe, David Collingwood, Henry Beresford, David Hill",
+ "herr": "Horatio, Cuthbert, John, John, David, Henry",
+ "frau": "Charlotte, Charlotte, Caroline, Charlotte, Caroline",
+ "haus": [
+  "Hannover",
+  "Stuart",
+  "Wellesley"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Rotröcke, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Großbritannien",
+ "kapiteltext": "Die Zeit verlangt viel von Großbritannien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL oesterreich {
+ "name": "Kaisertum Österreich",
+ "kultur": "keltisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst des Kaisertums Österreich / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Andreas von Schwarzenberg, Andreas Radetzky, Josef von Schwarzenberg, Karl Philipp von Kray, Karl von Hiller, Michael von Hiller, Heinrich von Wurmser, Andreas von Wurmser",
+ "herr": "Michael, Dagobert, Karl, Peter, Johann, Josef",
+ "frau": "Leopoldine, Maria Theresia, Maria Theresia, Luise, Luise",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Kaisertum Österreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Kaisertum Österreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL preussen {
+ "name": "Königreich Preußen",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "König von Preußen / Königreich",
+  "König von Preußen / Königreich",
+  "König in Preußen von Italien / Königreich Preußen",
+  "König von Preußen von Italien und Griechenland / Königreich Preußen"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "August Neidhardt von Schill, Friedrich von Tauentzien, Wichard von Bülow, Ferdinand von Möllendorff, Gebhard von Blücher, Wichard von Gneisenau, Ferdinand von Blücher, Friedrich Wilhelm von Kleist",
+ "herr": "August Neidhardt, Karl, Wichard, Karl, Gerhard, Gebhard",
+ "frau": "Wilhelmine, Wilhelmine, Friederike, Wilhelmine, Luise",
+ "haus": [
+  "Hohenzollern",
+  "Hohenzollern-Schwedt"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_germanisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Preußen",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Preußen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL russland {
+ "name": "Russisches Reich",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Fürst des Russischen Reichs / Fürstentum",
+  "Großfürst von Westanatolien / Großfürstentum",
+  "Zar von Italien / Zarentum",
+  "Imperator von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Dmitri Dochturow, Fjodor Bagration, Alexander Potjomkin, Dmitri Kutusow, Grigori Dochturow, Fjodor Bagration, Matwei Jermolow, Iwan Miloradowitsch",
+ "herr": "Matwei, Pjotr, Pawel, Denis, Iwan, Fjodor",
+ "frau": "Katharina, Katharina, Darja, Katharina, Katharina",
+ "haus": [
+  "Romanow",
+  "Orlow",
+  "Golizyn"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kosaken, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_slawisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_kaukasisch_n1",
+  "vm_slawisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Russisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Russischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL spanien {
+ "name": "Königreich Spanien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "König von Spanien / Königreich",
+  "König von Spanien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Teodoro de la Cuesta, Francisco de Palafox, José de Aranda, Joaquín Reding, Ventura Castaños, Luis de la Romana, Carlos Ricardos, Joaquín Gravina",
+ "herr": "Joaquín, Carlos, Antonio, Joaquín, José, Carlos",
+ "frau": "Josefa, Agustina, Josefa, María Luisa, Cayetana",
+ "haus": [
+  "Borbón",
+  "Alba",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_iberisch_n1"
+ ],
+ "hof": [
+  "vm_iberisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_latein_n1",
+  "vm_griechisch_n1",
+  "vm_iberisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Spanien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Spanien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Habsburgermonarchie / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Josef von Liechtenstein, Franz von Bellegarde, Franz Mack, Michael von Schwarzenberg, Michael von Kray, Friedrich von Hiller, Karl Philipp Mack, Karl Philipp von Schwarzenberg",
+ "herr": "Andreas, Karl, Michael, Friedrich, Andreas, Peter",
+ "frau": "Caroline, Maria Theresia, Maria Theresia, Luise, Maria Theresia",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Habsburgermonarchie",
+ "kapiteltext": "Die Zeit verlangt viel von der Habsburgermonarchie. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL usa {
+ "name": "Vereinigte Staaten",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Präsident der Vereinigten Staaten / Republik",
+  "Präsident von Westanatolien / Republik",
+  "Präsident von Italien / Große Republik",
+  "Präsident von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Thomas Pickering, Thomas Jackson, Henry Sullivan, John Greene, George Lincoln, George Gates, Alexander Morgan, Anthony Putnam",
+ "herr": "James, Alexander, Alexander, James, John, George",
+ "frau": "Molly, Molly, Molly, Martha, Martha",
+ "haus": [
+  "Washington",
+  "Adams",
+  "Jefferson"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Kontinentalarmee, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Vereinigte Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Vereinigten Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL haiti {
+ "name": "Haiti",
+ "kultur": "afrikanisch",
+ "bild": "afrikanisch",
+ "titel": [
+  "Präsident von Haiti / Republik",
+  "Präsident von Westanatolien / Republik",
+  "Präsident von Italien / Große Republik",
+  "Präsident von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Toussaint Pétion, Georges Pétion, François Biassou, Georges Capoix, André Bélair, André Rigaud, Henri Dessalines, Jean-François Christophe",
+ "herr": "Alexandre, Jean-François, Jean-Jacques, Capois, Toussaint, Jean-Jacques",
+ "frau": "Catherine, Claire-Heureuse, Marie-Jeanne, Suzanne, Suzanne",
+ "haus": [
+  "Louverture",
+  "Dessalines",
+  "Christophe",
+  "Pétion"
+ ],
+ "truppen": "Speerkrieger, Schwertkrieger, Musketenschützen, Lanzenreiter, Kanonen",
+ "gesicht": [
+  "vm_afrikanisch_n1",
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1"
+ ],
+ "hof": [
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1",
+  "vm_afrikanisch_n1",
+  "hof_statthalter_afrika",
+  "hof_berater_afrika",
+  "vm_habescha_n1"
+ ],
+ "portraet": "afrika",
+ "kapitel": "Das Zeitalter der Revolutionen: Haiti",
+ "kapiteltext": "Die Zeit verlangt viel von Haiti. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL polen {
+ "name": "Polen-Litauen",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Fürst von Polen-Litauen / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Jakub Lubomirski, Stefan Tarnowski, Zygmunt Sapieha, Konstanty Czartoryski, Stanisław Ostrogski, Krzysztof Czartoryski, Michał Sapieha, Stanisław Poniatowski",
+ "herr": "Stefan, Hieronim, Kazimierz, Zygmunt, Jakub, Michał",
+ "frau": "Anna, Katarzyna, Marysieńka, Barbara, Barbara",
+ "haus": [
+  "Poniatowski",
+  "Czartoryski",
+  "Potocki"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Flügelhusaren, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_slawisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_kaukasisch_n1",
+  "vm_slawisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Polen-Litauen",
+ "kapiteltext": "Die Zeit verlangt viel von Polen-Litauen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL schweden {
+ "name": "Schweden",
+ "kultur": "nordisch",
+ "bild": "nordisch",
+ "titel": [
+  "Fürst von Schweden / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Gustaf von Platen, Axel af Ugglas, Hans von Döbeln, Carl Klingspor, Johan Cronstedt, Johan Adlercreutz, Fredrik Cronstedt, Georg Armfelt",
+ "herr": "Curt, Curt, Axel, Carl, Axel, Karl August",
+ "frau": "Ulrika, Hedvig, Hedvig, Ulrika, Ulrika",
+ "haus": [
+  "Holstein-Gottorp",
+  "Bernadotte",
+  "Fersen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_nordisch_n1"
+ ],
+ "hof": [
+  "vm_nordisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_germanisch_n1",
+  "vm_slawisch_n1",
+  "vm_nordisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Schweden",
+ "kapiteltext": "Die Zeit verlangt viel von Schweden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rheinbund {
+ "name": "Rheinbund",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst des Rheinbunds / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Erasmus von Hessen, Maximilian Deroy, Benjamin von Baden, Clemens Deroy, Maximilian von Wrede, Ludwig von Hessen, Ludwig von Hessen, Karl Philipp Deroy",
+ "herr": "Clemens, Maximilian, Karl Philipp, Karl Philipp, Maximilian, Erasmus",
+ "frau": "Charlotte, Auguste, Charlotte, Auguste, Karoline",
+ "haus": [
+  "Wittelsbacher",
+  "Württemberg",
+  "Baden",
+  "Hessen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_germanisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rheinbund",
+ "kapiteltext": "Die Zeit verlangt viel vom Rheinbund. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] FORSCH {"runde":0,"ep":4,"jahr":1790,"rate":298.6,"offen":5,"ohneWende":5,"kosten":219,"epGesamt":21,"epMein":0,"res":null}
+[478] (kurzer Sprung: dieselben Menschen)
+[478] TAFEL rom {
+ "name": "Rom",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Konstantinos Komnenos, Konstantinos Bryennios, Michael Angelos, Nikephoros Palaiologos, Manuel Phokas, Theodoros Komnenos, Theodoros Palaiologos, Nikephoros Komnenos",
+ "herr": "Alexios, Manuel, Leon, Isaak, Manuel, Isaak",
+ "frau": "Anna, Theophano, Eudokia, Maria, Irene",
+ "haus": [
+  "Colonna",
+  "Orsini",
+  "Savelli",
+  "Caetani"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_griechisch_n1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rom",
+ "kapiteltext": "Die Zeit verlangt viel von Rom. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giovanni Doria, Bartolomeo Doria, Cosimo Contarini, Francesco Morosini, Pietro Este, Lorenzo Orsini, Ludovico Sforza, Francesco Visconti",
+ "herr": "Marco, Cosimo, Giovanni, Alessandro, Pietro, Marco",
+ "frau": "Isabella, Margherita, Lucrezia, Beatrice, Costanza",
+ "haus": [
+  "Colonna",
+  "Orsini",
+  "Savelli",
+  "Caetani"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Weströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Weströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Basileios Laskaris, Manuel Phokas, Ioannes Dukas, Ioannes Laskaris, Isaak Bryennios, Romanos Kantakuzenos, Ioannes Angelos, Alexios Bryennios",
+ "herr": "Nikephoros, Alexios, Theodoros, Konstantinos, Alexios, Manuel",
+ "frau": "Helena, Irene, Theophano, Anna, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kataphrakten, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Oströmisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Oströmischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Romanos Palaiologos, Basileios Kantakuzenos, Ioannes Komnenos, Konstantinos Dukas, Konstantinos Komnenos, Manuel Kantakuzenos, Isaak Phokas, Nikephoros Angelos",
+ "herr": "Michael, Nikephoros, Nikephoros, Ioannes, Manuel, Romanos",
+ "frau": "Maria, Helena, Irene, Theodora, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kataphrakten, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Byzantinisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Byzantinischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Michael Bryennios, Manuel Kantakuzenos, Alexios Kantakuzenos, Ioannes Kantakuzenos, Konstantinos Angelos, Konstantinos Komnenos, Manuel Palaiologos, Isaak Komnenos",
+ "herr": "Basileios, Michael, Theodoros, Michael, Isaak, Andronikos",
+ "frau": "Theodora, Irene, Theodora, Zoe, Theophano",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rhomäerreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Rhomäerreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore des Kirchenstaats / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Prospero Barberini, Prospero Colonna, Bartolomeo Borghese, Paolo Colonna, Marcantonio della Rovere, Camillo Savelli, Giulio Savelli, Alessandro Colonna",
+ "herr": "Paolo, Francesco, Fabrizio, Alessandro, Fabrizio, Giovanni",
+ "frau": "Vittoria, Felice, Felice, Felice, Felice",
+ "haus": [
+  "Braschi",
+  "Chiaramonti",
+  "Rezzonico"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Kirchenstaat",
+ "kapiteltext": "Die Zeit verlangt viel vom Kirchenstaat. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Italienischen Staaten / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Pietro Farnese, Ludovico Morosini, Pietro Doria, Lorenzo Morosini, Cosimo Farnese, Bartolomeo Morosini, Bartolomeo Farnese, Lorenzo Este",
+ "herr": "Bartolomeo, Lorenzo, Lorenzo, Bartolomeo, Pietro, Ludovico",
+ "frau": "Costanza, Caterina, Isabella, Beatrice, Giulia",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Italienische Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Italienischen Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL italien {
+ "name": "Königreich Italien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Antonio Fontanelli, Carlo Prina, Francesco Zucchi, Achille Fontanelli, Carlo Prina, Giovanni Lechi, Francesco Zucchi, Giuseppe Pino",
+ "herr": "Francesco, Domenico, Achille, Luigi, Antonio, Giuseppe",
+ "frau": "Giulia, Giulia, Giulia, Augusta, Luisa",
+ "haus": [
+  "Bonaparte",
+  "Savoyen",
+  "Este"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Italien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Italien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rom_rep {
+ "name": "Römische Republik",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürst der Römischen Republik / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Achille Lechi, Achille Lechi, Luigi Pino, Pietro Severoli, Domenico Melzi d’Eril, Antonio Fontanelli, Carlo Prina, Carlo Severoli",
+ "herr": "Giuseppe, Domenico, Giuseppe, Achille, Pietro, Giuseppe",
+ "frau": "Carolina, Luisa, Giulia, Augusta, Augusta",
+ "haus": [
+  "Ypsilantis",
+  "Mavrokordatos",
+  "Kantakuzenen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Römische Republik",
+ "kapiteltext": "Die Zeit verlangt viel von der Römischen Republik. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Sizilien / Königreich",
+  "König von Sizilien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Marco Medici, Lorenzo Visconti, Cosimo Gonzaga, Alessandro Contarini, Federico Este, Alessandro Este, Francesco Doria, Cosimo Gonzaga",
+ "herr": "Marco, Marco, Giovanni, Francesco, Bartolomeo, Francesco",
+ "frau": "Costanza, Margherita, Caterina, Lucrezia, Costanza",
+ "haus": [
+  "Trastámara",
+  "Aragona",
+  "Ventimiglia"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Sizilien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Sizilien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Neapel / Königreich",
+  "König von Neapel / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giuseppe Carafa, Fabrizio Colonna, Giovanni Filangieri, Mario Caracciolo, Fabrizio Micheroux, Fabrizio Acton, Diego Caracciolo, Giuseppe Acton",
+ "herr": "Francesco, Fabrizio, Tiberio, Carlo, Mario, Fabrizio",
+ "frau": "Eleonora, Giovanna, Luisa, Luisa, Luisa",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Murat",
+  "Ruffo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Neapel",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Neapel. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL sardinien_p {
+ "name": "Piemont-Sardinien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore von Piemont-Sardinien / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Giuseppe della Marmora, Filippo Colli, Amedeo della Marmora, Amedeo della Marmora, Amedeo Colli, Vittorio Provera, Alessandro Costa, Vittorio della Marmora",
+ "herr": "Ignazio, Filippo, Filippo, Ignazio, Amedeo, Alessandro",
+ "frau": "Maria, Clotilde, Clotilde, Giuseppina, Maria",
+ "haus": [
+  "Savoyen",
+  "Carignan"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Piemont-Sardinien",
+ "kapiteltext": "Die Zeit verlangt viel von Piemont-Sardinien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signore der Republik Venedig / Signoria",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Ordelafo Dandolo, Andrea Emo, Ordelafo Candiano, Enrico Dandolo, Alvise Venier, Enrico Candiano, Alvise Venier, Enrico Morosini",
+ "herr": "Sebastiano, Alvise, Marco, Alvise, Francesco, Marco",
+ "frau": "Marina, Bianca, Morosina, Marina, Marina",
+ "haus": [
+  "Manin",
+  "Mocenigo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_iberisch_n1",
+  "vm_griechisch_n1",
+  "vm_thrakisch_n1",
+  "vm_latein_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Republik Venedig",
+ "kapiteltext": "Die Zeit verlangt viel von der Republik Venedig. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL griechenland {
+ "name": "Griechenland",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürst von Griechenland / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Kitsos Kolokotronis, Georgios Kolokotronis, Theodoros Botsaris, Andreas Mavromichalis, Ioannis Kapodistrias, Odysseas Kolokotronis, Andreas Karaiskakis, Theodoros Mavromichalis",
+ "herr": "Andreas, Odysseas, Georgios, Athanasios, Theodoros, Andreas",
+ "frau": "Despo, Laskarina, Laskarina, Manto, Manto",
+ "haus": [
+  "Kapodistrias",
+  "Mavromichalis",
+  "Ypsilantis"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e4_1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_thrakisch_n1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_griechisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Griechenland",
+ "kapiteltext": "Die Zeit verlangt viel von Griechenland. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Bey des Osmanischen Reichs / Beylik",
+  "Beylerbey von Westanatolien / Beylerbeylik",
+  "Sultan von Italien / Sultanat",
+  "Padischah von Italien und Griechenland / Osmanisches Reich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Bitikchi, Noyan der Tumen, Hofgelehrter, Baumeister, Diplomat, Heermeister, Darughachi, gov",
+ "namen": "Murad Sokollu, Ahmed Çelebi, Murad Sokollu, Süleyman Reis, Sinan Köprülü, Hüseyin Bey, Ahmed Reis, Ahmed Köprülü",
+ "herr": "Süleyman, Bayezid, Mehmed, Lala Mustafa, Hüseyin, Sinan",
+ "frau": "Safiye, Hürrem, Hafsa, Nurbanu, Hürrem",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Lanzenkrieger, Yaya-Fußkämpfer, Schützen, Timarioten, Kanonen",
+ "gesicht": [
+  "vm_arabisch_m1",
+  "vm_arabisch_x1",
+  "vm_arabisch_n1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Das Zeitalter der Revolutionen: Osmanisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Osmanischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "König von Frankreich / Königreich",
+  "König von Frankreich / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Jean-Baptiste Kellermann, Jean-Baptiste Murat, Jean Berthier, Étienne Ney, Michel Davout, Nicolas Lannes, André Lannes, Louis-Nicolas Lannes",
+ "herr": "Joachim, Louis-Nicolas, Jean, Louis-Nicolas, Nicolas, Jean",
+ "frau": "Joséphine, Désirée, Caroline, Pauline, Pauline",
+ "haus": [
+  "Valois",
+  "Bourbon",
+  "Guise",
+  "Montmorency"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_keltisch_n1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Frankreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Frankreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankreich_kaiser {
+ "name": "Französisches Kaiserreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Fürst des Französischen Kaiserreichs / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Michel Masséna, Joachim Dumouriez, Pierre Murat, Laurent Augereau, Joachim Masséna, Louis Moreau, Joachim Kellermann, Joachim Marceau",
+ "herr": "Jean, Auguste, Michel, Jean-Baptiste, Jean-Baptiste, Étienne",
+ "frau": "Joséphine, Joséphine, Pauline, Germaine, Thérésa",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Garde-Grenadiere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_keltisch_n1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Französisches Kaiserreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Französischen Kaiserreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL frankrep {
+ "name": "Französische Republik",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Bürgerrepräsentant der Französischen Republik / Republik",
+  "Direktor von Westanatolien / Republik",
+  "Erster Konsul von Italien / Große Republik",
+  "Erster Konsul von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "André Marceau, André Dumouriez, Joachim Davout, Étienne Augereau, Lazare Carnot, André Augereau, Charles Desaix, Jean-Baptiste Carnot",
+ "herr": "Joachim, André, Charles, Laurent, Lazare, Louis",
+ "frau": "Germaine, Thérésa, Hortense, Pauline, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_keltisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_britisch_n1",
+  "vm_germanisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Französische Republik",
+ "kapiteltext": "Die Zeit verlangt viel von der Französischen Republik. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL grossbritannien {
+ "name": "Großbritannien",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Fürst von Großbritannien / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Arthur Collingwood, David Howe, Ralph Jervis, William Graham, Henry Howe, David Collingwood, Henry Beresford, David Hill",
+ "herr": "Horatio, Cuthbert, John, John, David, Henry",
+ "frau": "Charlotte, Charlotte, Caroline, Charlotte, Caroline",
+ "haus": [
+  "Hannover",
+  "Stuart",
+  "Wellesley"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Rotröcke, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Großbritannien",
+ "kapiteltext": "Die Zeit verlangt viel von Großbritannien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL oesterreich {
+ "name": "Kaisertum Österreich",
+ "kultur": "keltisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst des Kaisertums Österreich / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Andreas von Schwarzenberg, Andreas Radetzky, Josef von Schwarzenberg, Karl Philipp von Kray, Karl von Hiller, Michael von Hiller, Heinrich von Wurmser, Andreas von Wurmser",
+ "herr": "Michael, Dagobert, Karl, Peter, Johann, Josef",
+ "frau": "Leopoldine, Maria Theresia, Maria Theresia, Luise, Luise",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_keltisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Kaisertum Österreich",
+ "kapiteltext": "Die Zeit verlangt viel vom Kaisertum Österreich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL preussen {
+ "name": "Königreich Preußen",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "König von Preußen / Königreich",
+  "König von Preußen / Königreich",
+  "König in Preußen von Italien / Königreich Preußen",
+  "König von Preußen von Italien und Griechenland / Königreich Preußen"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "August Neidhardt von Schill, Friedrich von Tauentzien, Wichard von Bülow, Ferdinand von Möllendorff, Gebhard von Blücher, Wichard von Gneisenau, Ferdinand von Blücher, Friedrich Wilhelm von Kleist",
+ "herr": "August Neidhardt, Karl, Wichard, Karl, Gerhard, Gebhard",
+ "frau": "Wilhelmine, Wilhelmine, Friederike, Wilhelmine, Luise",
+ "haus": [
+  "Hohenzollern",
+  "Hohenzollern-Schwedt"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_germanisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Preußen",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Preußen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL russland {
+ "name": "Russisches Reich",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Fürst des Russischen Reichs / Fürstentum",
+  "Großfürst von Westanatolien / Großfürstentum",
+  "Zar von Italien / Zarentum",
+  "Imperator von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Dmitri Dochturow, Fjodor Bagration, Alexander Potjomkin, Dmitri Kutusow, Grigori Dochturow, Fjodor Bagration, Matwei Jermolow, Iwan Miloradowitsch",
+ "herr": "Matwei, Pjotr, Pawel, Denis, Iwan, Fjodor",
+ "frau": "Katharina, Katharina, Darja, Katharina, Katharina",
+ "haus": [
+  "Romanow",
+  "Orlow",
+  "Golizyn"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kosaken, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_slawisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_kaukasisch_n1",
+  "vm_slawisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Russisches Reich",
+ "kapiteltext": "Die Zeit verlangt viel vom Russischen Reich. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL spanien {
+ "name": "Königreich Spanien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "König von Spanien / Königreich",
+  "König von Spanien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Teodoro de la Cuesta, Francisco de Palafox, José de Aranda, Joaquín Reding, Ventura Castaños, Luis de la Romana, Carlos Ricardos, Joaquín Gravina",
+ "herr": "Joaquín, Carlos, Antonio, Joaquín, José, Carlos",
+ "frau": "Josefa, Agustina, Josefa, María Luisa, Cayetana",
+ "haus": [
+  "Borbón",
+  "Alba",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_iberisch_n1"
+ ],
+ "hof": [
+  "vm_iberisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_latein_n1",
+  "vm_griechisch_n1",
+  "vm_iberisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Königreich Spanien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Spanien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Habsburgermonarchie / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "Kaiser von Italien und Griechenland / Kaiserreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Josef von Liechtenstein, Franz von Bellegarde, Franz Mack, Michael von Schwarzenberg, Michael von Kray, Friedrich von Hiller, Karl Philipp Mack, Karl Philipp von Schwarzenberg",
+ "herr": "Andreas, Karl, Michael, Friedrich, Andreas, Peter",
+ "frau": "Caroline, Maria Theresia, Maria Theresia, Luise, Maria Theresia",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_germanisch_n1"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Habsburgermonarchie",
+ "kapiteltext": "Die Zeit verlangt viel von der Habsburgermonarchie. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL usa {
+ "name": "Vereinigte Staaten",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Präsident der Vereinigten Staaten / Republik",
+  "Präsident von Westanatolien / Republik",
+  "Präsident von Italien / Große Republik",
+  "Präsident von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Thomas Pickering, Thomas Jackson, Henry Sullivan, John Greene, George Lincoln, George Gates, Alexander Morgan, Anthony Putnam",
+ "herr": "James, Alexander, Alexander, James, John, George",
+ "frau": "Molly, Molly, Molly, Martha, Martha",
+ "haus": [
+  "Washington",
+  "Adams",
+  "Jefferson"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Kontinentalarmee, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_keltisch_n1",
+  "vm_germanisch_n1",
+  "vm_britisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Vereinigte Staaten",
+ "kapiteltext": "Die Zeit verlangt viel von den Vereinigten Staaten. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL haiti {
+ "name": "Haiti",
+ "kultur": "afrikanisch",
+ "bild": "afrikanisch",
+ "titel": [
+  "Präsident von Haiti / Republik",
+  "Präsident von Westanatolien / Republik",
+  "Präsident von Italien / Große Republik",
+  "Präsident von Italien und Griechenland / Große Republik"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Toussaint Pétion, Georges Pétion, François Biassou, Georges Capoix, André Bélair, André Rigaud, Henri Dessalines, Jean-François Christophe",
+ "herr": "Alexandre, Jean-François, Jean-Jacques, Capois, Toussaint, Jean-Jacques",
+ "frau": "Catherine, Claire-Heureuse, Marie-Jeanne, Suzanne, Suzanne",
+ "haus": [
+  "Louverture",
+  "Dessalines",
+  "Christophe",
+  "Pétion"
+ ],
+ "truppen": "Speerkrieger, Schwertkrieger, Musketenschützen, Lanzenreiter, Kanonen",
+ "gesicht": [
+  "vm_afrikanisch_n1",
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1"
+ ],
+ "hof": [
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1",
+  "vm_afrikanisch_n1",
+  "hof_statthalter_afrika",
+  "hof_berater_afrika",
+  "vm_habescha_n1"
+ ],
+ "portraet": "afrika",
+ "kapitel": "Das Zeitalter der Revolutionen: Haiti",
+ "kapiteltext": "Die Zeit verlangt viel von Haiti. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL polen {
+ "name": "Polen-Litauen",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Fürst von Polen-Litauen / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Jakub Lubomirski, Stefan Tarnowski, Zygmunt Sapieha, Konstanty Czartoryski, Stanisław Ostrogski, Krzysztof Czartoryski, Michał Sapieha, Stanisław Poniatowski",
+ "herr": "Stefan, Hieronim, Kazimierz, Zygmunt, Jakub, Michał",
+ "frau": "Anna, Katarzyna, Marysieńka, Barbara, Barbara",
+ "haus": [
+  "Poniatowski",
+  "Czartoryski",
+  "Potocki"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Flügelhusaren, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_slawisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_kaukasisch_n1",
+  "vm_slawisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Polen-Litauen",
+ "kapiteltext": "Die Zeit verlangt viel von Polen-Litauen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL schweden {
+ "name": "Schweden",
+ "kultur": "nordisch",
+ "bild": "nordisch",
+ "titel": [
+  "Fürst von Schweden / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Gustaf von Platen, Axel af Ugglas, Hans von Döbeln, Carl Klingspor, Johan Cronstedt, Johan Adlercreutz, Fredrik Cronstedt, Georg Armfelt",
+ "herr": "Curt, Curt, Axel, Carl, Axel, Karl August",
+ "frau": "Ulrika, Hedvig, Hedvig, Ulrika, Ulrika",
+ "haus": [
+  "Holstein-Gottorp",
+  "Bernadotte",
+  "Fersen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_nordisch_n1"
+ ],
+ "hof": [
+  "vm_nordisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_germanisch_n1",
+  "vm_slawisch_n1",
+  "vm_nordisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Schweden",
+ "kapiteltext": "Die Zeit verlangt viel von Schweden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[478] TAFEL rheinbund {
+ "name": "Rheinbund",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst des Rheinbunds / Fürstentum",
+  "Herzog von Westanatolien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien und Griechenland / Großreich"
+ ],
+ "staat": "Nationalstaat",
+ "amt": "Kanzler, Feldmarschall, Hofgelehrter, Baumeister, Diplomat, Heermeister, Reichsverweser, gov",
+ "namen": "Erasmus von Hessen, Maximilian Deroy, Benjamin von Baden, Clemens Deroy, Maximilian von Wrede, Ludwig von Hessen, Ludwig von Hessen, Karl Philipp Deroy",
+ "herr": "Clemens, Maximilian, Karl Philipp, Karl Philipp, Maximilian, Erasmus",
+ "frau": "Charlotte, Auguste, Charlotte, Auguste, Karoline",
+ "haus": [
+  "Wittelsbacher",
+  "Württemberg",
+  "Baden",
+  "Hessen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_germanisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_germanisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_statthalter_eu_nz",
+  "hof_berater_eu_nz",
+  "vm_nordisch_n1",
+  "vm_keltisch_n1",
+  "vm_britisch_n1",
+  "vm_germanisch_m1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Rheinbund",
+ "kapiteltext": "Die Zeit verlangt viel vom Rheinbund. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[507] Bild b weit
+[531] Bild b nah
+[547] Bild b hof
+[561] Bild b fam
+[574] Bild b amt
+[587] Bild b stadt
+[600] Bild b ort
+[611] Bild b heer
+[621] Bild b reg
+[624]   GOLD Runde 115180 -> 117325
+[627]   [runde2 1] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 1791 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Bodrum, Izmir und Manisa, Ordnung +0,5 für 12 Runden · 193 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Bodrum, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[640]   [runde2 2] Krise der Epoche, Nachspiel Der Sturm der Hunnen: „Schild der Völker“ 1791 n. Chr. Der Heerzug ist an deiner Grenze zerbrochen. Die Nachbarn fragen, wie du das gemacht hast. Was bleibt: Ordnung +0,5 auf Dauer. Ruf +6. Den Nachbarn die Hand reichen Beziehung +10 zu allen Nachbarn im Frieden, Kultur +40 Die Stunde nutzen Angriff +10 % für 14 Runden, Beziehung −6 zu allen Nachbarn
+      » Den Nachbarn die Hand reichen Beziehung +10 zu all | Die Stunde nutzen Angriff +10 % für 14 Runden, Bez
+[653]   Runde 2 Entscheidungen 2 Fenster 2 wartet {"kr":4,"dip":2,"mig":4,"welt":6,"props":4,"ket":0}
+[656]   GOLD Runde 117132 -> 119189
+[659]   [runde3 1] ✕ ♚ Aufstieg: Basileus der Rhomäer Dein Reich gilt nun als Kaiserreich. +4 Heere gleichzeitig im Feld, neues Amt: Heermeister, Steuern +5 %. Heere im Feld: 3 von 19. Weiter
+      » ✕ | Weiter
+[670]   [runde3 2] Krise der Epoche, Nachspiel Der Schwarze Tod: überstanden 1792 n. Chr. Das Sterben hat aufgehört. Die Überlebenden zählen nach, wer fehlt. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Benevent, Tarent und Sassari, Ordnung +0,5 für 12 Runden · 193 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Beneven | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[679]   [runde3 3] Krise der Epoche, Nachspiel Der große Glaubenskrieg: „Friedensstifter“ 1792 n. Chr. Der Friede trägt deine Handschrift. Wo du es verlangt hast, darf jeder beten, wie er will. Was bleibt: Ordnung +0,5 auf Dauer. Ruf +6. Den Nachbarn die Hand reichen Beziehung +10 zu allen Nachbarn im Frieden, Kultur +40 Die Stunde nutzen Angriff +10 % für 14 Runden, Beziehung −6 zu allen Nachbarn
+      » Den Nachbarn die Hand reichen Beziehung +10 zu all | Die Stunde nutzen Angriff +10 % für 14 Runden, Bez
+[693]   Runde 3 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":2,"mig":4,"welt":6,"props":4,"ket":0}
+[695]   GOLD Runde 118996 -> 121099
+[699]   [runde4 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter des Napoleonischen Zeitalters. Gelingt sie, bleibt der Titel für immer. Hof der Künste Sammle 2.300 Kulturpunkte (Tempel, Schulen, Wunder). Förderer der Akademien Forschung +4 %, dauerhaft Das soll es sein Werke für die Ewigkeit Vollende 2 Wahrzeichen oder Großbauten dieser Zeit. Schöpfer der Monumente Ordnung +0,3, dauerhaft Das soll es sein Eine Provinz vereinen Halte alle 7 Orte der Provinz Österreich und Ungarn. Protektor von Österreich und Ungarn Ordnung +0,3, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[711]   [runde4 2] ✕ ERZFEIND Osmanisches Reich Beylerbey von Wolga und Ural · Mihrimah, 35 Jahre Dein Erzfeind: Osmanisches Reich. Eine alte Rivalität: Osmanisches Reich und Rhomäerreich kämpfen um dieselbe Vorherrschaft. Mihrimah wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[725]   Runde 4 Entscheidungen 1 Fenster 2 wartet {"kr":1,"dip":2,"mig":4,"welt":6,"props":4,"ket":0}
+[726]   GOLD Runde 121099 -> 123213
+[730]   [runde5 1] Krise der Epoche Revolution! 1794 n. Chr. In Paris stürmt das Volk die Bastille. Die Ideen von Freiheit und Gleichheit verbreiten sich. Reformen gewähren Steuern −10 % und Ordnung +3 für 10 Runden Ordnung erzwingen Angriff +10 % und Ordnung −3 für 10 Runden
+      » Reformen gewähren Steuern −10 % und Ordnung +3 für | Ordnung erzwingen Angriff +10 % und Ordnung −3 für
+[744]   [runde5 2] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Fulbe-Reiche ist stärker als jeder Nachbar. Georgien, Oman, Ägypten, Peru reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Tunis, Antalya und Kütahya. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Beziehung +15 zu Georgien, Oman, Ägypten, Peru · 210 Gold Das Volk bewaffnen Beim Ausbruch stehen 6 Einheiten an der Grenze. Bevölkerung −3 % im ganzen Reich, sofort Die Grenze befestigen Tunis, Antalya, Kütahya und Bursa: je 6 Mann mehr Garnison, sofort · 250 Gold Für mehr als zwei Vorbereitungen reicht die 
+      » ✕ | Boten an alle Höfe Beziehung +15 zu Georgien, Oman | Das Volk bewaffnen Beim Ausbruch stehen 6 Einheite | Die Grenze befestigen Tunis, Antalya, Kütahya und  | Auf der Karte zeigen | Weiter
+[756]   [runde5 3] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Fulbe-Reiche ist stärker als jeder Nachbar. Georgien, Oman, Ägypten, Peru reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Tunis, Antalya und Kütahya. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Ist vorbereitet. Das Volk bewaffnen Beim Ausbruch stehen 6 Einheiten an der Grenze. Bevölkerung −3 % im ganzen Reich, sofort Die Grenze befestigen Tunis, Antalya, Kütahya und Bursa: je 6 Mann mehr Garnison, sofort · 250 Gold Auf der Karte zeigen Weiter
+      » ✕ | Das Volk bewaffnen Beim Ausbruch stehen 6 Einheite | Die Grenze befestigen Tunis, Antalya, Kütahya und  | Auf der Karte zeigen | Weiter
+[764]   [runde5 4] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Fulbe-Reiche ist stärker als jeder Nachbar. Georgien, Oman, Ägypten, Peru reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Tunis, Antalya und Kütahya. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Ist vorbereitet. Das Volk bewaffnen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[778]   Runde 5 Entscheidungen 2 Fenster 4 wartet {"kr":0,"dip":2,"mig":4,"welt":6,"props":4,"ket":0}
+[780]   GOLD Runde 123003 -> 125174
+[784]   [runde6 1] Mission oder Zwang Der Glaube in 9 neuen Orten 1795 n. Chr. · Antalya Die Menschen in Antalya, Patrimonium Petri, Toskana, Korsika, Principato, Albanien, Krain, Westsizilien, Tunis hängen einem anderen Glauben an. Wie soll mit ihnen verfahren werden? Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 Mönche schicken Bekehrung +12,5 % je Runde für 8 Runden, zusätzlich zur normalen Rate: in höchstens 8 Runden friedlich dein Glaube Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+      » Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 | Mönche schicken Bekehrung +12,5 % je Runde für 8 R | Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+[796]   [runde6 2] Zwischen den Religionen Ein Schutzbrief 1795 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 105 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Ru
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[812]   Runde 6 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":1,"mig":0,"welt":6,"props":4,"ket":0}
+[815]   GOLD Runde 125069 -> 127182
+[819]   [runde7 1] Koalition Einladung in die Koalition gegen Fulbe-Reiche 1796 n. Chr. Georgien, Französisches Kaiserreich, Oman, Russisches Reich, Ägypten, Marathen bitten dich, ihrem Bund gegen Fulbe-Reiche beizutreten. Mitglieder stehen einander bei, wenn Fulbe-Reiche eines von ihnen angreift. Beitreten Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zu Fulbe-Reiche −10 sofort und −20 solange der Bund hält. Ablehnen Beziehung zu den Mitgliedern −5.
+      » Beitreten Beziehung zu den Mitgliedern +5 sofort u | Ablehnen Beziehung zu den Mitgliedern −5.
+[831]   [runde7 2] Abfall eines Volkes Bund der Italiener sagt sich los 1796 n. Chr. · Ostsizilien Bartolomeo, Fürst im Bund der Italiener, hält 2 Orte (Ostsizilien, Nordsizilien) und hat ein eigenes Heer. Noch ist nichts entschieden. Wie antwortest du? Bestechen Die Anführer lenken gegen Gold ein: Das Land kehrt sofort zurück, ihr Heer tritt wieder in deinen Dienst. Zählt nicht mehr als Verlust. Ordnung −1 für 4 Runden · 315 Gold Als Vasall anerkennen Frieden. Das Land bleibt bei ihnen, zahlt aber Tribut und folgt dir in den Krieg. Eingliedern kannst du es später über die Diplomatie. Ordnung −1 für 6 Runden Zurückholen Krieg. Zurückeroberte Orte beruhigen sich sofort. Ist das Reich besiegt: Ordnung +2 für 6 R
+      » Bestechen Die Anführer lenken gegen Gold ein: Das  | Als Vasall anerkennen Frieden. Das Land bleibt bei | Zurückholen Krieg. Zurückeroberte Orte beruhigen s
+[843]   Runde 7 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":6,"props":4,"ket":0}
+[843] PASS Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,2,1,2,2,2]
+[843] PASS Keine Warnungen  []
+[843] 9 von 9 bestanden
+ENDE 0 nach 846 s
