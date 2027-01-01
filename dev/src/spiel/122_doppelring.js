@@ -17,7 +17,7 @@ function dringRunde(){for(const key of Object.keys(S.sieges||{})){const ti=+key,
       else if(meine)addLog(`${ausOrt(ti)}: Die Belagerer haben ihren Ring mit zwei Wällen geschlossen.`,true,'bad');}}}
 function dringMeldung(ti){if(!dringOn(ti)){ausZeigen();return;}
   showModal(`${belKopf('doppelring',S.turn+'_d'+ti)}<h2>${dringName()} um ${esc(ausOrt(ti))}</h2><p>Kein Korn kommt mehr hinein. Ein Entsatzheer muss erst über deine Wälle.</p>`,[{label:'Weiter',cls:'primary',fn:()=>refresh()}]);}
-{const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())dringRunde();}catch(e){console.warn('Doppelring',e);}return r;};}
+{NACH_BELAGERUNG.push(()=>{try{if(ausAn())dringRunde();}catch(e){console.warn('Doppelring',e);}});}
 {const _l=ausLust;ausLust=function(ti){return _l(ti)*(dringOn(ti)?.4:1);};}
 {const _w=ausWache;ausWache=function(ti,a){return Math.min(.92,_w(ti,a)+(dringOn(ti)?.2:0));};}
 /* ---------- Karte im Gerätebau ---------- */

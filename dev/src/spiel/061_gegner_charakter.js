@@ -69,7 +69,7 @@ function wesRunde(){if(!wesAn())return;const me=S.player;
     let n=(R.tr||[]).map(t=>WES_HERR[t]).find(k=>k&&k!==z[1]&&wesPass(z[0],k));if(!n){const L=Object.keys(WESEN).filter(k=>k!==z[1]&&wesPass(z[0],k));n=L[Math.floor(Math.random()*L.length)];}
     const alt=z[1];W.z=[z[0],n];if(!S.mp&&knows(f)&&nearRealm(f,me))addLog(`${R.n} herrscht nun über ${FACTIONS[f].name}. Der Hof gilt als ${WESEN[n].n}, nicht mehr als ${WESEN[alt].n}.`,true,'info');}
   if(!S.mp)try{wesWarnen();}catch(e){console.warn('Vorwarnung',e);}}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{wesRunde();}catch(e){console.warn('Wesen',e);}return r;};}
+{NACH_RUNDE.push(()=>{try{wesRunde();}catch(e){console.warn('Wesen',e);}});}
 // ---- Stimmung: liest dieselben Werte, mit denen die KI entscheidet ----
 // Darf f in diesem Zug überhaupt Krieg gegen e beginnen? (Bedingungen aus aiDiplomacy)
 function wesDarf(f,e){const d=dip(f,e);if(d.st!=='peace'||d.truce>0||d.nap>S.turn||S.turn<4||wwOf(f)>=50||!sharesBorder(f,e)||relation(f,e)>=15)return false;if(isHumanP(e)&&(S.turn<8||scenShield()))return false;return rivals(f).filter(x=>atWar(f,x)).length<2;}

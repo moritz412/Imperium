@@ -126,7 +126,7 @@ for(const id in KETTEN){const K=KETTEN[id];for(const g in K.g){const D=K.g[g],I=
 function keRunde(){if(!krAn()||S.turn<6||quietStart())return;const f=S.player,Q=(S.chainQ||[]).filter(c=>c.f===f&&/^ke_/.test(c.id));if(Q.some(c=>/_1$/.test(c.id))||Q.length>=2||S.keT!=null&&S.turn-S.keT<4)return;
   const e=ep(),ids=Object.keys(KETTEN),T=ids.filter(k=>KETTEN[k].tat),R=ids.filter(k=>!KETTEN[k].tat&&keFrei(k,k==='gesandt'||k==='geisel'?40:0)&&(!KETTEN[k].ep||e>=KETTEN[k].ep[0]&&e<=KETTEN[k].ep[1]));for(let i=R.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[R[i],R[j]]=[R[j],R[i]];}
   for(const id of T.concat(Math.random()<.35?R:[])){let c=null;try{c=KETTEN[id].start(f);}catch(x){console.warn('Kette '+id,x);}if(!c)continue;(S.ke=S.ke||{})[id]=S.turn;S.keT=S.turn;chainPush(f,[`ke_${id}_1`,0],c);return;}}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{keRunde();}catch(e){console.warn('Ereignisketten',e);}return r;};
+{NACH_RUNDE.push(()=>{try{keRunde();}catch(e){console.warn('Ereignisketten',e);}});
  const _c=applyConquest;applyConquest=function(f,pi,k){const r=_c.apply(this,arguments);if(S&&f===S.player&&k==='pluendern')keTat('raub',{pi});return r;};
  const _f=fallFolge;fallFolge=function(F,w){const r=_f.apply(this,arguments);if(w!=='gnade')keTat('raub',{pi:F.ti});return r;};
  const _d=demAnswer;demAnswer=function(p,yes){const r=_d.apply(this,arguments);if(r&&!yes&&p&&p.from)keTat('nein',{x:p.from});return r;};}

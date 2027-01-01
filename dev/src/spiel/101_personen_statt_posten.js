@@ -59,7 +59,7 @@ function peKlein(p){const q=p.obj.pe,o={order:0,mor:0,gold:0};if(!q)return o;con
 function peWirkTxt(p){const K=peKlein(p),L=[],pi=peOrt(p);if(K.order&&pi!=null)L.push(`Ordnung ${keZ(K.order)} in ${keDo(pi)}`);if(K.mor)L.push(`Moral ${keZ(K.mor)}`);if(K.gold)L.push(`kostet ${K.gold} Gold je Runde`);return L.join(', ');}
 let PE_C=null;function peCache(){const k=S.turn+'|'+S.player+'|'+ep()+'|'+S.armies.reduce((h,a)=>h*31+a.p|0,S.armies.length)+'|'+(S.pe?S.pe.r||0:0);if(PE_C&&PE_C.S===S&&PE_C.k===k)return PE_C;const C=PE_C={S,k,o:{},gold:0};if(peAn()&&S.pe&&S.pe.L)for(const p of peListe()){const K=peKlein(p),pi=peOrt(p);C.gold+=K.gold;if(K.order&&pi!=null){const L=C.o[pi]=C.o[pi]||[],da=L.reduce((s,x)=>s+x[1],0),v=Math.max(K.order,Math.min(0,-1.5-da));if(v)L.push([`${p.n}`,v]);}}return C;}
 const peFrisch=()=>{PE_C=null;if(S&&S.pe)S.pe.r=(S.pe.r||0)+1;};
-{const _o=orderParts;orderParts=function(pi){const L=_o.apply(this,arguments);if(PE_AN&&S&&S.pe&&S.prov[pi]&&S.prov[pi].owner===S.player){const z=peCache().o[pi];if(z)return L.concat(z);}return L;};
+{NACH_ORDNUNG.push((pi,L)=>{if(PE_AN&&S&&S.pe&&S.prov[pi]&&S.prov[pi].owner===S.player){const z=peCache().o[pi];if(z)L.push(...z);}});
  const _g=genFx;genFx=function(a,k){let v=_g.apply(this,arguments);if(k==='mor'&&PE_AN&&a&&a.gen&&a.gen.pe&&!a.gen.pe.ende&&S&&a.f===S.player&&S.pe&&S.pe.L&&S.pe.L[a.gen.pe.id])v+=peKlein({rolle:'gen',obj:a.gen}).mor;return v;};
  const _h=hofCost;hofCost=function(f){const v=_h.apply(this,arguments);return PE_AN&&S&&S.pe&&f===S.player?v+peCache().gold:v;};}
 // Kurzer Satz auf der Porträtkarte, dort wo der Mensch schon steht
@@ -241,7 +241,7 @@ const peGesicht=p=>p.obj.pe.kp?hofImg({kp:p.obj.pe.kp}):p.rolle==='gen'?genPortr
 function peAufgerieben(a){if(a&&!a.units.length&&S.pe&&S.pe.L&&a.f===S.player&&a.gen&&a.gen.pe&&S.pe.L[a.gen.pe.id])S.pe.L[a.gen.pe.id].fe=1;}
 {const _al=applyLoss;applyLoss=function(a){const r=_al.apply(this,arguments);try{peAufgerieben(a);}catch(e){}return r;};
  const _ca=concludeAttack;concludeAttack=function(ctx){const r=_ca.apply(this,arguments);try{peAufgerieben(ctx.a);for(const d of ctx.defArmies)peAufgerieben(d);}catch(e){}return r;};
- const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{peRunde();}catch(e){console.warn('Personen',e);}return r;};
+ NACH_RUNDE.push(()=>{try{peRunde();}catch(e){console.warn('Personen',e);}});
  const _e=runEvents;runEvents=function(done){try{peVor();}catch(e){console.warn('Personen',e);}_e(()=>{try{peZeig(done);}catch(e){console.warn('Personen',e);done();}});};
  const _c=closeModal;closeModal=function(){try{$('#dialog').classList.remove('pedlg');}catch(e){}return _c.apply(this,arguments);};
  // Ehrgeiz der Feldherren läuft für diese Leute über die Szene: kein zweites Fenster, und gewarnt wird nur, wenn der Takt frei ist

@@ -28,7 +28,7 @@ function zsRunde(){if(!ZS_SCHALTER||!landAn())return;const f=S.player,neu=[];
       else if(!n&&alt>=ZS_AB)addLog(`${PROV_DEF[pi].city}: ${T.nom} sind wieder versorgt.`.replace('Adel sind','Adel ist'),true,'good');}
     P.zs=z;if(z.b>=ZS_HANDELT){P.pop=Math.round(P.pop*ZS_POP*1000)/1000;P.gr=Math.max(0,(P.gr||0)-3);}});
   S.zsK={t:S.turn,f,L:neu};}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{zsRunde();}catch(e){console.warn('Stände',e);}return r;};}
+{NACH_RUNDE.push(()=>{try{zsRunde();}catch(e){console.warn('Stände',e);}});}
 {const _p=provIncome;provIncome=function(pi){const v=_p(pi);return v>0&&zsZahl(pi,'c')>=ZS_HANDELT?Math.round(v*(1-ZS_STREIK)*10)/10:v;};}
 {const _c=recruitCost;recruitCost=function(f,pi){const v=_c.apply(this,arguments);return S&&f===S.player&&zsZahl(pi,'a')>=ZS_HANDELT?Math.round(v*(1+ZS_GROLL)):v;};}
 // Stadtseite: Gesichter der Stände und ein Satz mit Vorwarnung
@@ -87,7 +87,7 @@ function vqkSum(pi,k){if(!vqkGilt(pi))return 0;const A=vqkQ(pi);let s=0;for(cons
 {const _c=canBuild;canBuild=function(f,pi,key){const r=_c.apply(this,arguments);if(!r.ok||S.prov[pi].owner!==f||!vqkGilt(pi))return r;const P=S.prov[pi],H=vqkHaupt(pi);let q=null;for(const x of VQ_O)if(H[x].includes(key))q=x;if(!q){return key==='walls'&&(P.b.walls||0)>=2&&!isCapProv(pi)?{ok:false,why:'Die große Mauer steht nur in der Hauptstadt'}:r;}
   const st=x=>Math.max(0,...H[x].map(k=>P.b[k]||0),...[P.build,P.build2].filter(b=>b&&H[x].includes(b.k)).map(b=>(P.b[b.k]||0)+1));const neu=(P.b[key]||0)+1;if(neu<=st(q))return r;if(neu>2&&!isCapProv(pi))return{ok:false,why:'Stufe III nur in der Hauptstadt'};const sum=VQ_O.reduce((s,x)=>s+st(x),0)-st(q)+neu;return sum>VQ_CAP[lvlOf(pi)]?{ok:false,why:'Mehr Viertelstufen trägt die Stadt nicht'}:r;};}
 {const _p=provIncome;provIncome=function(pi){const v=_p(pi);if(!(v>0)||!vqkGilt(pi))return v;return Math.max(0,Math.round((v*(1+vqkSum(pi,'g'))+vqkSum(pi,'G')*EPOCH_INC[ep()])*10)/10);};}
-{const _o=orderParts;orderParts=function(pi){const L=_o(pi);if(S&&vqkGilt(pi)){const s=vqkSum(pi,'o');if(s)L.push(['Viertel der Stadt',Math.round(s*10)/10]);}return L;};}
+{NACH_ORDNUNG.push((pi,L)=>{if(S&&vqkGilt(pi)){const s=vqkSum(pi,'o');if(s)L.push(['Viertel der Stadt',Math.round(s*10)/10]);}});}
 {const _g=garMax;garMax=function(pi){const v=_g(pi),s=S?vqkSum(pi,'a'):0;return s?Math.round(v*(1+s)):v;};}
 {const _c=recruitCost;recruitCost=function(f,pi){const v=_c.apply(this,arguments),s=S.prov[pi].owner===f?vqkSum(pi,'r'):0;return s?Math.round(v*(1-s)):v;};}
 {const _r=researchRate;researchRate=function(f){let v=_r.apply(this,arguments);if(VQ_KI)for(const pi of provsOf(f))v+=vqkSum(pi,'w');return v;};}

@@ -12,7 +12,7 @@ function sgDa(s,ti,k){if(btAn(s)){btNorm(s);return(s.bau[k]||0)>=btBedarf(ti,k);
   return(L.length?'Bereit: '+L.join(', ')+'.':'Noch kein Belagerungsgerät.')+(n?` Im Bau: ${SGER[n].n}.`:'');};}
 {const _g=siegeEqTxt;siegeEqTxt=function(f,ti){const v=gaTor(ti,f);return(v==='offen'?'Eine bestochene Wache öffnet dir das Tor. ':v?'Du kennst die schwachen Stellen der Mauern. ':'')+_g.apply(this,arguments);};}
 // Zitadelle aushungern (28.12.): Runden zählen und Hinweis auf der Stadtseite, Funktionen siehe zitNachSchlacht
-{const _r=siegeRound;siegeRound=function(){_r.apply(this,arguments);try{zitRunde();}catch(e){console.warn('Zitadelle',e);}};
+{NACH_BELAGERUNG.push(()=>{try{zitRunde();}catch(e){console.warn('Zitadelle',e);}});
  const _p=stadtProblem;stadtProblem=function(pi){const P=S.prov[pi],z=P.zit;if(z&&z.a===P.owner&&!siegeAt(pi))return{t:'Die Zitadelle ist eingeschlossen.',l:`Sie ergibt sich in ${z.r} ${z.r===1?'Runde':'Runden'}`,c:1};return _p.apply(this,arguments);};}
 // Bilder aus den Kartenmodellen, einmal aufgenommen
 const SGB={};function sgRamme(){const g=new THREE.Group(),m=c=>new THREE.MeshLambertMaterial({color:c}),K=(b,h,t,x,y,z,c,rz)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(b,h,t),m(c));q.position.set(x,y,z);q.rotation.z=rz||0;g.add(q);};
@@ -223,7 +223,7 @@ function krOpen(fertig){const K=S&&S.krise;if(!K){toast('Im Reich ist es ruhig.'
 function krAusE(K){const A=KR[K.a],E=A.E&&A.E(K);if(!E)return null;return Object.assign({id:'krise_aus',img:krBild(K),eb:'Krise der Epoche, Ausbruch',title:()=>A.t(K)},E);}
 function krRunQ(done){const Q=S&&S.krQ;if(!Q||!Q.length||!krAn()||!evFrei(0,1)){done();return;}const x=Q.shift(),w=()=>krRunQ(done);let E=null;try{if(x.k==='vor'){if(S.krise&&S.krise.st==='vor'){AUDIO.sfx('horn');evZahl();krOpen(w);return;}}else if(x.k==='aus'){if(S.krise&&S.krise.st==='aus')E=krAusE(S.krise);}else if(x.K)E=krNachE(x.K);}catch(e){console.warn('Krise',e);}
   if(!E){w();return;}showEvent(E,{},w);}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{krRunde();}catch(e){console.warn('Krise',e);}return r;};
+{NACH_RUNDE.push(()=>{try{krRunde();}catch(e){console.warn('Krise',e);}});
  const _e=runEvents;runEvents=function(done){_e(()=>krRunQ(done));};
  const _t=todoItems;todoItems=function(){const o=_t.apply(this,arguments);try{const K=krAn()&&!S.over&&S.krise;if(K&&!(K.a==='sturm'&&K.st==='vor'&&o.some(x=>x.k==='inv'))){const n=Math.max(1,K.due-S.turn),A=KR[K.a],vor=K.st==='vor';o.push({k:vor&&K.v.length<KR_MAX?'krise':'krstand',ico:'⚠',img:'unruhe',warn:vor,pr:vor?93:58,n:vor?n:'',t:vor?`${A.t(K)}: noch etwa ${krRunden(n)}`:`${A.t(K)}: Wie steht es?`,go:()=>krOpen()});o.forEach((x,i)=>{if(x.ix==null)x.ix=i;});o.sort((a,b)=>b.pr-a.pr||a.ix-b.ix);}}catch(e){console.warn('Krise Hinweis',e);}return o;};
  // Der Heerzug als Kapitel: ein Fenster statt zwei

@@ -182,7 +182,7 @@ function lnRound(){if(!S||!S.prov)return;
 {const _f=faithRound;faithRound=function(){const snap={};try{for(let i=0;i<S.prov.length;i++){const P=S.prov[i];if(P.owner&&P.owner!=='frei'&&P.owner!=='horde')snap[i]=[P.cul,P.cp||0];}}catch(e){}
   _f();try{lnCulture(snap);lnRound();}catch(e){console.warn('Landnahme',e);}};}
 // Ordnung im Kernland (Taufe: Unmut, Treue: zufrieden, Rückfall-Streit)
-{const _o=orderParts;orderParts=function(pi){const L=_o(pi);try{const o=S.prov[pi].owner,B=o&&o!=='frei'&&S.fac[o]&&S.fac[o].bapt;if(B&&B.ord&&B.ord.length&&lnCore(o,pi))for(const m of B.ord)if(m.until>=S.turn)L.push([m.l,m.v]);}catch(e){}return L;};}
+{NACH_ORDNUNG.push((pi,L)=>{try{const o=S.prov[pi].owner,B=o&&o!=='frei'&&S.fac[o]&&S.fac[o].bapt;if(B&&B.ord&&B.ord.length&&lnCore(o,pi))for(const m of B.ord)if(m.until>=S.turn)L.push([m.l,m.v]);}catch(e){}});}
 // Thronstreit nach der Taufe einmal wahrscheinlicher (30 Runden lang)
 {const _rv=dynRival;dynRival=function(f){const x=_rv(f);try{const B=S.fac[f]&&S.fac[f].bapt;if(x&&B&&B.thrT!=null&&S.turn<=B.thrT)x.p=Math.min(0.6,x.p*LN.thrMul);}catch(e){}return x;};}
 // Provinzfenster

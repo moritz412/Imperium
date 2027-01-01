@@ -27,7 +27,7 @@ function minRunde(){for(const k of Object.keys(S.sieges||{})){const ti=+k,s=sieg
       if(meine){(S.ausQ=S.ausQ||[]).push({ti,mine:1});}
       else{const r=gegenGraben(ti,P.owner,.65);if(r&&ich){addLog(`Vor ${ort}: Der Verteidiger hat gegengegraben. Der ${minName()==='Stollen'?'Stollen ist eingestürzt':'Gang zur Pulvermine ist verschüttet'}.`,true,'bad');continue;}if(r)continue;}}
     if(!M.ok&&M.turn!==S.turn&&(M.t-=btTempo(s,'mine'))<=0){M.ok=1;if(ich)(S.ausQ=S.ausQ||[]).push({ti,mine:2});if(ich)addLog(`Vor ${ort}: ${ep()>=3?'Die Pulvermine liegt':'Der Stollen reicht'} unter der Mauer. Beim Sturm stürzt ein Stück ein.`,true,'good');}}}
-{const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())minRunde();}catch(e){console.warn('Mine',e);}return r;};}
+{NACH_BELAGERUNG.push(()=>{try{if(ausAn())minRunde();}catch(e){console.warn('Mine',e);}});}
 {const _m=siegeMul;siegeMul=function(ti){let v=_m.apply(this,arguments);try{if(minFertig(ti))v*=.82;v*=1-.1*fuellStand(ti);}catch(e){}return v;};}
 /* in die Echtzeitschlacht: der Damm ist breiter, die Mine zündet (und ist damit verbraucht) */
 function minGel(m,ti){const s=S.sieges&&S.sieges[ti];if(!s||!ausAn())return;m.fuell=fuellStand(ti);if(s.mine&&s.mine.ok){m.mine=1;s.mine=null;s.gegen=1;}}

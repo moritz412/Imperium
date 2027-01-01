@@ -48,7 +48,7 @@ function ausComputer(ti){const s=S.sieges[ti],a=getArmy(s.aid),P=S.prov[ti];if(!
     addLog(`${t}${r.weg.length?': '+ausGName(r.weg)+' verbrannt':''}, ${zahl(r.v.feind)} Mann verloren.`,true,r.gut?'bad':'good');
     (S.ausQ=S.ausQ||[]).push({ti,aid:a.id,bericht:{gut:!r.gut,titel:t,satz:!merk?'Niemand hat sie kommen sehen. Als die Wachen Alarm schlugen, brannte es schon.':r.gut?'Die Wachen waren auf den Beinen, aber nicht schnell genug.':'Die Wachen haben sie vor dem Gerät gestellt und in die Stadt zurückgetrieben.',weg:r.weg,v:r.v}});}
   return true;}
-{const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())for(const k of Object.keys(S.sieges||{})){const ti=+k,s=siegeAt(ti);if(s&&Math.random()<ausLust(ti))ausComputer(ti);}}catch(e){console.warn('Ausfall',e);}return r;};}
+{NACH_BELAGERUNG.push(()=>{try{if(ausAn())for(const k of Object.keys(S.sieges||{})){const ti=+k,s=siegeAt(ti);if(s&&Math.random()<ausLust(ti))ausComputer(ti);}}catch(e){console.warn('Ausfall',e);}});}
 {const _e=siegeEq;siegeEq=function(f,ti){const e=_e.apply(this,arguments),s=S.sieges&&S.sieges[ti];if(s&&s.verz&&s.f===f)for(const k in s.verz)if(s.verz[k]>S.turn)e[k]=false;return e;};}
 /* ---------- Die Nachtschlacht ---------- */
 function ausSchlacht(ti,a,ich,merk,done){   // ich: der Spieler führt den Ausfall (sonst hält er das Lager)
@@ -92,8 +92,8 @@ function ausZeigen(){ausWart=0;if(!S||!S.ausQ||!S.ausQ.length||S.over)return;
   showModal(`${belKopf('ausfall_wehr',S.turn+'_aus'+ti)}<h2>Ausfall aus ${esc(ausOrt(ti))}!</h2><p>${zahl(ausMann(ti))} Mann kommen durch die Nacht. Eure Wachen haben sie gesehen.</p><div class="ausg">${ausGeraet(ti).map(ausKarte).join('')}</div>`,
     [{label:'Berechnen',fn:rechne},{label:'Selbst führen',cls:'primary',fn:()=>ausSchlacht(ti,a,false,true)}]);}
 function ausMelden(){if(!ausWart&&S&&S.ausQ&&S.ausQ.length)ausWart=setTimeout(ausZeigen,400);}
-{const _r=refresh;refresh=function(){const r=_r.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
-{const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{ausMelden();}catch(e){}return r;};}
+{NACH_BILD.push(()=>{try{ausMelden();}catch(e){}});}
+{NACH_ZUG.push(()=>{try{ausMelden();}catch(e){}});}
 /* ---------- Bilder (Paket pk_belag3 und was später dazukommt) ----------
    Erst der Kulturraum des Spielers, dann die Zeit: eigenes Bild des Raums, sonst das Bild Orient/Indien/Ostasien (für alle Zeiten), sonst Europa je Epoche. */
 function belBild(motiv){try{const c=facCul(S.player),z=ep()>=4?'nap':eraOf(ep())+'1',e1=eraOf(ep())+'1',raum=kulRaum(S.player,eraOf(ep())),

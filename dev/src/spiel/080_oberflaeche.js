@@ -95,7 +95,7 @@ function staendeSchluss(f,W,M){const F=S.fac[f],P=polOf(f);F.stT=S.turn;let s=0;
 // --- Napoleon: die Nation ausrufen, eine Koalition schmieden
 const natOk=f=>ep()===4&&epFrei()&&polOn(f)&&!S.fac[f].nation;
 function nationRuf(f){if(!natOk(f))return false;const F=S.fac[f],P=polOf(f);F.nation=S.turn;natChange(f,25);P.adel=clamp(P.adel-15,0,100);P.klerus=clamp(P.klerus-8,0,100);P.buerger=clamp(P.buerger+18,0,100);addLog(`${FACTIONS[f].name} ist jetzt eine Nation. Die einen jubeln, die anderen fragen, ob sie dazugehören.`,true,'good');return true;}
-{const _o=orderParts;orderParts=function(pi){const L=_o(pi);try{if(S.scen)return L;const P=S.prov[pi],F=S.fac[P.owner];if(ep()===4&&F&&F.nation){const c=facCul(P.owner);if(P.cul)L.push(P.cul===c?['Eine Nation',1]:['Fremd in der Nation',-1]);}if(ep()===2&&P.folk)L.push([`Nachfahren der ${P.folk}`,1]);}catch(e){}return L;};}
+{NACH_ORDNUNG.push((pi,L)=>{try{if(S.scen)return;const P=S.prov[pi],F=S.fac[P.owner];if(ep()===4&&F&&F.nation){const c=facCul(P.owner);if(P.cul)L.push(P.cul===c?['Eine Nation',1]:['Fremd in der Nation',-1]);}if(ep()===2&&P.folk)L.push([`Nachfahren der ${P.folk}`,1]);}catch(e){}});}
 const koalPreis=()=>Math.round(110*G());
 function koalKand(f){return coalCand(f).filter(c=>c!==S.player&&!isHumanP(c)&&relation(c,f)<8).sort((a,b)=>facPower(b)-facPower(a)).slice(0,5);}
 function koalOk(f){const p=S.player;if(ep()!==4||!epFrei()||S.mp||S.coal||f===p||isHumanP(f)||isAlly(p,f)||dip(p,f).nap>S.turn||provsOf(f).length<8||threatOf(f).v<14)return null;const k=koalKand(f);return k.length>=2?k:null;}

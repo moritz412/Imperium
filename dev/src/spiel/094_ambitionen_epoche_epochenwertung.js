@@ -129,7 +129,7 @@ SZ.el.addEventListener('click',e=>{if(!SZ.el.classList.contains('amb'))return;co
   if(b.dataset.amw){if(AMBI.waehlen(b.dataset.amw)){toast(`Ambition: ${AMBI.DEF[b.dataset.amw].n}. Den Stand findest du unter Reich, Ziele.`);try{refresh();}catch(er){}}}else if(b.hasAttribute('data-amx'))AMBI.ablehnen();SZ.weg();});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dialog [data-amauf]')){AUDIO.sfx('click');closeModal();zeigWahl();}});
 // Einhängen: Runde, Wende, Lagebericht, Hinweise, Ziele, Buchende
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{if(AMBI.an()){AMBI.pruefen(true);AMBI.anbieten();}}catch(e){console.warn('Ambitionen',e);}return r;};}
+{NACH_RUNDE.push(()=>{try{if(AMBI.an()){AMBI.pruefen(true);AMBI.anbieten();}}catch(e){console.warn('Ambitionen',e);}});}
 {const _d=doEpoch;doEpoch=function(){let W=null;try{if(AMBI.an()){AMBI.pruefen(true);W=amSammeln();}}catch(e){console.warn('Wertung',e);}const r=_d.apply(this,arguments);
   try{if(W){const A=AMBI.st(),B=(S.books||[])[S.books.length-1]||{};Object.assign(W,{siege:B.wins||0,bel:B.sieges||0,abw:B.defw||0,p0:B.prov?B.prov[0]:W.p,kap:S.kapNeu?{k:S.kapNeu.k}:null});A.wert=W;A.act=null;A.offen=null;}}catch(e){console.warn('Wertung',e);}return r;};}
 // Die Wertung der alten Zeit steht vor dem Bild der neuen (vorher kam sie nach Volk und Glauben)
@@ -139,7 +139,7 @@ function wertungZuerst(los){let W=null;try{if(AMBI.an()){const A=AMBI.st();if(A.
   const wahl=()=>{try{if(AMBI.an()){AMBI.anbieten();}if(AMBI.an()&&AMBI.offen()&&!S.ambi.offen.gezeigt&&evFrei()){zeigWahl(done);return;}}catch(e){console.warn('Ambitionen',e);}done();};
   if(!W||!SZ.ok()){return _e.call(this,wahl);}
   S.kapNeu=null;try{closeModal();zeigWertung(W,()=>_e(wahl));}catch(e){console.warn('Wertungsblatt',e);_e(wahl);}};}
-{const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt&&evFrei()){evZahl();zeigWahl();}}}catch(e){console.warn('Ambitionen',e);}return r;};}
+{NACH_ZUG.push(()=>{try{if(AMBI.an()&&!S.over&&$('#modal').hidden&&!SZ.auf&&!BATTLE){const L=AMBI.offen();if(L&&!S.ambi.offen.gezeigt&&evFrei()){evZahl();zeigWahl();}}}catch(e){console.warn('Ambitionen',e);}});}
 {const _z=boteZeigen;boteZeigen=function(mine,gl){if(amOffenSz()){AM_BOTE=[mine,gl,S.turn];return;}return _z.apply(this,arguments);};}
 {const _l=botListe;botListe=function(){return _l.apply(this,arguments).map(x=>/^Ambition /.test(x.t)?Object.assign(x,{r:1.5}):x).sort((a,b)=>a.r-b.r);};}
 {const _b=botBild;botBild=function(t,k){if(/^Ambition /.test(t)){const u=heroImg('ev_triumph',0,true)||heroImg('ev_thron',0,true);if(u)return u;}return _b.apply(this,arguments);};}

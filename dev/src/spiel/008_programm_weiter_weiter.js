@@ -127,7 +127,10 @@ function askCancelBuild(pi,back,two){const P=S.prov[pi],B=two?P.build2:P.build;i
     [{label:'Weiterbauen',fn:back},{label:'Bau abbrechen',cls:'danger',fn:()=>{cancelBuild(pi,two);AUDIO.sfx('click');refreshOwnership();refresh();if(back)back();}}]);}
 function capitalOf(f){const Fc=S&&S.fac&&S.fac[f];if(Fc&&Fc.capP!=null&&S.prov[Fc.capP]&&S.prov[Fc.capP].owner===f)return Fc.capP;const own=provsOf(f);const c=own.find(pi=>PROV_DEF[pi].cap&&PROV_DEF[pi].owner===f);if(c!=null)return c;return own.sort((a,b)=>PROV_DEF[b].tax-PROV_DEF[a].tax)[0];}
 function capDist(f,pi){const c=capitalOf(f);if(c==null)return 0;const d=bfsDist(f,[c]);return d[pi]===Infinity?4:d[pi];}
-function orderParts(pi){
+/* Haken nach den Grundfunktionen (statt Ketten von x=function…): jedes Thema trägt sich in seiner Datei ein, Reihenfolge = Reihenfolge der Teile. */
+const NACH_RUNDE=[],NACH_ORDNUNG=[],NACH_BILD=[],NACH_ZUG=[],NACH_BELAGERUNG=[];
+function orderParts(pi){const L=orderBasis(pi);for(const h of NACH_ORDNUNG)h(pi,L);return L;}
+function orderBasis(pi){
   const P=S.prov[pi],f=P.owner;if(f==='frei')return[];
   const parts=[['Grundwert',2]];if(ep()>=2&&lvlOf(pi)>=3)parts.push(['Ansprüche der Bürger',-[0,0,1,2,3][ep()]+(lvlOf(pi)===3?0.5:0)]);if(S.fac[f]&&S.fac[f].badWar>S.turn)parts.push(['Krieg ohne Grund',-1]);{const wl=S.fac[f]?wwLv(f):0;if(wl)parts.push([wl===2?'Kriegsmüdigkeit (erschöpft)':'Kriegsmüdigkeit',wl===2?-2:-1]);}
   if(P.b.temple)parts.push([bNameP(P,'temple')+(bOld(P,'temple')?' (veraltet)':''),Math.round(2*bLv(P,'temple')*10)/10]);

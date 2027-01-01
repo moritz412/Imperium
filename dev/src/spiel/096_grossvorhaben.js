@@ -28,7 +28,7 @@ function gvRunde(){if(!gvAn())return;const me=S.player;for(const f of PLAYABLE){
     // Reiche der KI bauen erst bei wirklichem Überfluss
     if(!isHumanP(f)&&!gvLauf(f)&&Math.random()<.06){const L=Object.keys(GV_T).filter(k=>!G[k]||G[k].s<3),k=L[Math.floor(Math.random()*L.length)];if(k&&S.fac[f].gold>gvPreis(f,k)*1.8){const o=G[k]?[G[k].pi]:GV_T[k].wo(f);if(o.length&&o[0]!=null)gvStart(f,k,o[0]);}}}
   if(!S.gvInfo&&S.turn-S.epochTurn>=2&&S.fac[me].gold>=gvPreis(me,'residenz')){S.gvInfo=1;(S.gvQ=S.gvQ||[]).push({k:null});}}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{gvRunde();gvSync();}catch(e){console.warn('Großvorhaben',e);}return r;};}
+{NACH_RUNDE.push(()=>{try{gvRunde();gvSync();}catch(e){console.warn('Großvorhaben',e);}});}
 // Fenster: Einladung und Einweihung
 function gvEvents(){const Q=S.gvQ||[],out=[];S.gvQ=[];const me=S.player;for(const q of Q){if(!q.k){out.push({E:{id:'gv_info',img:'ev_reform',eb:'Hofbaumeister',title:()=>'Womit wird man sich an dich erinnern?',text:()=>'Der Hofbaumeister hat Rollen unter beiden Armen und Kreide am Rock. Er redet von Kuppeln, Kanälen und Gärten, und davon, dass Gold in Truhen niemanden je beeindruckt habe.',opts:[{label:'Zeig mir die Pläne',desc:()=>'Großbauten in drei Stufen. Du findest sie jederzeit unter „Reich“',fx:()=>{setTimeout(()=>{try{if(document.querySelector('#modal').hidden)szGv();}catch(e){}},500);}},{label:'Später',desc:()=>'Die Rollen bleiben bei ihm. Du findest sie unter „Reich“',fx:()=>{}}]},ctx:{}});continue;}
    const x=gvVon(me)[q.k],T=GV_T[q.k];if(!x)continue;const ort=PROV_DEF[x.pi].city||PROV_DEF[x.pi].name,z=q.s===3;
@@ -134,7 +134,7 @@ function nbRunde(){if(!NB_AN)return;let n=0;
   for(const a of S.armies)for(const u of a.units){if(u.ers!=null&&u.ers<=S.turn)delete u.ers;if(u.vw&&u.vw.t<=S.turn){const v=u.men;u.men=Math.max(v,Math.min(unitStat(a.f,u.r,u.v).men,v+u.vw.n));if(a.f===S.player)n+=u.men-v;delete u.vw;}}
   S.prov.forEach((P,ti)=>{if(!(P.ms>0)||siegeAt(ti))return;P.ms=Math.round((P.ms-NB_REP)*100)/100;if(P.ms<=0)delete P.ms;});
   if(n>0)addLog(`${zahl(Math.round(n))} Verwundete sind genesen und wieder bei ihren Einheiten.`,true,'good');}
-{const _n=newRound;newRound=function(){const r=_n.apply(this,arguments);try{nbRunde();}catch(e){console.warn('Narben',e);}return r;};
+{NACH_RUNDE.push(()=>{try{nbRunde();}catch(e){console.warn('Narben',e);}});
  const _s=siegeMul;siegeMul=function(ti){return _s(ti)*(1-.3*nbMauer(ti));};
  const _d=eschDesc;eschDesc=function(sp){const d=_d.apply(this,arguments);try{if(nbErs(sp.ref)&&d.mult)d.mult=Object.assign({},d.mult,{mor:(d.mult.mor||0)-NB_MUT});}catch(e){}return d;};}
 /* ---------- Weniger Fenster (v464, 28.12.): Unruhe, Aufstand, Belagerung und Wachstum eigener Orte kommen als Karten in den Lagebericht statt als Fenster.
