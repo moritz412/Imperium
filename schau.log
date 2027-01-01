@@ -1,0 +1,12 @@
+rom4 [{"n":"Sturminfanterie","p":"N2_grenadier","x":-34,"z":30,"f":0,"atk":9.9,"def":10,"mor":62,"np":40,"fern":null},{"n":"Füsiliere","p":"N2_linie","x":-17,"z":30,"f":0,"atk":8,"def":8.1,"mor":65,"np":40,"fern":null},{"n":"Linieninfanterie","p":"N2_linie","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":85},{"n":"Linienkavallerie","p":"N2_reiter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Spießknechte","p":"M2_pike","x":34,"z":30,"f":0,"atk":8,"def":9.5,"mor":69,"np":40,"fern":null}]
+Bild rom4_hoch
+Bild rom4_schraeg
+Bild rom4_nah
+Bild rom4_nah2
+rhom4 [{"n":"Sturminfanterie","p":"N2_grenadier","x":-34,"z":30,"f":0,"atk":9.9,"def":10,"mor":62,"np":40,"fern":null},{"n":"Füsiliere","p":"N2_linie","x":-17,"z":30,"f":0,"atk":8,"def":8.1,"mor":65,"np":40,"fern":null},{"n":"Linieninfanterie","p":"N2_linie","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":85},{"n":"Linienkavallerie","p":"N2_reiter","x":17,"z":30,"f":0,"atk":12,"def":9,"mor":70,"np":20,"fern":null},{"n":"Lanzenkrieger","p":"N2_nizam","x":34,"z":30,"f":0,"atk":8,"def":8.1,"mor":65,"np":40,"fern":null}]
+Bild rhom4_hoch
+Bild rhom4_schraeg
+Bild rhom4_nah
+Bild rhom4_nah2
+Fehler 0
+ENDE 0 nach 238 s
