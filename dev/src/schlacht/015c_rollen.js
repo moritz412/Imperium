@@ -57,6 +57,8 @@ function rolleFern(F,d){
   if(d.ele)return ROLLE.ele.treffer;
   return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]*(F.zermuerbt||1):0;
 }
+/* Napoleonzeit: Fußvolk mit Ausrüstung der Frühen Neuzeit (Brustpanzer, tiefe Haufen, lange Übung) bricht im Musketenfeuer nicht gleich. Sonst verlor das gleich teure alte Heer neun von zehn Schlachten */
+const altPanzer=u=>(u.ein.epoche|0)===4&&u.ein.ausruestungEpoche===3&&!u.def.reit&&!u.art&&!WA?NAP_WERT.feuer:1;
 /* Für das Truppenfenster (i): [stark gegen, schwach gegen] in wenigen Worten, aus der gemessenen Matrix (dev/docs/rollen.md) */
 function rolleText(u){
   const K=u.def,nz=(u.ein.epoche|0)>=4;

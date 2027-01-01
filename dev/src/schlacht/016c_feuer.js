@@ -19,7 +19,7 @@ function salveFeuern(u){
   const T=U[t],F=feuerwaffe(u),g=geladen(u),d=Math.hypot(T.mx-u.mx,T.mz-u.mz);
   u.salveW=Object.assign({},F,{schaden:F.schaden*SALVE.schaden});u.salveT=SALVE.dauer;u.fZ=t;if(u.atkT>=0)halt(u);
   for(let s=0;s<PRO;s++){const id=u.occ[s];if(id>=0&&sSt[id]===S_FORM&&sCool[id]<=0&&sAmmo[id]>0){sCool[id]=Math.random()*.3;sDelay[id]=0;}}
-  const mut=SALVE.mut.find(m=>d<m[0])[1]*g*Math.max(.5,Math.min(1.4,u.strength/Math.max(1,T.strength)))*(T.def.reit?SALVE.ross:1);
+  const mut=SALVE.mut.find(m=>d<m[0])[1]*g*Math.max(.5,Math.min(1.4,u.strength/Math.max(1,T.strength)))*(T.def.reit?SALVE.ross:1)*altPanzer(T);
   T.morale=Math.max(0,T.morale-mut);zaehler.salven=(zaehler.salven||0)+1;
   return true;
 }
