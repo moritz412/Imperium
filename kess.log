@@ -1,0 +1,51 @@
+MESS reiter 1 {"m0":20,"aus10":8,"aus20":19,"aus30":20,"ende":18,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.09,"rest":0,"angreiferJeMann":2.1,"verlA":0,"gedr":0}
+MESS reiter 2 {"m0":20,"aus10":9,"aus20":20,"aus30":20,"ende":14,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.16,"rest":0,"angreiferJeMann":2,"verlA":0,"gedr":0.1}
+MESS reiter 3 {"m0":20,"aus10":9,"aus20":20,"aus30":20,"ende":19,"art":"vernichtet","tot":17,"gefangen":3,"entkommen":0,"gedrA":0.07,"rest":0,"angreiferJeMann":1.9,"verlA":0,"gedr":0}
+MESS reiter_mut 1 {"m0":20,"aus10":7,"aus20":19,"aus30":20,"ende":18,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.14,"rest":0,"angreiferJeMann":2.2,"verlA":0,"gedr":0}
+MESS reiter_mut 2 {"m0":20,"aus10":9,"aus20":18,"aus30":20,"ende":16,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.17,"rest":0,"angreiferJeMann":2,"verlA":0,"gedr":0.1}
+MESS reiter_mut 3 {"m0":20,"aus10":7,"aus20":19,"aus30":20,"ende":16,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.11,"rest":0,"angreiferJeMann":2,"verlA":0,"gedr":0}
+MESS reiter_drei 1 {"m0":20,"aus10":10,"aus20":19,"aus30":20,"ende":17,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.19,"rest":0,"angreiferJeMann":2.2,"verlA":0,"gedr":0}
+MESS reiter_drei 2 {"m0":20,"aus10":6,"aus20":18,"aus30":20,"ende":16,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.12,"rest":0,"angreiferJeMann":2,"verlA":0,"gedr":0}
+MESS reiter_drei 3 {"m0":20,"aus10":9,"aus20":20,"aus30":20,"ende":15,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.18,"rest":0,"angreiferJeMann":1.8,"verlA":0,"gedr":0}
+MESS reiter_gen 1 {"m0":20,"aus10":3,"aus20":8,"aus30":18,"ende":26,"art":"vernichtet","tot":18,"gefangen":2,"entkommen":0,"gedrA":0.19,"rest":0,"angreiferJeMann":1.6,"verlA":0,"gedr":0.1}
+MESS reiter_gen 2 {"m0":20,"aus10":4,"aus20":12,"aus30":17,"ende":30,"art":"vernichtet","tot":17,"gefangen":3,"entkommen":0,"gedrA":0.2,"rest":0,"angreiferJeMann":1.9,"verlA":0,"gedr":0.2}
+MESS reiter_gen 3 {"m0":20,"aus10":5,"aus20":11,"aus30":20,"ende":25,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.08,"rest":0,"angreiferJeMann":1.7,"verlA":0,"gedr":0}
+MESS reiter_haufen 1 {"m0":20,"aus10":0,"aus20":11,"aus30":15,"ende":31,"art":"vernichtet","tot":20,"gefangen":0,"entkommen":0,"gedrA":0.08,"rest":0,"angreiferJeMann":1.1,"verlA":0,"gedr":0}
+MESS reiter_haufen 2 {"m0":20,"aus10":3,"aus20":13,"aus30":20,"ende":23,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.05,"rest":0,"angreiferJeMann":1,"verlA":0,"gedr":0}
+MESS reiter_haufen 3 {"m0":20,"aus10":0,"aus20":8,"aus30":18,"ende":26,"art":"vernichtet","tot":19,"gefangen":1,"entkommen":0,"gedrA":0.07,"rest":0,"angreiferJeMann":1,"verlA":0,"gedr":0}
+MESS fuss 1 {"m0":40,"aus10":3,"aus20":13,"aus30":28,"ende":31,"art":"ergeben","tot":31,"gefangen":9,"entkommen":0,"gedrA":0.22,"rest":0,"angreiferJeMann":1.1,"verlA":2,"gedr":0.2}
+MESS fuss 2 {"m0":40,"aus10":2,"aus20":10,"aus30":31,"ende":31,"art":"vernichtet","tot":35,"gefangen":5,"entkommen":0,"gedrA":0.22,"rest":0,"angreiferJeMann":1,"verlA":1,"gedr":0.2}
+MESS fuss 3 {"m0":40,"aus10":4,"aus20":14,"aus30":31,"ende":31,"art":"vernichtet","tot":34,"gefangen":6,"entkommen":0,"gedrA":0.25,"rest":0,"angreiferJeMann":1.1,"verlA":2,"gedr":0.2}
+MESS pike 1 {"m0":40,"aus10":0,"aus20":15,"aus30":40,"ende":27,"art":"ergeben","tot":27,"gefangen":13,"entkommen":0,"gedrA":0.17,"rest":0,"angreiferJeMann":0.9,"verlA":0,"gedr":0.1}
+MESS pike 2 {"m0":40,"aus10":0,"aus20":20,"aus30":40,"ende":27,"art":"ergeben","tot":30,"gefangen":10,"entkommen":0,"gedrA":0.19,"rest":0,"angreiferJeMann":0.9,"verlA":0,"gedr":0.3}
+MESS pike 3 {"m0":40,"aus10":0,"aus20":15,"aus30":40,"ende":27,"art":"ergeben","tot":26,"gefangen":14,"entkommen":0,"gedrA":0.18,"rest":0,"angreiferJeMann":1,"verlA":1,"gedr":0.3}
+MESS frei_reiter 1 {"m0":20,"aus10":0,"aus20":0,"aus30":0,"ende":51,"art":"flieht","tot":0,"gefangen":0,"entkommen":20,"gedrA":0.13,"rest":20,"angreiferJeMann":1.2,"verlA":0,"gedr":0}
+MESS frei_reiter 2 {"m0":20,"aus10":0,"aus20":0,"aus30":0,"ende":37,"art":"flieht","tot":1,"gefangen":0,"entkommen":19,"gedrA":0.2,"rest":19,"angreiferJeMann":0.9,"verlA":0,"gedr":0}
+MESS frei_reiter 3 {"m0":20,"aus10":0,"aus20":0,"aus30":0,"ende":40,"art":"flieht","tot":0,"gefangen":0,"entkommen":20,"gedrA":0.05,"rest":20,"angreiferJeMann":1.2,"verlA":0,"gedr":0}
+MESS frei_fuss 1 {"m0":40,"aus10":0,"aus20":4,"aus30":6,"ende":55,"art":"flieht","tot":13,"gefangen":0,"entkommen":27,"gedrA":0.23,"rest":27,"angreiferJeMann":0.6,"verlA":6,"gedr":0.2}
+MESS frei_fuss 2 {"m0":40,"aus10":0,"aus20":2,"aus30":4,"ende":70,"art":"flieht","tot":12,"gefangen":0,"entkommen":28,"gedrA":0.23,"rest":28,"angreiferJeMann":0.6,"verlA":6,"gedr":0.1}
+MESS frei_fuss 3 {"m0":40,"aus10":0,"aus20":2,"aus30":2,"ende":73,"art":"flieht","tot":13,"gefangen":0,"entkommen":27,"gedrA":0.25,"rest":27,"angreiferJeMann":0.7,"verlA":9,"gedr":0.1}
+MITTEL reiter Mann 20 aus10 8.7 aus20 19.7 aus30 20 Ende 17 tot 18.3 gefangen 1.7 entkommen 0 je Mann 2 VerlusteA 0 gedrA 0.1
+MITTEL reiter_mut Mann 20 aus10 7.7 aus20 18.7 aus30 20 Ende 16.7 tot 19.7 gefangen 0.3 entkommen 0 je Mann 2.1 VerlusteA 0 gedrA 0.1
+MITTEL reiter_drei Mann 20 aus10 8.3 aus20 19 aus30 20 Ende 16 tot 19.7 gefangen 0.3 entkommen 0 je Mann 2 VerlusteA 0 gedrA 0.2
+MITTEL reiter_gen Mann 20 aus10 4 aus20 10.3 aus30 18.3 Ende 27 tot 18.3 gefangen 1.7 entkommen 0 je Mann 1.7 VerlusteA 0 gedrA 0.2
+MITTEL reiter_haufen Mann 20 aus10 1 aus20 10.7 aus30 17.7 Ende 26.7 tot 19.3 gefangen 0.7 entkommen 0 je Mann 1 VerlusteA 0 gedrA 0.1
+MITTEL fuss Mann 40 aus10 3 aus20 12.3 aus30 30 Ende 31 tot 33.3 gefangen 6.7 entkommen 0 je Mann 1.1 VerlusteA 1.7 gedrA 0.2
+MITTEL pike Mann 40 aus10 0 aus20 16.7 aus30 40 Ende 27 tot 27.7 gefangen 12.3 entkommen 0 je Mann 0.9 VerlusteA 0.3 gedrA 0.2
+MITTEL frei_reiter Mann 20 aus10 0 aus20 0 aus30 0 Ende 42.7 tot 0.3 gefangen 0 entkommen 19.7 je Mann 1.1 VerlusteA 0 gedrA 0.1
+MITTEL frei_fuss Mann 40 aus10 0 aus20 2.7 aus30 4 Ende 66 tot 12.7 gefangen 0 entkommen 27.3 je Mann 0.6 VerlusteA 7 gedrA 0.2
+PASS reiter: nach 30 s weitgehend vernichtet oder ergeben 20/20
+PASS reiter: kaum einer entkommt 0
+PASS reiter_mut: nach 30 s weitgehend vernichtet oder ergeben 20/20
+PASS reiter_mut: kaum einer entkommt 0
+PASS reiter_drei: nach 30 s weitgehend vernichtet oder ergeben 20/20
+PASS reiter_drei: kaum einer entkommt 0
+PASS reiter_haufen: nach 30 s weitgehend vernichtet oder ergeben 17.7/20
+PASS reiter_haufen: kaum einer entkommt 0
+PASS reiter_gen: nach 30 s weitgehend vernichtet oder ergeben 18.3/20
+PASS reiter_gen: kaum einer entkommt 0
+PASS offenes Feld: Reiter vor zwei Trupps bleiben wie bisher 0.3
+PASS Fußvolk im Kessel: in 60 s erledigt 31
+PASS Fußvolk im Kessel: kaum einer entkommt 0
+ALLES PASS
+ENDE 0 nach 107 s
