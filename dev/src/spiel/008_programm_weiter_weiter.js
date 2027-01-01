@@ -233,6 +233,7 @@ PKREG.pk_n2=(
 // v540 (30.12.): Staedte und Festungen fuer Italien, Iberien und Al-Andalus; Reiterei des Computers bleibt bei Uebermacht an der Linie
 // v541 (30.12.): Bankrott-Fenster nur noch bei Schulden, loescht kein Guthaben mehr
 // v542 (30.12.): Fruehe Neuzeit durchgesehen; Staedte fuer Polen, Ungarn, Boehmen, Russland, Skandinavien und Norddeutschland
+// v543 (30.12.): Napoleonische Zeit durchgesehen, Ende 1821 kommt immer, Speicherleck nach Schlachten behoben
 // v540 (30.12.): Staedte und Festungen fuer Italien, Iberien und Al-Andalus
 // v535 (30.12.): Voelkerwanderung im Reich: Titel, Namen, Aemter, Haeuser, Kapitel und Ablauf des Wechsels
 // v538 (31.12.): Burg mit Donjon fuer Nord- und Westfrankreich und Normannen, Republiken waehlen ihr Oberhaupt, Computer bricht einen laufenden Sturm nicht mehr ab
