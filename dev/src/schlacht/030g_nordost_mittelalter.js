@@ -20,7 +20,7 @@ function werk(){const P=VOLKSUED.werk(),{K,HELL,CREME,f,tri,seiten,sockel,bogen,
   /* Renaissance-Attika: Blendbögen und Zinnenkamm rundum, verdeckt das Dach */
   const attika=(w,d,y,col,zier)=>{seiten(w,d,(i,L)=>{kasten('putz',0,y,-.3,L,y+1.5,0,col,'u');kasten('stein',-.1,y-.12,-.34,L+.1,y+.08,.18,CREME,'h');kasten('stein',-.06,y+1.5,-.36,L+.06,y+1.66,.1,CREME,'u');
       if(K.DET<2)achsen(L,1.15,(x)=>bogen(x,y+.25,.62,.62,{r:zier,rm:'putz',t:.14,fill:mal(col,.55),z:.02}));
-      const n=Math.max(2,Math.round(L/1.7)),g=L/n;for(let k=0;k<n;k++){const x=g*(k+.5);kasten('putz',x-.34,y+1.66,-.24,x+.34,y+2.1,-.04,zier,'u');if(K.DET<2)tri('putz',[x-.42,y+2.1,-.03],[x+.42,y+2.1,-.03],[x,y+2.7,-.03],zier);}});};
+      const n=Math.max(2,Math.round(L/2.6)),g=L/n;for(let k=0;k<n;k++){const x=g*(k+.5);kasten('putz',x-.24,y+1.66,-.22,x+.24,y+1.86,-.06,zier,'u');if(K.DET<2)tri('putz',[x-.34,y+1.86,-.05],[x+.34,y+1.86,-.05],[x,y+2.35,-.05],zier);}});};
   /* Zwiebelkuppel auf kurzem Hals */
   const zwiebel=(r,y,col)=>{const det=K.DET,n=det===2?6:10,R=det===2?[.8,1.08,.62,0]:[.72,1,1.1,.98,.7,.36,.12,0],Y=det===2?[0,.7,1.6,2.6]:[0,.3,.7,1.15,1.6,2.0,2.35,2.75];
     for(let j=0;j<R.length-1;j++)for(let i=0;i<n;i++){const p=(k,jj)=>{const a=k/n*6.2832;return[Math.sin(a)*R[jj]*r,y+Y[jj]*r,Math.cos(a)*R[jj]*r];};q4('putz',p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),[[0,0],[.4,0],[.4,.4],[0,.4]],mal(col,(i%2?.86:1.1)));}
@@ -71,7 +71,7 @@ function tuchhalle(w=9.8,d=13.2){const P=werk(),{K,CREME,f,seiten,bogen,attika,a
   P.walm(w-.5,d-.5,h+.1,2.4,DZ[0],'ziegel',0);attika(w,d,h,c,[1.2,1.08,.86]);}
 /* Rus: weiße Kathedrale mit fünf Zwiebelkuppeln */
 function weisseKathedrale(gross){const P=werk(),{K,W1,CREME,f,seiten,bogen,zwiebel,tambour,WEISS,GOLD,GRUEN,HZ}=P,{wo,kasten,mal}=K,det=K.DET,w=11.4,d=14,h=11;
-  seiten(w,d,(i,L)=>{f('putz',0,-.5,L,h,0,WEISS,[.85,.85,1.02,1.02]);const n=3,g=L/n;for(let k=0;k<n;k++){const x=g*(k+.5);bogen(x,h-.2,g-.35,.1,{r:CREME,rm:'putz',t:.35,fill:WEISS,z:.06,fm:'putz'});bogen(x,5.6,.7,2.6,{r:CREME,t:.22});if(det<2)kasten('putz',g*k-.16,-.4,0,g*k+.16,h,.22,WEISS,'u');}kasten('putz',L-.16,-.4,0,L+.16,h,.22,WEISS,'u');
+  seiten(w,d,(i,L)=>{f('putz',0,-.5,L,h,0,WEISS,[.85,.85,1.02,1.02]);const n=3,g=L/n;for(let k=0;k<n;k++){const x=g*(k+.5);bogen(x,h-.2,g-.35,.1,{r:CREME,rm:'putz',t:.35,fill:WEISS,z:.06,fm:'putz'});wo(x,0,.04,Math.PI,()=>bogen(0,h-.2,g-.35,.1,{r:CREME,rm:'putz',t:.35,fill:WEISS,z:.01,fm:'putz'}));bogen(x,5.6,.7,2.6,{r:CREME,t:.22});if(det<2)kasten('putz',g*k-.16,-.4,0,g*k+.16,h,.22,WEISS,'u');}kasten('putz',L-.16,-.4,0,L+.16,h,.22,WEISS,'u');
     if(i===0)bogen(L/2,0,2.2,3.0,{r:[1.1,.6,.4],t:.5,fm:'holz',fill:mal(HZ,1),z:.05});kasten('ziegel',-.05,3.9,0,L+.05,4.15,.2,[1,.6,.48],'h');});
   P.walm(w,d,h+.2,1.8,GRUEN,'ziegel',.15);
   const kup=(x,z,r,y0,col,hh)=>wo(x,0,z,0,()=>{tambour(r*.78,y0,y0+hh,WEISS,'putz',10);if(det<2)for(let k=0;k<4;k++)wo(0,y0+.5,0,k*Math.PI/2,()=>wo(0,0,r*.76,0,()=>bogen(0,0,r*.3,hh*.45,{r:CREME,rm:'putz',t:.12})));tambour(r*.86,y0+hh-.1,y0+hh+.2,CREME,'stein',10);zwiebel(r,y0+hh+.15,col);});
@@ -120,5 +120,7 @@ function grosse(volk){const H=(w,d,o)=>()=>haus(w,d,o),P=werk(),{BZ,BZ2,DZ,DH,HO
   if(volk==='nb')return{kirche:[13.4,31.2,backsteinDom],kapelle:[8,14,ziegelKapelle],rathaus:[10.6,14.2,schildRathaus],zunft:[9,10.6,H(8.4,9.8,{ge:2,m:'ziegel',col:BZ,dach:DZ[0],stufen:1,bogen:1})],speicher:[8.8,13.4,H(8,12.6,{ge:2,m:'ziegel',col:BZ2,dach:DZ[3],stufen:1,steil:1.35})]};
   if(volk==='po')return{kirche:[13.4,31.2,marienkirche],kapelle:[8,14,ziegelKapelle],rathaus:[10.6,14.2,()=>tuchhalle()],zunft:[9,10.6,H(8.4,9.8,{ge:2,col:putz('po',1),dach:DZ[0],attika:1,bogen:1})],speicher:[8.8,13.4,()=>tuchhalle(8.2,12.8)]};
   if(volk==='ru')return{kirche:[13.4,31.2,apsiden],kapelle:[8,14,holzKirche],rathaus:[10.6,14.2,terem],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:HOLZ2,dach:SCHINDEL,steil:1.45,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:1,block:1,col:HOLZ,dach:DH[1],steil:1.2})]};
-  return{kirche:[13.4,31.2,()=>werk().K.rein(new THREE.Matrix4().makeScale(1.08,1.45,1.15),stabkirche)],kapelle:[8,14,()=>{haus(5.6,9,{block:1,eg:3.4,col:HOLZ2,dach:SCHINDEL,steil:1.6});const Q=werk();Q.K.wo(0,0,2,0,()=>{Q.K.kasten('holz',-.7,6,-.7,.7,9,.7,HOLZ2,'u');Q.zelt(1.1,9,3.6,DH[1],4);});}],rathaus:[10.6,14.2,halle],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:ROT,dach:DH[3],steil:1.4,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:2,block:1,col:[.52,.34,.13],dach:SCHINDEL,steil:1.3})]};}
+
+    return{kirche:[13.4,31.2,()=>werk().K.rein(new THREE.Matrix4().makeScale(1.08,1.45,1.15),stabkirche)],kapelle:[8,14,()=>{haus(5.6,9,{block:1,eg:3.4,col:HOLZ2,dach:SCHINDEL,steil:1.6});const Q=werk();Q.K.wo(0,0,2,0,()=>{Q.K.kasten('holz',-.7,6,-.7,.7,9,.7,HOLZ2,'u');Q.zelt(1.1,9,3.6,DH[1],4);});}],rathaus:[10.6,14.2,halle],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:ROT,dach:DH[3],steil:1.4,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:2,block:1,col:[.52,.34,.13],dach:SCHINDEL,steil:1.3})]};
+    }
 return{muster,grosse,putz,werk,haus,weisseKathedrale,holzKirche,tuchhalle,schiff};})();

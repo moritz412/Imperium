@@ -5,6 +5,7 @@
    ==================================================================================================== */
 const VOLKNORDNZ=(()=>{
 const platz=(w,d,col)=>VOLKBAU.werkzeug().K.kasten('pflaster',-w/2,-.3,-d/2,w/2,.06,d/2,col||[.80,.72,.60],'u');
+const gesims=(w,d,y)=>{const{K,CREME}=VOLKNORD.werk(),{kasten,mal}=K;kasten('stein',-w/2-.22,y-.12,-d/2-.22,w/2+.22,y+.1,d/2+.22,CREME,'');if(K.DET<2)kasten('stein',-w/2-.1,y-.3,-d/2-.1,w/2+.1,y-.12,d/2+.1,mal(CREME,.85),'o');};
 function muster(volk,ep){const P=VOLKNORD.werk(),{BZ,DZ,DH,HOLZ,HOLZ2,ROT,SCHINDEL,WEISS,GRUEN}=P,h=(w,d,o)=>()=>VOLKNORD.haus(w,d,o),n=ep>=4,C=i=>VOLKNORD.putz('po',i),
     kalk=[1.22,1.18,1.08],gelb=[1.18,.86,.34],rosa=[1.12,.62,.52],blau=[.70,.86,1.06];
   if(volk==='po')return[
@@ -17,10 +18,10 @@ function muster(volk,ep){const P=VOLKNORD.werk(),{BZ,DZ,DH,HOLZ,HOLZ2,ROT,SCHIND
     [5.4,6.6,2,h(5.4,6.6,{ge:2,col:rosa,dach:GRUEN,rahmen:WEISS,steil:1.0})],[7.2,6.8,2,h(7.2,6.8,{ge:2,col:kalk,dach:DZ[2],rahmen:[1.1,.55,.38],quer:true,steil:.95})],[6.4,6.8,2,h(6.4,6.8,{ge:1,eg:3.4,block:1,col:HOLZ,dach:SCHINDEL,rahmen:WEISS,steil:1.45})],[8.0,6.8,2,h(8,6.8,{ge:2,col:n?blau:gelb,dach:GRUEN,rahmen:WEISS,quer:true,steil:.9})]];
   return[
     [5.0,5.4,0,h(5,5.4,{block:1,col:ROT,dach:DH[1],steil:1.2,rahmen:WEISS})],
-    [5.2,6.4,1,h(5.2,6.4,{ge:1,block:1,col:ROT,dach:DZ[0],rahmen:WEISS})],[7.0,6.6,1,h(7,6.6,{ge:1,block:1,col:n?[.80,.52,.14]:ROT,dach:DH[3],quer:true,rahmen:WEISS})],[5.2,6.4,1,h(5.2,6.4,{ge:1,m:'ziegel',col:BZ,dach:DZ[1],stufen:1,rahmen:WEISS})],
+    [5.2,6.4,1,h(5.2,6.4,{ge:1,block:1,col:[.62,.40,.10],dach:DH[2],rahmen:WEISS})],[7.0,6.6,1,h(7,6.6,{ge:1,block:1,col:n?ROT:[1.16,.98,.72],dach:DH[3],quer:true,rahmen:WEISS})],[5.2,6.4,1,h(5.2,6.4,{ge:1,m:'ziegel',col:BZ,dach:DZ[1],stufen:1,rahmen:WEISS})],
     [5.4,6.6,2,h(5.4,6.6,{ge:2,col:gelb,dach:DZ[3],stufen:1,m:'putz',rahmen:WEISS,steil:1.35})],[7.2,6.8,2,h(7.2,6.8,{ge:2,m:'ziegel',col:BZ,dach:DZ[0],stufen:1,rahmen:WEISS})],[6.4,6.8,2,h(6.4,6.8,{ge:2,col:[1.14,.66,.40],dach:DZ[2],quer:true,rahmen:WEISS,steil:1.0})],[8.0,6.8,2,h(8,6.8,{ge:2,block:1,col:ROT,dach:DH[3],quer:true,rahmen:WEISS})]];}
 /* Barockkirche 25 × 42: zwei Türme mit geschwungenen Kupferhelmen, Volutengiebel, Laternenkuppel */
-function barockKirche(){const P=VOLKNORD.werk(),{K,CREME,HELL,f,tri,seiten,bogen,zwiebel,zelt,tambour,kuppel,gesims,KUPFER,GOLD,DZ,HZ}=P,{wo,kasten,mal}=K,det=K.DET,h=12,c=[1.18,1.04,.80];platz(25,42);
+function barockKirche(){const P=VOLKNORD.werk(),{K,CREME,HELL,f,tri,seiten,bogen,zwiebel,zelt,tambour,kuppel,KUPFER,GOLD,DZ,HZ}=P,{wo,kasten,mal}=K,det=K.DET,h=12,c=[1.18,1.04,.80];platz(25,42);
   VOLKNORD.schiff(14,-16,14,h,'putz',c,DZ[0],1.0);
   wo(0,0,15,0,()=>{kasten('putz',-5.4,-.4,-1,5.4,h+3,.9,c,'u');wo(0,0,.92,0,()=>{bogen(0,0,2.6,3.6,{r:CREME,t:.5,fm:'holz',fill:mal(HZ,1.1),z:.03});bogen(0,6.4,2.0,2.4,{r:CREME,t:.35});for(const x of[-4.6,-2.6,2.6,4.6])kasten('stein',x-.3,0,0,x+.3,h,.45,HELL,'u');kasten('stein',-5.6,h-.1,0,5.6,h+.5,.6,HELL);});
     tri('stein',[-5,h+3,.9],[5,h+3,.9],[0,h+6.6,.9],HELL);kasten('stein',-5.6,h+2.9,-1,5.6,h+3.25,1.1,HELL);});
@@ -31,7 +32,7 @@ function barockKirche(){const P=VOLKNORD.werk(),{K,CREME,HELL,f,tri,seiten,bogen
 function ring(){const P=VOLKNORD.werk(),{K,BZ,KUPFER,zelt,turmschaft,zwiebel,GOLD}=P,{wo}=K;platz(34,22,[.88,.78,.60]);
   wo(-2.5,0,0,Math.PI/2,()=>VOLKNORD.tuchhalle(11,26));wo(14,0,-3,0,()=>{turmschaft(5,21,BZ,'ziegel',{glocke:1});zwiebel(2.5,21,KUPFER);zelt(.9,27.6,3.6,KUPFER,8,'putz');});}
 /* Renaissance-Kapelle mit vergoldeter Kuppel */
-function goldKapelle(){const P=VOLKNORD.werk(),{K,CREME,HELL,f,seiten,bogen,tambour,kuppel,zelt,gesims,GOLD,HZ}=P,{wo,kasten,mal}=K;platz(9,15);
+function goldKapelle(){const P=VOLKNORD.werk(),{K,CREME,HELL,f,seiten,bogen,tambour,kuppel,zelt,GOLD,HZ}=P,{wo,kasten,mal}=K;platz(9,15);
   wo(0,0,-1,0,()=>{seiten(7.6,7.6,(i,L)=>{f('putz',0,-.4,L,6.6,0,[1.14,1.04,.84],[.85,.85,1,1]);if(i===0)bogen(L/2,0,1.8,2.6,{r:HELL,t:.4,fm:'holz',fill:mal(HZ,1.1),z:.04});else bogen(L/2,2.6,1.4,2,{r:CREME,t:.25});for(const x of[.4,L-.4])kasten('stein',x-.28,0,0,x+.28,6.4,.25,HELL,'u');});gesims(7.6,7.6,6.6);
     tambour(3.1,6.6,9.6,HELL,'stein',8);tambour(3.35,9.4,9.9,CREME,'stein',8);kuppel(3.0,9.8,3.4,GOLD,'putz',10);tambour(.6,13.1,14.4,HELL,'stein',8);zelt(.75,14.3,1.4,GOLD,8,'putz');});
   VOLKNORD.schiff(5.2,2.8,7,4.4,'putz',[1.14,1.04,.84],P.DZ[0],1.0);}
