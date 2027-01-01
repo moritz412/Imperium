@@ -55,7 +55,7 @@ function rolleStoss(a,d,w,vorn){
 function rolleFern(F,d){
   if(WA||F.typ==='kanone'||F.typ==='brocken')return 0;
   if(d.ele)return ROLLE.ele.treffer;
-  return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]:0;
+  return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]*(F.zermuerbt||1):0;
 }
 /* Für das Truppenfenster (i): [stark gegen, schwach gegen] in wenigen Worten, aus der gemessenen Matrix (dev/docs/rollen.md) */
 function rolleText(u){
