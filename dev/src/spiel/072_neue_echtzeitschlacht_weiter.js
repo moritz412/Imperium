@@ -439,7 +439,7 @@ function ratAccept(i){const R=S.rat,p=R&&R.L[i];if(!p)return;const f=S.player,F=
 function ratLater(i,never){const R=S.rat,p=R&&R.L[i];if(!p)return;R.L.splice(i,1);R.cd[p.k]=S.turn+(never?40:6);if(never){const sp=ratSpeaker(S.player,p.o);if(sp.m)sp.m.no=(sp.m.no||0)+1;}}
 // Porträts für Rat und Statthalter je Kulturraum (Paket 11/12)
 function hofPortraitKey(role){try{const k=uiThemeKey(),e=ep();const M={and:'anden',meso:'meso',or:'orient',af:'afrika',cn:'china',jp:'japan',in:'indien',sea:'sea',stp:'steppe',na:'na'};
-  let c=M[k];if(!c){c=e===0||spaetKoepfe(S.player,e)?'rom':e<=2?'eu_ma':'eu_nz';}return'hof_'+role+'_'+c;}catch(x){return null;}}
+  let c=M[k];if(!c){c=e===0||e<3&&spaetKoepfe(S.player,e)?'rom':e<=2?'eu_ma':'eu_nz';}return'hof_'+role+'_'+c;}catch(x){return null;}}
 function hofPic(role,ico){const k=hofPortraitKey(role);if(!k||!PKOF[k])return`<span class="oico">${ico}</span>`;const u=pkUrl(k);return u?`<img class="hofpic" src="${u}" alt="">`:`<span class="oico" data-hof="${k}">${ico}</span>`;}
 const RAT_MAPV={glaube:'rel',unruhe:'ord',garnison:'mil',aufstieg:'cit',bauplatz:'eco',schreibstoff:'han'};
 function ratMapOf(p){const pi=p&&p.act&&p.act.pi;if(pi==null||!PROV_DEF[pi])return null;return[RAT_MAPV[p.vo]||MAPMODE||'pol',pi];}

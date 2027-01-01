@@ -26,7 +26,7 @@ const OFF_F={rom:{kanzler:'Praefectus Praetorio',marschall:'Magister Militum',ge
  chinesisch:{gelehrter:'Boshi'},
  japanisch:{kanzler:'Ōomi',marschall:'Ōmuraji',gelehrter:'Fuhito',diplomat:'Gesandter',heermeister:'Heermeister',statthalter:'Reichsverweser',gov:'Kuni no Miyatsuko'},
  koreanisch:{kanzler:'Daedaero',marschall:'Feldherr des Reiches',gelehrter:'Baksa',gov:'Yoksal'}};
-function fruehAmt(o,f){if(!spFrei()||ep()>2)return null;if(ep()===2)return maAmt(o,f);const c=facCul(f),p=facPid(f),e=ep();
+function fruehAmt(o,f){if(nzFrei())return nzAmt(o,f);if(!spFrei()||ep()>2)return null;if(ep()===2)return maAmt(o,f);const c=facCul(f),p=facPid(f),e=ep();
   const g=e===1&&(c==='latein'||p==='ostrom')?'rom':e===1&&['germanisch','nordisch','britisch','slawisch','keltisch','iberisch'].includes(c)?'german':['chinesisch','japanisch','koreanisch'].includes(c)||(e===1&&['persisch','indisch','steppe'].includes(c))?c:null;
   return g&&OFF_F[g][o]||null;}
 // Der Kaiser bleibt Kaiser, auch wenn ihm nur noch eine Provinz gehorcht
@@ -68,11 +68,11 @@ function romKapitel(f){const own=id=>PI[id]!=null&&S.prov[PI[id]].owner===f,c=ca
 function staatsformE1(f){if(kaiserE1(f))return'Kaiserreich unter dem Augustus';const c=facCul(f);return{chinesisch:'Kaiserreich',persisch:'Großkönigtum',indisch:'Königreich',habescha:'Königreich',griechisch:'Königreich',latein:'Königreich',kaukasisch:'Königreich',koreanisch:'Königreich',japanisch:'Hof von Yamato',suedostasiatisch:'Königreich'}[c]||'Stammesreich';}
 // ---------- Gesichter: Hofbeamter in Purpurseide, Bart, spätrömischer Helm statt des Mannes mit Pelz und langem Haar (der bleibt den Germanen) ----------
 const SP_KOPF=['vm_griechisch_m1','vm_latein_x1','gp_e1_1'];
-function spaetKoepfe(f,e){if(e===2)return maKopf(f,MA_KOPF);return e===1&&spFrei()&&['latein','griechisch'].includes(bildCul(f))?SP_KOPF:null;}
+function spaetKoepfe(f,e){if(e===3)return maKopf(f,NZ_KOPF);if(e===2)return maKopf(f,MA_KOPF);return e===1&&spFrei()&&['latein','griechisch'].includes(bildCul(f))?SP_KOPF:null;}
 // Wenn mehr Leute am Tisch stehen als Gesichter da sind; alles, was hier steht, trägt Kleidung vor 700
 const SP_ERSATZ=['hof_statthalter_rom','hof_berater_rom','vm_griechisch_x1','gp_e0_0','gp_e0_1'];
 // In laufenden Spielständen haften noch Köpfe mit Barett (hof_…_eu_ma) an den Leuten
-const spErsatz=()=>ep()===2?maKopf(S.player,MA_ERSATZ)||[]:SP_ERSATZ;
+const spErsatz=()=>ep()===3?maKopf(S.player,NZ_ERSATZ)||[]:ep()===2?maKopf(S.player,MA_ERSATZ)||[]:SP_ERSATZ;
 const spaetKpOk=kp=>{const L=spaetKoepfe(S.player,ep()),n=kp.split('|')[0];return!L||L.includes(n)||spErsatz().includes(n);};
 // Direkt nach dem Wechsel gibt es genug zu lesen: Rang wartet eine Runde, die Vorstellung des Erzfeinds zwei (Kriege und Feldzüge nicht)
 // S.wechselT setzt nur doEpoch: Startwelten beginnen auch „frisch“, dort hat aber niemand einen Wechsel erlebt
@@ -83,4 +83,4 @@ const evFriede=p=>p.type==='peace'&&(!p.to||p.to===S.player);
 // eilig: Friedensangebote, Krisen und Putsch haben Fristen, sie bekommen ihren Platz vor allem anderen
 function evFrei(schon,eilig){if(!nachWechsel(12))return true;const d=S.turn-S.epochTurn;if(d<1)return false;const E=eilig?0:((S.krQ||[]).length+((S.pk2&&S.pk2.q)||[]).length+(S.props||[]).filter(evFriede).length);return(EV_B.t===S.turn?EV_B.n:0)+(schon||0)+E<(d<=8?2:3);}
 // Warteschlange nur so weit leeren, wie Platz ist
-function evTeil(Q,schon,holen){if(!nachWechsel(12))return holen();let n=0;while(evFrei((schon||0)+n)&&n<9)n++;if(!n)return[];const rest=Array.isArray(Q)?Q.splice(n):[],o=holen();if(rest.length)Q.push(...rest);return o;}
+function evTeil(Q,schon,holen){if(!nachWechsel(12))return holen();let n=0;while(evFrei((schon||0)+n)&&n<9)n++;if(!n)return[];EV_B.platz=n;const rest=Array.isArray(Q)?Q.splice(n):[],o=holen();if(rest.length)Q.push(...rest);return o;}
