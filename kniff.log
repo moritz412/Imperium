@@ -1,0 +1,13 @@
+PASS England Mittelalter: vor den Langbogenschützen stehen Pfähle, sonst kein Kniff  {"fremd":0,"a":[["M2_sergeant","","speer",1,1],["M2_langbogen","","",1,1],["M2_langbogen","","",1,1],["M2_ritter","","haie",1,1],["M2_knecht","","",1,1]],"st":["pfaehle/0","pfaehle/0"]}
+PASS England Mittelalter ohne Verteidigerrolle: keine Pfähle  []
+PASS Frankreich Mittelalter: Reiter mit Ordonnanz (sammeln sich 1,3-fach)  [["M2_sergeant","","speer",1,1],["M2_langbogen","","",1,1],["M2_langbogen","","",1,1],["M2_ritter","ordonnanz","haie",1.3,1],["M2_knecht","","",1,1]]
+PASS England Napoleon: stehende Linie lädt schneller (0,92)  [["N2_linie","zug","linie",1,0.92],["N2_linie","zug","linie",1,0.92],["N2_linie","zug","linie",1,0.92],["N2_reiter","","attacke",1,1],["N2_grenadier","zug","kolonne",1,1]]
+PASS Frankreich Napoleon: Linie mit Kolonnenkniff  [["N2_linie","kolonne","linie",1,1],["N2_linie","kolonne","linie",1,1],["N2_linie","kolonne","linie",1,1],["N2_reiter","","attacke",1,1],["N2_grenadier","","kolonne",1,1]]
+PASS Frankreich Napoleon: im Sturmschritt Kolonne  {"kol":true,"run":true}
+PASS Italien Mittelalter: Fußvolk im Nahkampf hält zum Fahnenwagen (sammelt sich 1,3-fach)  [["M2_sergeant","carroccio","speer",1.3,1],["M2_langbogen","","",1,1],["M2_langbogen","","",1,1],["M2_ritter","","haie",1,1],["M2_knecht","carroccio","",1.3,1]]
+PASS Spanien Frühe Neuzeit: Tercio (Fußvolk sammelt sich 1,3-fach)  [["M2_pike","tercio","gewalt",1.3,1],["N1_musketier","tercio","linie",1.3,1],["N1_musketier","tercio","linie",1.3,1],["N1_reiter","","attacke",1,1],["N1_landsknecht","tercio","",1.3,1]]
+PASS Spanien Mittelalter: kein Kniff  [["M2_sergeant","","speer",1,1],["M2_langbogen","","",1,1],["M2_langbogen","","",1,1],["M2_ritter","","haie",1,1],["M2_knecht","","",1,1]]
+PASS Andere Völker: kein Kniff  [["N2_linie","","linie",1,1],["N2_linie","","linie",1,1],["N2_linie","","linie",1,1],["N2_reiter","","attacke",1,1],["N2_grenadier","","kolonne",1,1]]
+PASS Keine Seitenfehler  []
+KNIFF 11/11
+ENDE 0 nach 20 s

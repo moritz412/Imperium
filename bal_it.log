@@ -1,0 +1,5 @@
+mit  {"n":12,"siege":7,"verlA":16.3,"verlB":17.9,"anteil":47.4}
+ohne {"n":12,"siege":7,"verlA":14.2,"verlB":18.4,"anteil":42.7}
+PASS venedig Epoche 2: Verlustanteil mit Kniff höchstens 5 Punkte anders  {"mit":{"n":12,"siege":7,"verlA":16.3,"verlB":17.9,"anteil":47.4},"ohne":{"n":12,"siege":7,"verlA":14.2,"verlB":18.4,"anteil":42.7}}
+KNIFF 1/1
+ENDE 0 nach 154 s

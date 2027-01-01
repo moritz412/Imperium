@@ -1,0 +1,5 @@
+mit  {"n":12,"siege":4,"verlA":20.9,"verlB":19.7,"anteil":52.1}
+ohne {"n":12,"siege":6,"verlA":25.4,"verlB":24.4,"anteil":50.8}
+PASS kastilien Epoche 3: Verlustanteil mit Kniff höchstens 5 Punkte anders  {"mit":{"n":12,"siege":4,"verlA":20.9,"verlB":19.7,"anteil":52.1},"ohne":{"n":12,"siege":6,"verlA":25.4,"verlB":24.4,"anteil":50.8}}
+KNIFF 1/1
+ENDE 0 nach 138 s
