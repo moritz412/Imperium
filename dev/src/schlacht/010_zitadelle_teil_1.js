@@ -110,7 +110,8 @@ let RI=BU?(WA.L=BU.L,WA.TU=[],WA.BA=[],WA.BT=[],BU.L.forEach(q=>{const m=BU.n===
     for(const f of[.2,.7]){const q=Q[Math.floor(Q.length*f)];if(!q||o.alb&&o.alb.includes(q))continue;(o.alb||(o.alb=[])).push(q);const v=WA.L.find(p=>Math.abs(o.wrapS(p.s+seg-q.s))<1);q.bas=true;if(v&&v.k)v.bas=true;}
     if(o.alb){const P=o.alb.map(q=>o.pos(q.s-seg/2,-9).slice());o.albP=P;}}
   if(!WA.nz&&!WA.holz&&volkBau()==='po'){const q=WA.L.find(p=>p.id===0);if(q){const A=o.pos(q.s-seg/2,0).slice(),B=o.pos(q.s+seg/2,0).slice(),mx=(A[0]+B[0])/2,mz=(A[1]+B[1])/2,l=Math.hypot(B[0]-A[0],B[1]-A[1]),tx=(B[0]-A[0])/l,tz=(B[1]-A[1])/l,V=o.pos(q.s,-10);let nx=-tz,nz=tx;if((V[0]-mx)*nx+(V[1]-mz)*nz<0){nx=-nx;nz=-nz;}
-    o.barbP=[];for(const s of[-1,1])for(let k=0;k<=8;k++){const p=(40+k*12.5)*Math.PI/180,x=s*11*Math.sin(p),z=2.05+13+11*Math.cos(p);o.barbP.push([mx+tx*x+nx*z,mz+tz*x+nz*z,1.0]);}}}
+    o.barbP=[];for(const s of[-1,1])for(let k=0;k<=8;k++){const p=(40+k*12.5)*Math.PI/180,x=s*11*Math.sin(p),z=2.05+13+11*Math.cos(p);o.barbP.push([mx+tx*x+nx*z,mz+tz*x+nz*z,1.0]);}
+    for(const s of[-1,1])for(const z of[4,5.4]){const x=s*7.07;o.barbP.push([mx+tx*x+nx*z,mz+tz*x+nz*z,.8]);}}}
   o.basB=q=>o.wrapS(q.s-seg/2);WA.L.forEach(q=>{if(q.k&&o.turmAn(q)&&!WA.holz)WA.TU.push({q,x:q.x,z:2+WA.TU.length*.6});});return o;})():null;
 function WA_GRAD(){const f=GEL.mauer.fest||{},n=(f.graben?1:0)+(f.turm?1:0)+(f.innen?1:0);return Math.min(4,1+Math.min(1,GEL.mauer.stufe>1?1:0)+Math.min(2,n));}
 const torL=()=>WA.L.find(q=>q.id===0||q.k===0);   // das Haupttor

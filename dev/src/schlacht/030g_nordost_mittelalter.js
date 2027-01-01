@@ -6,7 +6,7 @@ const VOLKNORD=(()=>{
 const PUTZ={nb:['#ffffff','#f4e6dc','#fff2ea','#ead8cc'],po:['#e8c88a','#d9a06e','#c9d2b0','#e9dcc0','#cf8870','#b9c4cc','#e4b870','#f0e6d0'],ru:['#ffffff','#ece0cc','#f6eee0','#ddccb4'],sk:['#ffffff','#f0e4d8','#e8dccc','#fff4ea']};
 const putz=(v,i)=>{const L=PUTZ[v]||PUTZ.nb,c=new THREE.Color(L[((i%L.length)+L.length)%L.length]).convertSRGBToLinear();return[c.r*1.12,c.g*1.12,c.b*1.12];};
 function werk(){const P=VOLKSUED.werk(),{K,HELL,CREME,f,tri,seiten,sockel,bogen,HZ}=P,{kasten,mal,q4,wo,UV}=K;
-  const BZ=[1.02,.60,.46],BZ2=[.86,.46,.38],KUPFER=[.42,.72,.60],GOLD=[1.25,.92,.30],GRUEN=[.34,.56,.42],HOLZ=[1.9,1.35,.95],HOLZ2=[1.45,1.0,.72],ROT=[1.9,.50,.34],SCHINDEL=[.62,.46,.36],WEISS=[1.2,1.18,1.12],DKL=[.12,.10,.09],
+  const BZ=[1.02,.60,.46],BZ2=[.86,.46,.38],KUPFER=[.42,.72,.60],GOLD=[1.25,.92,.30],GRUEN=[.34,.56,.42],HOLZ=[.40,.25,.14],HOLZ2=[.27,.17,.10],ROT=[.50,.09,.06],SCHINDEL=[.62,.46,.36],WEISS=[1.2,1.18,1.12],DKL=[.12,.10,.09],
     DZ=[[1.08,.70,.56],[.96,.62,.50],[1.14,.76,.60],[.88,.58,.50]],DH=[[.70,.52,.40],[.58,.44,.36],[.80,.60,.42],[.50,.42,.36]];
   const fenster=(cx,y,b,h,o={})=>{f('glas',cx-b/2,y,cx+b/2,y+h,.03,o.glas||[.18,.17,.18]);if(K.DET===2)return;const r=o.r||CREME,m=o.m||'stein',t=o.t||.1;kasten(m,cx-b/2-t,y-t,0,cx+b/2+t,y,.11,r,'h');kasten(m,cx-b/2-t,y+h,0,cx+b/2+t,y+h+t,.11,r,'h');
     if(!K.DET){for(const e of[-1,1])kasten(m,cx+e*b/2+(e<0?-t:0),y,0,cx+e*b/2+(e<0?0:t),y+h,.08,r,'hu');kasten('holz',cx-.025,y,0,cx+.025,y+h,.05,mal(HZ,1.5),'h');}};
@@ -88,7 +88,7 @@ function terem(){const P=werk(),{K,zelt,blockwand,seiten,HOLZ,HOLZ2,SCHINDEL,GRU
   wo(-1.2,0,-1,0,()=>haus(7,10.6,{ge:1,eg:3,block:1,col:HOLZ,dach:SCHINDEL,steil:1.5,rahmen:P.WEISS}));wo(2.9,0,3.6,0,()=>{seiten(3.6,4.6,(i,L)=>{blockwand(L,9,HOLZ2);if(i<2)P.fenster(L/2,6.6,.7,.9,{r:P.WEISS,m:'holz',t:.18});});zelt(3.2,9,6.5,GRUEN,4);});
   for(let k=0;k<6;k++)kasten('holz',3.0,-.2,-4+k*.6,4.6,.45*(k+1),-3.4+k*.6,mal(HOLZ2,.9),'u');}
 /* Stabkirche: gestaffelte Schindeldächer, Drachenköpfe */
-function stabkirche(){const P=werk(),{K,CREME,f,tri,seiten,bogen,zelt,HOLZ2,SCHINDEL,HZ,DKL}=P,{wo,kasten,mal,q4,UV}=K,det=K.DET,dk=[.55,.34,.24];
+function stabkirche(){const P=werk(),{K,CREME,f,tri,seiten,bogen,zelt,HOLZ2,SCHINDEL,HZ,DKL}=P,{wo,kasten,mal,q4,UV}=K,det=K.DET,dk=[.30,.21,.18];
   const geschoss=(w,d,y0,y1,rand,top)=>{seiten(w,d,(i,L)=>{f('holz',0,y0,L,y1,0,HOLZ2,[.8,.8,1,1]);if(det<2)for(let u=0;u<=L+.01;u+=L/Math.max(2,Math.round(L/1.1)))kasten('holz',u-.08,y0,0,u+.08,y1,.07,mal(HOLZ2,.75),'u');});
     if(rand){const a=w/2+rand,b=d/2+rand,e=[[-a,y1,b],[a,y1,b],[a,y1,-b],[-a,y1,-b]],t=[[-w*.32,top,d*.36],[w*.32,top,d*.36],[w*.32,top,-d*.36],[-w*.32,top,-d*.36]];for(let i=0;i<4;i++){const j=(i+1)%4;q4('ziegel',e[i],e[j],t[j],t[i],UV('ziegel',i%2?2*b:2*a,3),mal(dk,[1.1,.95,.85,1][i]));}}};
   const drachen=(x,y,z,s)=>{if(det<2){kasten('holz',x-.09,y,z-.09,x+.09,y+.7,z+.09,mal(HOLZ2,.7),'u');kasten('holz',x-.09,y+.55,z+(s>0?0:-.65),x+.09,y+.75,z+(s>0?.65:0),mal(HOLZ2,.7));}};
@@ -115,10 +115,10 @@ function muster(volk){const P=werk(),{BZ,BZ2,DZ,DH,HOLZ,HOLZ2,ROT,SCHINDEL,W1,WE
   return[
     [4.8,5.0,0,h(4.8,5,{block:1,col:HOLZ2,dach:gras,steil:1.0})],[6.2,5.6,0,h(6.2,5.6,{block:1,col:HOLZ,dach:gras,quer:true,steil:1.05})],
     [5.0,6.2,1,h(5,6.2,{ge:1,block:1,col:HOLZ2,dach:DH[1],steil:1.5})],[6.6,6.6,1,h(6.6,6.6,{ge:1,block:1,col:ROT,dach:DH[3],quer:true,rahmen:WEISS})],
-    [4.6,5.6,2,h(4.6,5.6,{ge:2,block:1,col:ROT,dach:SCHINDEL,steil:1.6,rahmen:WEISS})],[5.6,6.6,2,h(5.6,6.6,{ge:2,block:1,col:HOLZ,dach:DH[2],steil:1.5})],[7.2,6.6,2,h(7.2,6.6,{ge:2,block:1,col:HOLZ2,dach:DH[0],quer:true,steil:1.3})],[5.2,6.0,2,h(5.2,6,{ge:2,block:1,col:[1.5,1.15,.7],dach:DH[3],steil:1.55,rahmen:WEISS})]];}
+    [4.6,5.6,2,h(4.6,5.6,{ge:2,block:1,col:ROT,dach:SCHINDEL,steil:1.6,rahmen:WEISS})],[5.6,6.6,2,h(5.6,6.6,{ge:2,block:1,col:HOLZ,dach:DH[2],steil:1.5})],[7.2,6.6,2,h(7.2,6.6,{ge:2,block:1,col:HOLZ2,dach:DH[0],quer:true,steil:1.3})],[5.2,6.0,2,h(5.2,6,{ge:2,block:1,col:[.52,.34,.13],dach:DH[3],steil:1.55,rahmen:WEISS})]];}
 function grosse(volk){const H=(w,d,o)=>()=>haus(w,d,o),P=werk(),{BZ,BZ2,DZ,DH,HOLZ,HOLZ2,ROT,SCHINDEL,WEISS}=P;
   if(volk==='nb')return{kirche:[13.4,31.2,backsteinDom],kapelle:[8,14,ziegelKapelle],rathaus:[10.6,14.2,schildRathaus],zunft:[9,10.6,H(8.4,9.8,{ge:2,m:'ziegel',col:BZ,dach:DZ[0],stufen:1,bogen:1})],speicher:[8.8,13.4,H(8,12.6,{ge:2,m:'ziegel',col:BZ2,dach:DZ[3],stufen:1,steil:1.35})]};
   if(volk==='po')return{kirche:[13.4,31.2,marienkirche],kapelle:[8,14,ziegelKapelle],rathaus:[10.6,14.2,()=>tuchhalle()],zunft:[9,10.6,H(8.4,9.8,{ge:2,col:putz('po',1),dach:DZ[0],attika:1,bogen:1})],speicher:[8.8,13.4,()=>tuchhalle(8.2,12.8)]};
   if(volk==='ru')return{kirche:[13.4,31.2,apsiden],kapelle:[8,14,holzKirche],rathaus:[10.6,14.2,terem],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:HOLZ2,dach:SCHINDEL,steil:1.45,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:1,block:1,col:HOLZ,dach:DH[1],steil:1.2})]};
-  return{kirche:[13.4,31.2,stabkirche],kapelle:[8,14,()=>{haus(5.6,9,{block:1,eg:3.4,col:HOLZ2,dach:SCHINDEL,steil:1.6});const Q=werk();Q.K.wo(0,0,2,0,()=>{Q.K.kasten('holz',-.7,6,-.7,.7,9,.7,HOLZ2,'u');Q.zelt(1.1,9,3.6,DH[1],4);});}],rathaus:[10.6,14.2,halle],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:ROT,dach:DH[3],steil:1.4,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:2,block:1,col:[1.5,1.15,.7],dach:SCHINDEL,steil:1.3})]};}
+  return{kirche:[13.4,31.2,()=>werk().K.rein(new THREE.Matrix4().makeScale(1.08,1.45,1.15),stabkirche)],kapelle:[8,14,()=>{haus(5.6,9,{block:1,eg:3.4,col:HOLZ2,dach:SCHINDEL,steil:1.6});const Q=werk();Q.K.wo(0,0,2,0,()=>{Q.K.kasten('holz',-.7,6,-.7,.7,9,.7,HOLZ2,'u');Q.zelt(1.1,9,3.6,DH[1],4);});}],rathaus:[10.6,14.2,halle],zunft:[9,10.6,H(8.4,9.8,{ge:1,eg:3.2,block:1,col:ROT,dach:DH[3],steil:1.4,rahmen:WEISS})],speicher:[8.8,13.4,H(8,12.6,{ge:2,block:1,col:[.52,.34,.13],dach:SCHINDEL,steil:1.3})]};}
 return{muster,grosse,putz,werk,haus,weisseKathedrale,holzKirche,tuchhalle,schiff};})();
