@@ -63,6 +63,17 @@ const F_=(n,z,R,b=26)=>R.map((r,i)=>[...r,(i-(R.length-1)/2)*b,z]),HEER={
   ungarn:['steppe',0,[...F_(0,60,[['spear'],['spear']],40),['missile',null,0,44],['cav','harch',-40,50],['cav','harch',40,50],['cav','harch',0,56],['cav',null,72,66],['cav',null,-72,66]]],
   mongolen:['steppe',0,[['spear',null,0,60],['missile',null,0,44],['cav','mongbog',-40,50],['cav','mongbog',40,50],['cav','mongbog',0,56],['cav','mongpanz',72,66],['cav','mongpanz',-72,66],['cav',null,92,74]]],
   kumanen:['steppe',0,[...F_(0,60,[['spear'],['spear']],40),['missile',null,0,44],['cav','kumane',-40,50],['cav','kumane',40,50],['cav','harch',0,56],['cav',null,72,66],['cav',null,-72,66]]],
+  /* Frühe Neuzeit (EP=3): Grundheer aus zwei Spießhaufen, zwei Degen, zwei Musketen, Reitern und Geschütz; Nachbarn mit ihren Sondertruppen */
+  rom3:['latein',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]],'rom'],
+  rom3alt:['latein',1,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]],'rom'],
+  rhom3:['griechisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]],'rhomaeer'],
+  rhom3alt:['griechisch',1,[...F_(0,60,[['spear'],['sword'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]],'rhomaeer'],
+  italien3:['latein',0,[...F_(0,60,[['spear'],['sword','condott'],['spear']],30),['sword',null,0,74],...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]],'italien_staaten'],
+  osmanen:['steppe',0,[...F_(0,60,[['spear'],['sword']],40),...F_(0,44,[['missile','janits'],['missile','janits']],28),['cav','sipahi',72,66],['cav','sipahi',-72,66],['cav',null,92,74],['art','topcu',-55,84]]],
+  frankreich3:['keltisch',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),...F_(0,44,[['missile'],['missile']],28),['cav','kuerass',72,66],['cav',null,-72,66],['art',null,-55,84]],'frankreich_nz'],
+  kastilien:['iberisch',0,[...F_(0,60,[['spear','tercio'],['sword'],['spear','tercio']],30),...F_(0,44,[['missile'],['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]]],
+  habsburg:['germanisch',0,[...F_(0,60,[['spear'],['sword','landsk'],['spear']],30),['sword','landsk',0,74],...F_(0,44,[['missile'],['missile']],28),['cav','kuerass',72,66],['art',null,-55,84]]],
+  venedig:['latein',0,[...F_(0,60,[['spear'],['sword'],['spear']],30),...F_(0,44,[['missile'],['missile'],['missile']],28),['cav',null,72,66],['art',null,-55,84]]],
   romalt:['latein',1,[...F_(0,60,[['sword'],['sword'],['sword']],30),...F_(0,74,[['spear'],['spear']],90),...F_(0,44,[['missile'],['missile']],28),['cav',null,72,66]]]};
 function volkHeer(n,s,ep){const[ku,alt,L,wer]=HEER[n],v=s?1:-1,volk=wer||(n==='romalt'?'rom':n);return L.map(q=>{const va=q.length>3?q[1]:null,V=va?K.VARIANTS[va]:null,x=q[q.length-2],z=q[q.length-1],R=K.ROLES[q[0]];
   return{s,volk,stamm:volk,kultur:ku,rolle:q[0],variante:va||undefined,epoche:ep,ausruestungEpoche:alt?ep-1:ep,x:x*v,z:z*v,mann:Math.round(R.men*(V&&V.m.men||1)*85/(R.cost*(V&&V.m.cost||1)))};});}
