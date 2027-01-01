@@ -83,6 +83,9 @@ function lauf(satz,ep,k,fall){for(let saat=AB;saat<AB+N;saat++)L.push(Object.ass
 for(const ep of EPS){
   if(SAETZE.includes('matrix'))for(let i=0;i<NAMEN.length;i++)for(let j=i+1;j<NAMEN.length;j++){const a=NAMEN[i],b=NAMEN[j];if(TRUPP[a].v[ep]===null||TRUPP[b].v[ep]===null)continue;if(a==='elefant'&&b==='geschuetz')continue;lauf('matrix',ep,a+'-'+b,{a,b});}
   if(SAETZE.includes('spiegel'))for(const a of['schwert','speer','schuetz','schwer'])lauf('spiegel',ep,a+'-'+a,{a,b:a});
+  /* alt: neue gegen alte Ausrüstung, Trupp gegen Trupp (Grundtruppen Roms), danach je eine Rolle im ganzen Heer getauscht */
+  if(SAETZE.includes('alt'))for(const[a,b]of[['sword','sword'],['spear','spear'],['missile','missile'],['cav','cav'],['spear','sword'],['sword','spear'],['missile','sword'],['missile','spear'],['sword','missile'],['spear','missile']])lauf('alt',ep,a+'-'+b,{a,b,alt:1});
+  if(SAETZE.includes('misch'))for(const r of['sword','spear','missile','cav','art'])lauf('misch',ep,r,{heer:1,misch:r});
   if(SAETZE.includes('volk'))for(const k of(process.env.PAARE||'rom-westgoten,rom-vandalen,rom-franken,rom-alemannen,rom-hunnen,ostrom-westgoten,ostrom-hunnen,ostrom-sassaniden,rom-briten,ostrom-jin_s,rom-romalt').split(','))lauf('volk',ep,k,{heer:1,volk:k.split('-')});
   if(SAETZE.includes('feld'))lauf('feld',ep,'heer',{heer:1});
   /* Sturm: A greift an, B steht (haltung halten). front/flanke/ruecken = Richtung, aus der B getroffen wird; karree: B steht im Karree (Epoche 4) */
@@ -101,6 +104,8 @@ async function seite(b){const p=await b.newPage({viewport:{width:320,height:200}
   return p;}
 function bauen(f){
   const tausch=f.saat&1?0:1;   // gerade Saat: A steht auf Seite 1
+  if(f.alt){const E=(r,s,alt)=>{const R=K.ROLES[r];return{s,volk:'rom',stamm:'rom',kultur:'latein',rolle:r,epoche:f.ep,ausruestungEpoche:alt?f.ep-1:f.ep,x:0,z:32*(s?1:-1),mann:Math.round(R.men*85/R.cost)};},A=E(f.a,tausch,0),B=E(f.b,1-tausch,1);return{sa:tausch,e:tausch?[B,A]:[A,B]};}
+  if(f.misch){const H='rom'+f.ep,a=volkHeer(H,tausch,f.ep),b=volkHeer(H,1-tausch,f.ep).map(u=>u.rolle===f.misch?Object.assign(u,{ausruestungEpoche:f.ep-1}):u);return{e:tausch?[...b,...a]:[...a,...b],sa:tausch};}
   if(f.volk){const a=volkHeer(f.volk[0],tausch,f.ep),b=volkHeer(f.volk[1],1-tausch,f.ep);return{e:tausch?[...b,...a]:[...a,...b],sa:tausch};}
   // NAT=england|frankreich: Heer A gehört diesem Volk (Kniffe, 004d); KNIFF=0 schaltet sie zum Vergleich ab
   if(f.heer)return{e:heer(f.ep).map(u=>NAT&&u.s===tausch?Object.assign(u,{volk:NAT,stamm:NAT}):u),sa:tausch};

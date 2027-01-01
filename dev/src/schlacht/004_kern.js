@@ -194,8 +194,9 @@ function abgleichSpaet(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of A
 const ABGLEICH_MA=[[/^(sizilien|nordleute)/,.9],[/^frankreich/,.95],[/^bulgar/,1.24],[/^(abbas|fatimid)/,1.08],[/^hrr/,1.05],[/^ungarn/,.78],[/^mongol/,.77],[/^seldsch/,.91]];
 function abgleichMa(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_MA)if(r.test(s))return k;return 1;}
 /* Frühe Neuzeit: Musketiere kommen wegen verdeckter Sicht selten zum Schuss, alte Bogenschützen schießen im Bogen über alle hinweg. Das neue Heer schlug das gleich teure alte nur in 3 % der Schlachten.
-   mut: wer ohne Feuerwaffen in die neue Zeit geht, traut sich weniger zu · bogen: Pfeile gegen Brustpanzer · moral, nachl: Musketen erschüttern, Drill lädt schneller. Messung: dev/docs/befund_epoche3.md */
-const NZ_WERT={mut:5,bogen:.65,moral:2.2,nachl:.7,alt:.95};
+   mut: wer ohne Feuerwaffen in die neue Zeit geht, traut sich weniger zu · bogen: Pfeile gegen Brustpanzer · moral, nachl: Musketen erschüttern, Drill lädt schneller
+   alt: Nahkampfwerte alter Ausrüstung · reiter: Pistolenreiter tragen Brustpanzer statt Schild und verloren sonst 15 von 16 Duellen gegen alte Ritter. Messung: dev/docs/befund_epoche3.md */
+const NZ_WERT={mut:5,bogen:.4,moral:2.2,nachl:.7,alt:.95,reiter:1.15};
 const ABGLEICH_NZ=[[/^osman/,.85],[/^frankreich/,.95],[/^habsburg/,.94]];
 function abgleichNz(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NZ)if(r.test(s))return k;return 1;}
 function schlachtEinheit(e){
@@ -262,6 +263,7 @@ function schlachtEinheit(e){
   if(ue<ep&&werte.fern)werte.fern.schaden*=D.EPOCH_STR[ue]/D.EPOCH_STR[ep];   // 31.12.: alte Fernwaffen trafen wie neue, nur Nahkampfwerte sanken
   if(ep===3&&!art){const F=werte.fern;   // Frühe Neuzeit (01.01.): siehe NZ_WERT
     if(ue<3){werte.mor-=NZ_WERT.mut;werte.atk*=NZ_WERT.alt;werte.def*=NZ_WERT.alt;if(F)werte.fern=Object.assign({},F,{schaden:F.schaden*NZ_WERT.bogen});}
+    else if(reit&&pak==='N1_reiter'&&!e.variante){werte.atk*=NZ_WERT.reiter;werte.def*=NZ_WERT.reiter;}
     else if(rolle==='missile'&&F&&F.typ==='kugel')werte.fern=Object.assign({},F,{moral:F.moral*NZ_WERT.moral,nachl:F.nachl.map(t=>t*NZ_WERT.nachl)});}
   {const k=(ep===1&&ue===1&&!ABGLEICH[e.variante]&&abgleichSpaet(e))||(ABGLEICH[e.variante]||ABGLEICH[pak]||1)*(ep===2&&ue===2?abgleichMa(e):ep===2&&ue===1&&e.kultur==='griechisch'?.95:ep===3&&ue===3?abgleichNz(e):1);if(k!==1){werte.atk*=k;werte.def*=k;werte.mor*=e.variante==='voltig'?k:1+(k-1)*.5;if(fern&&werte.fern)werte.fern.schaden*=k;werte.hp*=ABGLEICH_LEBEN[e.variante]||ABGLEICH_LEBEN[pak]||1;}}
   const f=[];

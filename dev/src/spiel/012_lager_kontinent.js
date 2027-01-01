@@ -106,7 +106,7 @@ function openResearch(tab,sheet){
     {const ds=L.filter(t=>t.doc),dn=new Set();for(const d of ds){if(dn.has(d.id))continue;const p=TECH_BY[d.ex];dn.add(d.id);dn.add(p.id);o+=cross(d,p,'Doktrin.','Eine der beiden, für immer.');}}
     return`<section class="fsec" id="fsec-${k}" data-tcol="${bi}"><header class="fban" style="background-image:url('img/r_${k}_e${e}.webp')"><h3>${BRANCHES[bi]}</h3><p class="fcnt">${cntTxt(Z)}</p></header><div class="fpath${side.length?'':' fwide'}">${o}</div></section>`;};
   const cr=F.res&&TECH_BY[F.res.id];
-  let h=`<div class="fo"><h2>Forschung · ${EPOCHS[e].name}</h2><p class="sub rsubl">${rate.toLocaleString('de-DE')} Punkte pro Runde${cr?` · ${tName(f,cr)} in ${Math.max(1,Math.ceil(((cr.rep?repCost(f,cr.br):tCost(f,cr))-F.res.prog)/rate))} Runden`:' · Wähle ein Ziel'}${cr&&!cr.rep?` <button class="btn rmap" id="tecMap" title="Wer kennt ${esc(tName(f,cr))}? Auf der Karte zeigen">📜 Wer kennt es?</button>`:''}</p>`;
+  let h=`<div class="fo"><h2>Forschung · ${EPOCHS[e].name}</h2><p class="sub rsubl">${rate.toLocaleString('de-DE')} Punkte pro Runde${cr?` · ${tName(f,cr)} in ${Math.max(1,Math.ceil(((cr.rep?repCost(f,cr.br):tCost(f,cr))-F.res.prog)/foSchritt(f,cr,rate)))} Runden`:' · Wähle ein Ziel'}${cr&&!cr.rep?` <button class="btn rmap" id="tecMap" title="Wer kennt ${esc(tName(f,cr))}? Auf der Karte zeigen">📜 Wer kennt es?</button>`:''}</p>`;
   // Ziel-Banner: das Tor zur nächsten Epoche
   {const W=TECH_BY['wende'+e];
    if(W){const N=wendeNeed(f,W),X=epochState(),nx=EPOCHS[e+1],s=stOf(W);
