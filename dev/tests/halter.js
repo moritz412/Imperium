@@ -1,5 +1,5 @@
 // Wer hält eine beendete Schlacht fest? Kürzester Weg von der Wurzel zu jedem Objekt mit Feld __marke<i> im Speicherabbild (speicher_mess.js, HALTER=1).
-module.exports=async p=>{await p.evaluate(()=>(window.__w||[]).forEach((w,i)=>{const a=w.deref();if(a)a['__marke'+i]={i};}));
+module.exports=async p=>{await p.evaluate(()=>{window.__f=null;},0);await p.evaluate(()=>(window.__w||[]).forEach((w,i)=>{const a=w.deref();if(a)a['__marke'+i]={i};}));
  const c=await p.context().newCDPSession(p),T=[];c.on('HeapProfiler.addHeapSnapshotChunk',x=>T.push(x.chunk));await c.send('HeapProfiler.collectGarbage');await c.send('HeapProfiler.takeHeapSnapshot',{reportProgress:false});
  const H=JSON.parse(T.join('')),M=H.snapshot.meta,N=H.nodes,E=H.edges,S=H.strings,nf=M.node_fields.length,ef=M.edge_fields.length,nT=M.node_types[0],eT=M.edge_types[0],n=N.length/nf,first=new Int32Array(n+1);
  for(let i=0,e=0;i<n;i++){first[i]=e;e+=N[i*nf+4]*ef;first[i+1]=e;}
