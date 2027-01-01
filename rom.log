@@ -1,0 +1,2969 @@
+[36] Völkerwanderung {"ep":1,"runde":34,"wahl":["rom","westrom","ostgoten"],"volk":"Rom","orte":16}
+[46] Mittelalter {"ep":2,"jahr":900,"runde":66,"wahl":["rom","kirchenstaat","sizilien_kgr"],"volk":"Rom","orte":32}
+[58] Frühe Neuzeit {"ep":3,"jahr":1500,"runde":98,"wahl":["rom","italien_staaten"],"volk":"Rom","orte":44}
+[73] Vor dem Wechsel {"runde":129,"jahr":1748,"herr":"Cornelia 68","haus":"Caetani","orte":53,"titel":"Kaiserin des Römischen Reichs","aemter":"Schatzmeister, Generalkapitän, Bibliothekar, Hofarchitekt, Gesandter, Feldzeugmeister, Großkanzler"}
+[156]   [laden 1] ✕ Du beherrschst den Po Von der Quelle bis zur Mündung fahren die Kähne unter deinem Schutz. Weiter
+      » ✕ | Weiter
+[193] Bild a weit
+[205] Bild a nah
+[216] Bild a hof
+[227] Bild a fam
+[240] Bild a amt
+[250] Bild a stadt
+[264] Bild a ort
+[277] Bild a heer
+[286] Bild a reg
+[289]   GOLD Runde 94066 -> 95533
+[317]   [wechsel 1] Das Zeitalter der Frühen Neuzeit endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 23 große Städte 44 → 53 Orte 19 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 16. von 30 1. Rhomäerreich 53 Orte 2. Burgund 70 Orte 3. Mamluken 41 Orte 16. Rom 53 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[326]   [wechsel 2] 1790 n. Chr. · 34 Jahre später Napoleonisches Zeitalter Massenheere und Nationen bestimmen die Zeit. Revolution und Nation Es drohen Völker, die eigene Staaten wollen, und Generäle, die nach der Krone greifen. Was jetzt hilft Fabriken und Chausseen tragen die Wirtschaft. 6 Runden Schonfrist 18 Einheiten und 86 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Carolina aus dem Haus Chigi folgt auf Cornelia. Wohin entwickelt sich dein Volk? Rom Das alte Reich besteht weiter, unter seinem Kaiser. Name und Farbe bleiben. Königreich Italien Italien unter der Trikolore. Alles, was sich geändert hat
+      » Rom Das alte Reich besteht weiter, unter seinem Ka | Königreich Italien Italien unter der Trikolore. | Alles, was sich geändert hat | ✕
+[337]   [wechsel 3] Epochenwechsel · Entscheidung Die Nation erwacht Aus Untertanen werden Bürger. Sie wollen mitreden, und sie sind bereit, für ihr Land zu marschieren. Was bleibt Vermächtnis Blüte der Kultur · Ordnung +0,5 dauerhaft Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Eroberer · Angriff +5 % dauerhaft Das Volk zu den Waffen rufen Angriff +10 % für 40 Runden, Ordnung −1 für 20 Runden Reformen von oben Ordnung +1, Forschung +10 % für 40 Runden Am Alten festhalten Garnison +25 %, Forschung −10 % für 40 Runden
+      » ✕ | Das Volk zu den Waffen rufen Angriff +10 % für 40  | Reformen von oben Ordnung +1, Forschung +10 % für  | Am Alten festhalten Garnison +25 %, Forschung −10 
+[347]   [wechsel 4] Epochenwechsel · Reform Eine Reform für Rom Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 1250 Gold nachholen. Konskription Angriff +8 %, dauerhaft Bürgerliches Gesetzbuch Ordnung +1, dauerhaft Präfekturen Steuern +6 %, dauerhaft
+      » ✕ | Konskription Angriff +8 %, dauerhaft | Bürgerliches Gesetzbuch Ordnung +1, dauerhaft | Präfekturen Steuern +6 %, dauerhaft
+[356]   [wechsel 5] ✕ Sieg: Kultur 1790 n. Chr. · Runde 130 Rom prägt Kunst, Wissen und Glauben eines ganzen Kontinents. Du kannst weiterspielen, solange du willst. Das Buch des Reiches Rückblick Weiterspielen
+      » ✕ | Das Buch des Reiches | Rückblick | Weiterspielen
+[377] Nach dem Wechsel {
+ "ep": 4,
+ "jahr": 1790,
+ "volk": "Rom",
+ "titel": "Kaiserin des Römischen Reichs",
+ "staat": "Kaiserreich",
+ "herr": "Carolina 45",
+ "haus": "Haus Chigi",
+ "fam": [
+  "Tito 22",
+  "Marianna 11"
+ ],
+ "hof": [
+  "Kriegsminister Filippo Chigi",
+  "Präsident der Akademie Alessandro Braschi",
+  "Generalingenieur Sigismondo Torlonia",
+  "Staatskanzler Camillo Barberini",
+  "Außenminister Luigi Braschi",
+  "Finanzminister Sigismondo Ruspoli"
+ ],
+ "hofN": 6,
+ "hofV": 6,
+ "gov": [
+  "Filippo Altieri",
+  "Paolo Rospigliosi",
+  "Alessandro Altieri"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Der älteste Thron Europas – Im Jahr 1790 regiert in Rom ein Kaiser, dessen Titel Augustus zuerst trug. 53 Orte gehorchen ihm. Auf den Plätzen lesen Studenten laut aus Schriften über die alte Republik. Der Kaiser lässt sie lesen und die Garde zählen.",
+ "ki": [
+  "Kaiser der Franzosen Nicolas, Haus Bourbon",
+  "Statthalter der Niederlande Willem, Haus Bonaparte",
+  "Herzog von Rumelien Karađorđe, Haus Karađorđević",
+  "Sultan der Osmanen Selim, Haus der Osmanen",
+  "König von Anatolien und Syrien und Mesopotamien Konstantinos, Haus Kapodistrias",
+  "Fürstin von Rumänien Safta, Haus Ghica",
+  "Negus Nagast von Ägypten und Persien Wolde Selassie, Haus der Salomoniden",
+  "Sultan von Sudan Ibrahima Sori, Haus des Karamoko Alfa",
+  "Beglerbeg von Mesopotamien Nasir, Haus der Yufiriden",
+  "Präsident von Mexiko Francisco, Haus Guerrero",
+  "Präsident von Peru Mariano, Haus San Martín",
+  "Maharaja von Hindustan Babur, Haus der Timuriden",
+  "Sultanin von Swahili-Küste und Madagaskar Zvita, Haus Torwa",
+  "Sultanin von Hochland von Simbabwe Zvita, Haus Torwa"
+ ]
+}
+[377] PASS Epoche 4 erreicht
+[377] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  5 von 5
+[377] PASS Herrscher bleibt Kaiser  Kaiserin des Römischen Reichs
+[377] PASS Herrschername der Zeit  Carolina 45, Haus Chigi
+[377] PASS Hofämter bleiben besetzt  ["Kriegsminister Filippo Chigi","Präsident der Akademie Alessandro Braschi","Generalingenieur Sigismondo Torlonia","Staatskanzler Camillo Barberini","Außenminister Luigi Braschi","Finanzminister Sigismondo Ruspoli"]
+[377] PASS Statthalter sind Nachfolger  ["Filippo Altieri","Paolo Rospigliosi","Alessandro Altieri"]
+[377] PASS Kein Computerreich mit Haus der Antike  []
+[377] TAFEL rom {
+ "name": "Rom",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Domenico Braschi, Alessandro Barberini, Marcantonio Ruspoli, Paolo Torlonia, Domenico Rospigliosi, Luigi Altieri, Luigi Ruspoli, Filippo Barberini",
+ "herr": "Tito, Costantino, Aurelio, Flavio, Aurelio, Marcello",
+ "frau": "Teresa, Marianna, Luisa, Giulia, Paolina",
+ "haus": [
+  "Colonna",
+  "Borghese",
+  "Chigi",
+  "Rospigliosi"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der älteste Thron Europas",
+ "kapiteltext": "Im Jahr 1790 regiert in Rom ein Kaiser, dessen Titel Augustus zuerst trug. 53 Orte gehorchen ihm. Auf den Plätzen lesen Studenten laut aus Schriften über die alte Republik. Der Kaiser lässt sie lesen ",
+ "schritte": "Brot und Arbeit | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Luigi Altieri, Marcantonio Chigi, Giuseppe Colonna, Sigismondo Odescalchi, Luigi Torlonia, Alessandro Altieri, Filippo Odescalchi, Vincenzo Braschi",
+ "herr": "Flavio, Aurelio, Tito, Aurelio, Costantino, Costantino",
+ "frau": "Livia, Marianna, Vittoria, Vittoria, Paolina",
+ "haus": [
+  "Colonna",
+  "Borghese",
+  "Chigi",
+  "Rospigliosi"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der älteste Thron Europas",
+ "kapiteltext": "Im Jahr 1790 regiert in Rom ein Kaiser, dessen Titel Augustus zuerst trug. 53 Orte gehorchen ihm. Auf den Plätzen lesen Studenten laut aus Schriften über die alte Republik. Der Kaiser lässt sie lesen ",
+ "schritte": "Brot und Arbeit | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Ioannis Mavrokordatos, Grigorios Mavrokordatos, Konstantinos Ypsilantis, Alexandros Soutsos, Konstantinos Palaiologos, Konstantinos Mourouzis, Michail Laskaris, Theodoros Ypsilantis",
+ "herr": "Andronikos, Alexandros, Konstantinos, Ioannis, Ioannis, Theodoros",
+ "frau": "Anna, Sofia, Ralou, Manto, Eleni",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_kaukasisch_n1",
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Konstantinos Soutsos, Theodoros Mourouzis, Emmanouil Mourouzis, Emmanouil Palaiologos, Dimitrios Mourouzis, Andreas Kallergis, Michail Mourouzis, Alexandros Soutsos",
+ "herr": "Andronikos, Manouil, Andronikos, Konstantinos, Manouil, Theodoros",
+ "frau": "Manto, Zoe, Laskarina, Maria, Zoe",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "vm_kaukasisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Konstantinos Laskaris, Nikolaos Ypsilantis, Panagiotis Mavrokordatos, Ioannis Karatzas, Dimitrios Kantakouzinos, Panagiotis Kantakouzinos, Nikolaos Kallergis, Theodoros Soutsos",
+ "herr": "Ioannis, Ioannis, Alexandros, Alexandros, Michail, Ioannis",
+ "frau": "Manto, Zoe, Sofia, Laskarina, Maria",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_kaukasisch_n1",
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat"
+ ],
+ "staat": "Herrschaft der Kirche",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Camillo Massimo, Bartolomeo Barberini, Marcantonio Orsini, Pompeo Colonna, Alessandro Colonna, Prospero Massimo, Fabrizio Savelli, Pompeo Barberini",
+ "herr": "Pompeo, Camillo, Alessandro, Camillo, Marcantonio, Camillo",
+ "frau": "Felice, Olimpia, Vittoria, Felice, Lavinia",
+ "haus": [
+  "Braschi",
+  "Chiaramonti",
+  "Rezzonico"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der Papst und die Kanonen",
+ "kapiteltext": "Die neuen Herren Europas glauben an Vernunft, Artillerie und gelegentlich an Gott. In Rom weiß man, dass Reiche kommen und gehen. Man hofft nur, dass sie nicht durch Rom gehen.",
+ "schritte": "Die Engelsburg rüstet sich | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signora der Italienischen Staaten / Signoria",
+  "Herzogin von Süditalien / Herzogtum",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Achille Severoli, Pietro Severoli, Achille Melzi d’Eril, Francesco Fontanelli, Giovanni Prina, Pietro Fontanelli, Antonio Pino, Teodoro Lechi",
+ "herr": "Giuseppe, Francesco, Carlo, Teodoro, Achille, Carlo",
+ "frau": "Teresa, Luisa, Teresa, Carolina, Teresa",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL italien {
+ "name": "Königreich Italien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Domenico Melzi d’Eril, Achille Severoli, Teodoro Lechi, Francesco Lechi, Francesco Fontanelli, Carlo Prina, Francesco Pino, Giuseppe Pino",
+ "herr": "Domenico, Teodoro, Carlo, Domenico, Giovanni, Luigi",
+ "frau": "Carolina, Carolina, Carolina, Giulia, Carolina",
+ "haus": [
+  "Bonaparte",
+  "Savoyen",
+  "Este"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL rom_rep {
+ "name": "Römische Republik",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Gelehrter der Republik, Generalingenieur, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "Domenico Prina, Francesco Pino, Domenico Pino, Pietro Prina, Achille Pino, Luigi Severoli, Achille Caprara, Domenico Lechi",
+ "herr": "Antonio, Francesco, Achille, Giuseppe, Francesco, Francesco",
+ "frau": "Luisa, Luisa, Giulia, Teresa, Teresa",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Sizilien / Königreich",
+  "Königin von Sizilien / Königreich",
+  "Königin von Sizilien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Tiberio Micheroux, Giovanni Colonna, Luigi d'Avalos, Diego d'Avalos, Gennaro Micheroux, Tiberio Colonna, Gennaro Filangieri, Giuseppe Acton",
+ "herr": "Giuseppe, Giovanni, Luigi, Francesco, Mario, Carlo",
+ "frau": "Carolina, Luisa, Carolina, Eleonora, Carolina",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Ventimiglia"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Neapel / Königreich",
+  "Königin von Neapel / Königreich",
+  "Königin von Neapel / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Carlo Micheroux, Francesco Filangieri, Carlo Acton, Giuseppe Acton, Giovanni Caracciolo, Tiberio d'Avalos, Carlo d'Avalos, Mario Ruffo",
+ "herr": "Tiberio, Giuseppe, Francesco, Mario, Gennaro, Carlo",
+ "frau": "Luisa, Giovanna, Giovanna, Eleonora, Carolina",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Murat",
+  "Ruffo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL sardinien_p {
+ "name": "Piemont-Sardinien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Sardinien / Königreich",
+  "Königin von Sardinien / Königreich",
+  "Königin von Sardinien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Luigi Colli, Luigi di Revel, Ignazio Costa, Ignazio Costa, Carlo di Sant'Andrea, Ignazio Colli, Giuseppe di Savoia, Amedeo di Revel",
+ "herr": "Michelangelo, Filippo, Filippo, Ignazio, Filippo, Filippo",
+ "frau": "Giuseppina, Giuseppina, Clotilde, Maria, Teresa",
+ "haus": [
+  "Savoyen",
+  "Carignan"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik"
+ ],
+ "staat": "Republik unter dem Dogen",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Alvise Emo, Enrico Barbarigo, Andrea Candiano, Leonardo Morosini, Vitale Venier, Leonardo Contarini, Nicolò Candiano, Marco Dandolo",
+ "herr": "Marco, Domenico, Francesco, Domenico, Marco, Leonardo",
+ "frau": "Bianca, Caterina, Caterina, Caterina, Caterina",
+ "haus": [
+  "Manin",
+  "Mocenigo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL griechenland {
+ "name": "Griechenland",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürstin der Griechen / Fürstentum",
+  "Fürstin der Griechen / Fürstentum",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Theodoros Botsaris, Konstantinos Mavromichalis, Odysseas Kolokotronis, Kitsos Karaiskakis, Konstantinos Kolokotronis, Andreas Diakos, Petros Diakos, Markos Karaiskakis",
+ "herr": "Theodoros, Kitsos, Odysseas, Georgios, Theodoros, Theodoros",
+ "frau": "Laskarina, Manto, Manto, Despo, Laskarina",
+ "haus": [
+  "Kapodistrias",
+  "Mavromichalis",
+  "Ypsilantis"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Hellas erhebt sich",
+ "kapiteltext": "In den Bergen singen sie wieder alte Lieder mit neuen Strophen. Kaufleute aus Odessa und Marseille schicken Geld, Gelehrte schicken Ratschläge. Rom kann beides brauchen, das Geld dringender.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat"
+ ],
+ "staat": "Sultanat",
+ "amt": "Defterdar, Serasker, Hofastronom, Hofarchitekt, Reis Efendi, Aga der Janitscharen, Großwesir, Beylerbey",
+ "namen": "Murad Agha, Süleyman Sokollu, Sinan Pascha, Sinan Pascha, Hüseyin Köprülü, Kara Mustafa Çelebi, Lala Mustafa Köprülü, Sinan Köprülü",
+ "herr": "Ibrahim, Murad, Osman, Lala Mustafa, Selim, Osman",
+ "frau": "Mihrimah, Hafsa, Hafsa, Mihrimah, Nurbanu",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Nizam-Infanterie, Yaya-Fußkämpfer, Tüfek-Schützen, Timarioten, Topçu-Batterien",
+ "gesicht": [
+  "vm_arabisch_n1",
+  "vm_arabisch_x1",
+  "vm_arabisch_m1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Die neue Ordnung",
+ "kapiteltext": "Der Sultan hat ein Heer nach europäischem Muster aufgestellt. Die Janitscharen finden das beleidigend und lassen es ihn wissen, indem sie ihre Suppenkessel umwerfen. In den Provinzen regieren Statthal",
+ "schritte": "Batterien am Bosporus | Die Provinzen kehren heim | Das Feld der Entscheidung"
+}
+[377] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Königin von Frankreich / Königreich",
+  "Königin von Frankreich / Königreich",
+  "Königin von Frankreich / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Michel Berthier, Michel Ney, Jean-Baptiste Kellermann, Louis-Nicolas Kellermann, Lazare Soult, Jean Berthier, André Kellermann, Nicolas Kellermann",
+ "herr": "Lazare, Gilbert, Lazare, Louis-Nicolas, Lazare, Michel",
+ "frau": "Joséphine, Désirée, Joséphine, Pauline, Désirée",
+ "haus": [
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Ein König im Sturm",
+ "kapiteltext": "Der Schatz ist leer, und in Rom sprechen Menschen über Politik, die früher über das Wetter sprachen. Ein König, der jetzt zuhört, könnte einer bleiben.",
+ "schritte": "Straßen nach Paris | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL frankreich_kaiser {
+ "name": "Französisches Kaiserreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich durch Volksabstimmung",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Joachim Jourdan, François Kléber, Auguste Desaix, Louis Moreau, André Desaix, Lazare Desaix, Étienne Augereau, Laurent Marceau",
+ "herr": "Jean, Jean, Jean, Étienne, Charles, François",
+ "frau": "Joséphine, Hortense, Germaine, Thérésa, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Garde-Grenadiere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der Adler fliegt",
+ "kapiteltext": "Der Kaiser der Franzosen schläft vier Stunden und diktiert drei Briefe zugleich. In Rom baut man Triumphbögen auf Vorrat. Seine Marschälle waren Söhne von Gastwirten und sind jetzt Herzöge.",
+ "schritte": "Straßen nach Paris | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL frankrep {
+ "name": "Französische Republik",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Bürgerrepräsentant der Französischen Republik / Republik",
+  "Direktor der Französischen Republik / Republik",
+  "Erster Konsul der Französischen Republik / Republik",
+  "Erster Konsul der Französischen Republik / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Jean Hoche, Charles Kléber, Lazare Hoche, Jean Jourdan, Étienne Marceau, Joachim Dumouriez, Étienne Desaix, Jean-Baptiste Hoche",
+ "herr": "Auguste, André, François, Nicolas, Joachim, Charles",
+ "frau": "Pauline, Thérésa, Thérésa, Thérésa, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Bürger, zu den Waffen",
+ "kapiteltext": "Die Republik hat vierzehn Armeen und kein Brot. Ihre Soldaten tragen Holzschuhe und singen. Ringsum beraten Könige, wie man ein Volk bestraft.",
+ "schritte": "Das Brot der Republik | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL grossbritannien {
+ "name": "Großbritannien",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich"
+ ],
+ "staat": "Monarchie mit Parlament",
+ "amt": "Schatzkanzler, Oberbefehlshaber, Königlicher Astronom, Königlicher Architekt, Außenminister, Generalquartiermeister, Premierminister, Lord Lieutenant",
+ "namen": "Charles Moore, Thomas Crauford, Charles Crauford, David Abercromby, John Beresford, Ralph Crauford, James Cathcart, David Abercromby",
+ "herr": "Cuthbert, Arthur, Charles, Rowland, Cuthbert, William",
+ "frau": "Caroline, Charlotte, Augusta, Caroline, Georgiana",
+ "haus": [
+  "Hannover",
+  "Stuart",
+  "Wellesley"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Rotröcke, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Insel bezahlt",
+ "kapiteltext": "In Rom rechnet man: Ein fremder Soldat kostet weniger als ein eigener, und ein Schiff weniger als ein verlorener Hafen. Also zahlt die Insel, baut Schiffe und wartet, bis die anderen müde sind.",
+ "schritte": "Die Docks | Verträge und Zölle | Das Feld der Entscheidung"
+}
+[377] TAFEL oesterreich {
+ "name": "Kaisertum Österreich",
+ "kultur": "keltisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum"
+ ],
+ "staat": "Kaisertum",
+ "amt": "Hofkammerpräsident, Feldmarschall, Präsident der Akademie, Hofbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Gouverneur",
+ "namen": "Michael Radetzky, Karl Philipp von Hiller, Peter von Wurmser, Dagobert Mack, Heinrich von Liechtenstein, Andreas von Hiller, Michael von Kray, Karl Philipp von Bellegarde",
+ "herr": "Friedrich, Maximilian, Heinrich, Dagobert, Karl, Karl",
+ "frau": "Caroline, Caroline, Maria Theresia, Maria Theresia, Maria Theresia",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der geduldige Kaiser",
+ "kapiteltext": "In Rom verliert man Schlachten mit Haltung und gewinnt Frieden mit Ausdauer. Kein Haus Europas hat öfter verhandelt. Die Regimenter sprechen elf Sprachen und fluchen in allen.",
+ "schritte": "Die Basteien der Hauptstadt | Erblande | Das Feld der Entscheidung"
+}
+[377] TAFEL preussen {
+ "name": "Königreich Preußen",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Feldmarschall, Präsident der Akademie, Oberbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Oberpräsident",
+ "namen": "Gebhard von Tauentzien, Bogislav von Gneisenau, Friedrich von Yorck, Gerhard von Bülow, Hans Joachim von Möllendorff, Gerhard von Bülow, Bogislav von Kleist, Friedrich von Tauentzien",
+ "herr": "Bogislav, Hans David, Friedrich Wilhelm, Bogislav, Ferdinand, Friedrich Wilhelm",
+ "frau": "Luise, Friederike, Marie, Luise, Wilhelmine",
+ "haus": [
+  "Hohenzollern",
+  "Hohenzollern-Schwedt"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Gold gab ich für Eisen",
+ "kapiteltext": "Der alte Fritz ist tot, aber in Rom marschiert man noch immer nach seinem Takt. Andere Heere haben inzwischen laufen gelernt. Junge Offiziere schreiben Denkschriften und hoffen, dass jemand sie liest,",
+ "schritte": "Freie Bauern, freie Gewerbe | Flicken auf der Landkarte | Das Feld der Entscheidung"
+}
+[377] TAFEL russland {
+ "name": "Russisches Reich",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich"
+ ],
+ "staat": "Autokratie",
+ "amt": "Finanzminister, Feldmarschall, Präsident der Akademie, Hofarchitekt, Außenminister, Generalquartiermeister, Reichskanzler, Gouverneur",
+ "namen": "Denis Platow, Iwan Suworow, Nikolai Potjomkin, Iwan Rumjanzew, Dmitri Kutusow, Denis Suworow, Nikolai Miloradowitsch, Dmitri Kutusow",
+ "herr": "Pawel, Fjodor, Denis, Matwei, Nikolai, Alexei",
+ "frau": "Jekaterina, Maria, Jelisaweta, Jelisaweta, Darja",
+ "haus": [
+  "Romanow",
+  "Orlow",
+  "Golizyn"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kosaken, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_latein_n1",
+  "vm_slawisch_n1"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "General Winter dient mit",
+ "kapiteltext": "Zwischen Rom und der Grenze liegt so viel Land, dass sich schon mancher Eroberer darin verlaufen hat. Der Zar spricht Französisch bei Tisch und Russisch mit Gott.",
+ "schritte": "Die Hauptstadt wird fest | Zum nächsten Meer | Das Feld der Entscheidung"
+}
+[377] TAFEL spanien {
+ "name": "Königreich Spanien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "Königin von Spanien / Königreich",
+  "Königin von Spanien / Königreich",
+  "Königin von Spanien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Generalkapitän, Präsident der Akademie, Hofbaumeister, Botschafter, Generalinspekteur, Erster Staatssekretär, Intendant",
+ "namen": "Francisco de Palafox, Luis Gravina, Agustín Blake, José Reding, Teodoro Gravina, Joaquín de Aranda, Manuel Reding, Gregorio de Palafox",
+ "herr": "Pedro, Joaquín, Luis, Luis, Ventura, José",
+ "frau": "Agustina, Cayetana, Cayetana, Cayetana, Josefa",
+ "haus": [
+  "Borbón",
+  "Alba",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der kleine Krieg",
+ "kapiteltext": "In Rom hat man sich daran gewöhnt, dass das Silber von weit her kommt. Nun kommen von weit her auch Erklärungen, man wolle es künftig behalten. In den Bergen ölen die Bauern derweil ihre Flinten.",
+ "schritte": "Was das Silber übrig ließ | Die Halbinsel | Das Feld der Entscheidung"
+}
+[377] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Hofkammerpräsident, Feldmarschall, Präsident der Akademie, Hofbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Gouverneur",
+ "namen": "Michael Mack, Johann von Hiller, Josef Mack, Michael von Bellegarde, Peter Alvinczy, Dagobert von Schwarzenberg, Dagobert von Liechtenstein, Andreas Mack",
+ "herr": "Karl Philipp, Karl, Dagobert, Josef, Heinrich, Peter",
+ "frau": "Caroline, Leopoldine, Luise, Leopoldine, Leopoldine",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der geduldige Kaiser",
+ "kapiteltext": "In Rom verliert man Schlachten mit Haltung und gewinnt Frieden mit Ausdauer. Kein Haus Europas hat öfter verhandelt. Die Regimenter sprechen elf Sprachen und fluchen in allen.",
+ "schritte": "Die Basteien der Hauptstadt | Erblande | Das Feld der Entscheidung"
+}
+[377] TAFEL usa {
+ "name": "Vereinigte Staaten",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Bibliothekar des Kongresses, Architekt des Kapitols, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "John Morgan, Benjamin Hamilton, Israel Gates, Henry Dearborn, Thomas Gates, Andrew Hamilton, Anthony Lincoln, Benjamin Sullivan",
+ "herr": "Anthony, Nathanael, Nathanael, Nathanael, Nathanael, Anthony",
+ "frau": "Dolley, Betsy, Abigail, Martha, Dolley",
+ "haus": [
+  "Washington",
+  "Adams",
+  "Jefferson"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Kontinentalarmee, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Ein Volk ohne König",
+ "kapiteltext": "In Rom wählt man sein Oberhaupt, und wer verliert, schreibt wütende Briefe an die Zeitung statt ein Heer zu sammeln. Europas Höfe geben der Sache zehn Jahre.",
+ "schritte": "Der freie Hafen | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL haiti {
+ "name": "Haiti",
+ "kultur": "afrikanisch",
+ "bild": "afrikanisch",
+ "titel": [
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Gelehrter der Republik, Generalingenieur, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "Henri Bélair, Alexandre Biassou, Toussaint Christophe, Alexandre Louverture, Moïse Christophe, Alexandre Bélair, André Dessalines, Toussaint Dessalines",
+ "herr": "Toussaint, André, Moïse, Toussaint, Alexandre, Alexandre",
+ "frau": "Suzanne, Catherine, Marie-Jeanne, Marie-Jeanne, Suzanne",
+ "haus": [
+  "Louverture",
+  "Dessalines",
+  "Christophe",
+  "Pétion"
+ ],
+ "truppen": "Speerkrieger, Schwertkrieger, Musketenschützen, Lanzenreiter, Kanonen",
+ "gesicht": [
+  "vm_afrikanisch_n1",
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1"
+ ],
+ "hof": [
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1",
+  "vm_afrikanisch_n1",
+  "hof_statthalter_afrika",
+  "hof_berater_afrika",
+  "vm_habescha_n1"
+ ],
+ "portraet": "afrika",
+ "kapitel": "Ein Volk ohne König",
+ "kapiteltext": "In Rom wählt man sein Oberhaupt, und wer verliert, schreibt wütende Briefe an die Zeitung statt ein Heer zu sammeln. Europas Höfe geben der Sache zehn Jahre.",
+ "schritte": "Der freie Hafen | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL polen {
+ "name": "Polen-Litauen",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich"
+ ],
+ "staat": "Monarchie mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Krzysztof Potocki, Konstanty Tarnowski, Mikołaj Lubomirski, Mikołaj Lubomirski, Konstanty Firlej, Jakub Lubomirski, Stefan Poniatowski, Mikołaj Czartoryski",
+ "herr": "Józef, Tadeusz, Stefan, Jerzy, Jerzy, Krzysztof",
+ "frau": "Katarzyna, Marysieńka, Anna, Barbara, Izabela",
+ "haus": [
+  "Poniatowski",
+  "Czartoryski",
+  "Potocki"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Flügelhusaren, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Polen-Litauen",
+ "kapiteltext": "Die Zeit verlangt viel von Polen-Litauen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[377] TAFEL schweden {
+ "name": "Schweden",
+ "kultur": "nordisch",
+ "bild": "nordisch",
+ "titel": [
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Gustaf von Döbeln, Axel von Döbeln, Curt af Ugglas, Fredrik Adlercreutz, Fredrik Adlercreutz, Fredrik von Döbeln, Carl Armfelt, Hans Cronstedt",
+ "herr": "Karl August, Axel, Johan, Johan, Curt, Curt",
+ "frau": "Ulrika, Lovisa, Ulrika, Ulrika, Lovisa",
+ "haus": [
+  "Holstein-Gottorp",
+  "Bernadotte",
+  "Fersen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Schweden",
+ "kapiteltext": "Die Zeit verlangt viel von Schweden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[377] TAFEL rheinbund {
+ "name": "Rheinbund",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Bund der Fürsten",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Karl Philipp von Württemberg, Dominikus von Wrede, Friedrich von Hessen, Karl Philipp von Baden, Ludwig von Thurn und Taxis, Erasmus von Baden, Wilhelm von Dalberg, Ludwig von Württemberg",
+ "herr": "Ludwig, Wilhelm, Clemens, Dominikus, Clemens, Karl",
+ "frau": "Charlotte, Karoline, Auguste, Auguste, Auguste",
+ "haus": [
+  "Wittelsbacher",
+  "Württemberg",
+  "Baden",
+  "Hessen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Gold gab ich für Eisen",
+ "kapiteltext": "Der alte Fritz ist tot, aber in Rom marschiert man noch immer nach seinem Takt. Andere Heere haben inzwischen laufen gelernt. Junge Offiziere schreiben Denkschriften und hoffen, dass jemand sie liest,",
+ "schritte": "Freie Bauern, freie Gewerbe | Flicken auf der Landkarte | Das Feld der Entscheidung"
+}
+[377] PASS Gesichter um 1800: rom
+[377] PASS Gesichter um 1800: westrom
+[377] PASS Gesichter um 1800: ostrom
+[377] PASS Gesichter um 1800: byzanz
+[377] PASS Gesichter um 1800: rhomaeer
+[377] PASS Gesichter um 1800: kirchenstaat
+[377] PASS Gesichter um 1800: italien_staaten
+[377] PASS Gesichter um 1800: italien
+[377] PASS Gesichter um 1800: rom_rep
+[377] PASS Gesichter um 1800: sizilien_kgr
+[377] PASS Gesichter um 1800: neapel
+[377] PASS Gesichter um 1800: sardinien_p
+[377] PASS Gesichter um 1800: venedig
+[377] PASS Gesichter um 1800: griechenland
+[377] PASS Gesichter um 1800: frankreich_nz
+[377] PASS Gesichter um 1800: frankreich_kaiser
+[377] PASS Gesichter um 1800: frankrep
+[377] PASS Gesichter um 1800: grossbritannien
+[377] PASS Gesichter um 1800: oesterreich
+[377] PASS Gesichter um 1800: preussen
+[377] PASS Gesichter um 1800: russland
+[377] PASS Gesichter um 1800: spanien
+[377] PASS Gesichter um 1800: habsburg
+[377] PASS Gesichter um 1800: usa
+[377] PASS Gesichter um 1800: polen
+[377] PASS Gesichter um 1800: schweden
+[377] PASS Gesichter um 1800: rheinbund
+[377] PASS Keine mongolischen Ämter bei Osmanen  Defterdar, Serasker, Hofastronom, Hofarchitekt, Reis Efendi, Aga der Janitscharen, Großwesir, Beylerbey
+[377] PASS Titel frankreich_kaiser  ["Kaiserin der Franzosen","Kaiserin der Franzosen","Kaiserin der Franzosen","Kaiserin der Franzosen"]
+[377] PASS Titel frankrep  ["Bürgerrepräsentant der Französischen Republik","Direktor der Französischen Republik","Erster Konsul der Französischen Republik","Erster Konsul der Französischen Republik"]
+[377] PASS Titel usa  ["Präsidentin der Vereinigten Staaten","Präsidentin der Vereinigten Staaten","Präsidentin der Vereinigten Staaten","Präsidentin der Vereinigten Staaten"]
+[377] PASS Titel rom_rep  ["Konsulin der Römischen Republik","Konsulin der Römischen Republik","Konsulin der Römischen Republik","Konsulin der Römischen Republik"]
+[377] PASS Titel oesterreich  ["Kaiserin von Österreich","Kaiserin von Österreich","Kaiserin von Österreich","Kaiserin von Österreich"]
+[377] PASS Titel russland  ["Zarin aller Reußen","Zarin aller Reußen","Zarin aller Reußen","Zarin aller Reußen"]
+[377] PASS Titel grossbritannien  ["Königin von Großbritannien","Königin von Großbritannien","Königin von Großbritannien","Königin von Großbritannien"]
+[377] PASS Titel preussen  ["Königin von Preußen","Königin von Preußen","Königin von Preußen","Königin von Preußen"]
+[377] PASS Titel osmanen  ["Sultanin der Osmanen","Sultanin der Osmanen","Sultanin der Osmanen","Sultanin der Osmanen"]
+[377] PASS Titel rom  ["Kaiserin des Römischen Reichs","Kaiserin des Römischen Reichs","Kaiserin des Römischen Reichs","Kaiserin des Römischen Reichs"]
+[377] PASS Titel venedig  ["Dogin von Venedig","Dogin von Venedig","Dogin von Venedig","Dogin von Venedig"]
+[377] PASS Kein „Nationalstaat“ für alle
+[377] PASS Eigene Kapitel  ["polen","schweden"]
+[377] Republik [{"v":"frankrep","gesetz":"rep","alt":"Carolina","neu":"Baldassarre Barberini","titel":"Erster Konsul der Französischen Republik","sohn":["Tito","Marianna"],"fehler":0},{"v":"usa","gesetz":"rep","alt":"Carolina","neu":"Andrew Pickering","titel":"Präsident der Vereinigten Staaten","sohn":["Tito","Marianna"],"fehler":0},{"v":"rom_rep","gesetz":"rep","alt":"Carolina","neu":"Baldassarre Barberini","titel":"Konsul der Römischen Republik","sohn":["Tito","Marianna"],"fehler":0}]
+[377] PASS Republiken wählen  ["frankrep: Carolina -> Baldassarre Barberini","usa: Carolina -> Andrew Pickering","rom_rep: Carolina -> Baldassarre Barberini"]
+[377] FORSCH {"runde":0,"ep":4,"jahr":1790,"rate":189.4,"offen":5,"ohneWende":5,"kosten":215,"epGesamt":21,"epMein":0,"res":null}
+[377] (kurzer Sprung: dieselben Menschen)
+[377] TAFEL rom {
+ "name": "Rom",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich",
+  "Kaiserin des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Domenico Braschi, Alessandro Barberini, Marcantonio Ruspoli, Paolo Torlonia, Domenico Rospigliosi, Luigi Altieri, Luigi Ruspoli, Filippo Barberini",
+ "herr": "Tito, Costantino, Aurelio, Flavio, Aurelio, Marcello",
+ "frau": "Teresa, Marianna, Luisa, Giulia, Paolina",
+ "haus": [
+  "Colonna",
+  "Borghese",
+  "Chigi",
+  "Rospigliosi"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der älteste Thron Europas",
+ "kapiteltext": "Im Jahr 1790 regiert in Rom ein Kaiser, dessen Titel Augustus zuerst trug. 53 Orte gehorchen ihm. Auf den Plätzen lesen Studenten laut aus Schriften über die alte Republik. Der Kaiser lässt sie lesen ",
+ "schritte": "Brot und Arbeit | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL westrom {
+ "name": "Weströmisches Reich",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich",
+  "Kaiserin im Westen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Luigi Altieri, Marcantonio Chigi, Giuseppe Colonna, Sigismondo Odescalchi, Luigi Torlonia, Alessandro Altieri, Filippo Odescalchi, Vincenzo Braschi",
+ "herr": "Flavio, Aurelio, Tito, Aurelio, Costantino, Costantino",
+ "frau": "Livia, Marianna, Vittoria, Vittoria, Paolina",
+ "haus": [
+  "Colonna",
+  "Borghese",
+  "Chigi",
+  "Rospigliosi"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der älteste Thron Europas",
+ "kapiteltext": "Im Jahr 1790 regiert in Rom ein Kaiser, dessen Titel Augustus zuerst trug. 53 Orte gehorchen ihm. Auf den Plätzen lesen Studenten laut aus Schriften über die alte Republik. Der Kaiser lässt sie lesen ",
+ "schritte": "Brot und Arbeit | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL ostrom {
+ "name": "Oströmisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Ioannis Mavrokordatos, Grigorios Mavrokordatos, Konstantinos Ypsilantis, Alexandros Soutsos, Konstantinos Palaiologos, Konstantinos Mourouzis, Michail Laskaris, Theodoros Ypsilantis",
+ "herr": "Andronikos, Alexandros, Konstantinos, Ioannis, Ioannis, Theodoros",
+ "frau": "Anna, Sofia, Ralou, Manto, Eleni",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_kaukasisch_n1",
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL byzanz {
+ "name": "Byzantinisches Reich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Konstantinos Soutsos, Theodoros Mourouzis, Emmanouil Mourouzis, Emmanouil Palaiologos, Dimitrios Mourouzis, Andreas Kallergis, Michail Mourouzis, Alexandros Soutsos",
+ "herr": "Andronikos, Manouil, Andronikos, Konstantinos, Manouil, Theodoros",
+ "frau": "Manto, Zoe, Laskarina, Maria, Zoe",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_griechisch_n1",
+  "gp_e4_0",
+  "vm_kaukasisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL rhomaeer {
+ "name": "Rhomäerreich",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich",
+  "Basilissa der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Konstantinos Laskaris, Nikolaos Ypsilantis, Panagiotis Mavrokordatos, Ioannis Karatzas, Dimitrios Kantakouzinos, Panagiotis Kantakouzinos, Nikolaos Kallergis, Theodoros Soutsos",
+ "herr": "Ioannis, Ioannis, Alexandros, Alexandros, Michail, Ioannis",
+ "frau": "Manto, Zoe, Sofia, Laskarina, Maria",
+ "haus": [
+  "Palaiologen",
+  "Kantakuzenen",
+  "Laskariden"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_kaukasisch_n1",
+  "gp_e4_1",
+  "vm_griechisch_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der letzte Basileus?",
+ "kapiteltext": "In Rom brennt das Licht der Kaiser länger als irgendwo sonst. Die jungen Offiziere haben in Paris und Wien studiert und reden von Hellas, wenn sie das Reich meinen.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL kirchenstaat {
+ "name": "Kirchenstaat",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat",
+  "Gonfaloniera der Kirche / Kirchenstaat"
+ ],
+ "staat": "Herrschaft der Kirche",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Camillo Massimo, Bartolomeo Barberini, Marcantonio Orsini, Pompeo Colonna, Alessandro Colonna, Prospero Massimo, Fabrizio Savelli, Pompeo Barberini",
+ "herr": "Pompeo, Camillo, Alessandro, Camillo, Marcantonio, Camillo",
+ "frau": "Felice, Olimpia, Vittoria, Felice, Lavinia",
+ "haus": [
+  "Braschi",
+  "Chiaramonti",
+  "Rezzonico"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der Papst und die Kanonen",
+ "kapiteltext": "Die neuen Herren Europas glauben an Vernunft, Artillerie und gelegentlich an Gott. In Rom weiß man, dass Reiche kommen und gehen. Man hofft nur, dass sie nicht durch Rom gehen.",
+ "schritte": "Die Engelsburg rüstet sich | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL italien_staaten {
+ "name": "Italienische Staaten",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Signora der Italienischen Staaten / Signoria",
+  "Herzogin von Süditalien / Herzogtum",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Achille Severoli, Pietro Severoli, Achille Melzi d’Eril, Francesco Fontanelli, Giovanni Prina, Pietro Fontanelli, Antonio Pino, Teodoro Lechi",
+ "herr": "Giuseppe, Francesco, Carlo, Teodoro, Achille, Carlo",
+ "frau": "Teresa, Luisa, Teresa, Carolina, Teresa",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL italien {
+ "name": "Königreich Italien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Domenico Melzi d’Eril, Achille Severoli, Teodoro Lechi, Francesco Lechi, Francesco Fontanelli, Carlo Prina, Francesco Pino, Giuseppe Pino",
+ "herr": "Domenico, Teodoro, Carlo, Domenico, Giovanni, Luigi",
+ "frau": "Carolina, Carolina, Carolina, Giulia, Carolina",
+ "haus": [
+  "Bonaparte",
+  "Savoyen",
+  "Este"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL rom_rep {
+ "name": "Römische Republik",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik",
+  "Konsulin der Römischen Republik / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Gelehrter der Republik, Generalingenieur, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "Domenico Prina, Francesco Pino, Domenico Pino, Pietro Prina, Achille Pino, Luigi Severoli, Achille Caprara, Domenico Lechi",
+ "herr": "Antonio, Francesco, Achille, Giuseppe, Francesco, Francesco",
+ "frau": "Luisa, Luisa, Giulia, Teresa, Teresa",
+ "haus": [
+  "Savoyen",
+  "Habsburg-Lothringen",
+  "Bourbon-Parma",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL sizilien_kgr {
+ "name": "Königreich Sizilien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Sizilien / Königreich",
+  "Königin von Sizilien / Königreich",
+  "Königin von Sizilien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Tiberio Micheroux, Giovanni Colonna, Luigi d'Avalos, Diego d'Avalos, Gennaro Micheroux, Tiberio Colonna, Gennaro Filangieri, Giuseppe Acton",
+ "herr": "Giuseppe, Giovanni, Luigi, Francesco, Mario, Carlo",
+ "frau": "Carolina, Luisa, Carolina, Eleonora, Carolina",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Ventimiglia"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL neapel {
+ "name": "Königreich Neapel",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Neapel / Königreich",
+  "Königin von Neapel / Königreich",
+  "Königin von Neapel / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Carlo Micheroux, Francesco Filangieri, Carlo Acton, Giuseppe Acton, Giovanni Caracciolo, Tiberio d'Avalos, Carlo d'Avalos, Mario Ruffo",
+ "herr": "Tiberio, Giuseppe, Francesco, Mario, Gennaro, Carlo",
+ "frau": "Luisa, Giovanna, Giovanna, Eleonora, Carolina",
+ "haus": [
+  "Bourbon-Sizilien",
+  "Murat",
+  "Ruffo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL sardinien_p {
+ "name": "Piemont-Sardinien",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Königin von Sardinien / Königreich",
+  "Königin von Sardinien / Königreich",
+  "Königin von Sardinien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Luigi Colli, Luigi di Revel, Ignazio Costa, Ignazio Costa, Carlo di Sant'Andrea, Ignazio Colli, Giuseppe di Savoia, Amedeo di Revel",
+ "herr": "Michelangelo, Filippo, Filippo, Ignazio, Filippo, Filippo",
+ "frau": "Giuseppina, Giuseppina, Clotilde, Maria, Teresa",
+ "haus": [
+  "Savoyen",
+  "Carignan"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL venedig {
+ "name": "Republik Venedig",
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik",
+  "Dogin von Venedig / Republik"
+ ],
+ "staat": "Republik unter dem Dogen",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Alvise Emo, Enrico Barbarigo, Andrea Candiano, Leonardo Morosini, Vitale Venier, Leonardo Contarini, Nicolò Candiano, Marco Dandolo",
+ "herr": "Marco, Domenico, Francesco, Domenico, Marco, Leonardo",
+ "frau": "Bianca, Caterina, Caterina, Caterina, Caterina",
+ "haus": [
+  "Manin",
+  "Mocenigo"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Trikolore und die Krone",
+ "kapiteltext": "Grün, Weiß, Rot: In Rom hängen Fahnen aus den Fenstern, die es vor einem Jahr noch nicht gab. Die einen wollen einen König, die anderen keinen, und alle wollen, dass die fremden Soldaten nach Hause ge",
+ "schritte": "Eine Münze für alle | Die Karte wird neu gezeichnet | Das Feld der Entscheidung"
+}
+[377] TAFEL griechenland {
+ "name": "Griechenland",
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Fürstin der Griechen / Fürstentum",
+  "Fürstin der Griechen / Fürstentum",
+  "Königin von Italien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Nomarch",
+ "namen": "Theodoros Botsaris, Konstantinos Mavromichalis, Odysseas Kolokotronis, Kitsos Karaiskakis, Konstantinos Kolokotronis, Andreas Diakos, Petros Diakos, Markos Karaiskakis",
+ "herr": "Theodoros, Kitsos, Odysseas, Georgios, Theodoros, Theodoros",
+ "frau": "Laskarina, Manto, Manto, Despo, Laskarina",
+ "haus": [
+  "Kapodistrias",
+  "Mavromichalis",
+  "Ypsilantis"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_griechisch_n1",
+  "vm_kaukasisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "hof_berater_orient",
+  "vm_kaukasisch_m1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_slawisch_n1",
+  "vm_britisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Hellas erhebt sich",
+ "kapiteltext": "In den Bergen singen sie wieder alte Lieder mit neuen Strophen. Kaufleute aus Odessa und Marseille schicken Geld, Gelehrte schicken Ratschläge. Rom kann beides brauchen, das Geld dringender.",
+ "schritte": "Neue Werke für alte Mauern | Das alte Land | Das Feld der Entscheidung"
+}
+[377] TAFEL osmanen {
+ "name": "Osmanisches Reich",
+ "kultur": "steppe",
+ "bild": "arabisch",
+ "titel": [
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat",
+  "Sultanin der Osmanen / Sultanat"
+ ],
+ "staat": "Sultanat",
+ "amt": "Defterdar, Serasker, Hofastronom, Hofarchitekt, Reis Efendi, Aga der Janitscharen, Großwesir, Beylerbey",
+ "namen": "Murad Agha, Süleyman Sokollu, Sinan Pascha, Sinan Pascha, Hüseyin Köprülü, Kara Mustafa Çelebi, Lala Mustafa Köprülü, Sinan Köprülü",
+ "herr": "Ibrahim, Murad, Osman, Lala Mustafa, Selim, Osman",
+ "frau": "Mihrimah, Hafsa, Hafsa, Mihrimah, Nurbanu",
+ "haus": [
+  "Osmanen",
+  "Köprülü"
+ ],
+ "truppen": "Nizam-Infanterie, Yaya-Fußkämpfer, Tüfek-Schützen, Timarioten, Topçu-Batterien",
+ "gesicht": [
+  "vm_arabisch_n1",
+  "vm_arabisch_x1",
+  "vm_arabisch_m1"
+ ],
+ "hof": [
+  "vm_arabisch_x1",
+  "vm_arabisch_m1",
+  "vm_arabisch_n1",
+  "hof_statthalter_steppe",
+  "hof_berater_steppe",
+  "vm_steppe_n1",
+  "vm_persisch_n1",
+  "vm_steppe_x1",
+  "vm_steppe_m1"
+ ],
+ "portraet": "orient",
+ "kapitel": "Die neue Ordnung",
+ "kapiteltext": "Der Sultan hat ein Heer nach europäischem Muster aufgestellt. Die Janitscharen finden das beleidigend und lassen es ihn wissen, indem sie ihre Suppenkessel umwerfen. In den Provinzen regieren Statthal",
+ "schritte": "Batterien am Bosporus | Die Provinzen kehren heim | Das Feld der Entscheidung"
+}
+[377] TAFEL frankreich_nz {
+ "name": "Königreich Frankreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Königin von Frankreich / Königreich",
+  "Königin von Frankreich / Königreich",
+  "Königin von Frankreich / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Michel Berthier, Michel Ney, Jean-Baptiste Kellermann, Louis-Nicolas Kellermann, Lazare Soult, Jean Berthier, André Kellermann, Nicolas Kellermann",
+ "herr": "Lazare, Gilbert, Lazare, Louis-Nicolas, Lazare, Michel",
+ "frau": "Joséphine, Désirée, Joséphine, Pauline, Désirée",
+ "haus": [
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Ein König im Sturm",
+ "kapiteltext": "Der Schatz ist leer, und in Rom sprechen Menschen über Politik, die früher über das Wetter sprachen. Ein König, der jetzt zuhört, könnte einer bleiben.",
+ "schritte": "Straßen nach Paris | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL frankreich_kaiser {
+ "name": "Französisches Kaiserreich",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich",
+  "Kaiserin der Franzosen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich durch Volksabstimmung",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Joachim Jourdan, François Kléber, Auguste Desaix, Louis Moreau, André Desaix, Lazare Desaix, Étienne Augereau, Laurent Marceau",
+ "herr": "Jean, Jean, Jean, Étienne, Charles, François",
+ "frau": "Joséphine, Hortense, Germaine, Thérésa, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Garde-Grenadiere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der Adler fliegt",
+ "kapiteltext": "Der Kaiser der Franzosen schläft vier Stunden und diktiert drei Briefe zugleich. In Rom baut man Triumphbögen auf Vorrat. Seine Marschälle waren Söhne von Gastwirten und sind jetzt Herzöge.",
+ "schritte": "Straßen nach Paris | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL frankrep {
+ "name": "Französische Republik",
+ "kultur": "keltisch",
+ "bild": "keltisch",
+ "titel": [
+  "Bürgerrepräsentant der Französischen Republik / Republik",
+  "Direktor der Französischen Republik / Republik",
+  "Erster Konsul der Französischen Republik / Republik",
+  "Erster Konsul der Französischen Republik / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Marschall, Präsident des Instituts, Generalingenieur, Außenminister, Generalstabschef, Erzkanzler, Präfekt",
+ "namen": "Jean Hoche, Charles Kléber, Lazare Hoche, Jean Jourdan, Étienne Marceau, Joachim Dumouriez, Étienne Desaix, Jean-Baptiste Hoche",
+ "herr": "Auguste, André, François, Nicolas, Joachim, Charles",
+ "frau": "Pauline, Thérésa, Thérésa, Thérésa, Pauline",
+ "haus": [
+  "Bonaparte",
+  "Bourbon",
+  "Orléans"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Bürger, zu den Waffen",
+ "kapiteltext": "Die Republik hat vierzehn Armeen und kein Brot. Ihre Soldaten tragen Holzschuhe und singen. Ringsum beraten Könige, wie man ein Volk bestraft.",
+ "schritte": "Das Brot der Republik | Die natürlichen Grenzen | Das Feld der Entscheidung"
+}
+[377] TAFEL grossbritannien {
+ "name": "Großbritannien",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich",
+  "Königin von Großbritannien / Königreich"
+ ],
+ "staat": "Monarchie mit Parlament",
+ "amt": "Schatzkanzler, Oberbefehlshaber, Königlicher Astronom, Königlicher Architekt, Außenminister, Generalquartiermeister, Premierminister, Lord Lieutenant",
+ "namen": "Charles Moore, Thomas Crauford, Charles Crauford, David Abercromby, John Beresford, Ralph Crauford, James Cathcart, David Abercromby",
+ "herr": "Cuthbert, Arthur, Charles, Rowland, Cuthbert, William",
+ "frau": "Caroline, Charlotte, Augusta, Caroline, Georgiana",
+ "haus": [
+  "Hannover",
+  "Stuart",
+  "Wellesley"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Rotröcke, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_britisch_n1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Die Insel bezahlt",
+ "kapiteltext": "In Rom rechnet man: Ein fremder Soldat kostet weniger als ein eigener, und ein Schiff weniger als ein verlorener Hafen. Also zahlt die Insel, baut Schiffe und wartet, bis die anderen müde sind.",
+ "schritte": "Die Docks | Verträge und Zölle | Das Feld der Entscheidung"
+}
+[377] TAFEL oesterreich {
+ "name": "Kaisertum Österreich",
+ "kultur": "keltisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum"
+ ],
+ "staat": "Kaisertum",
+ "amt": "Hofkammerpräsident, Feldmarschall, Präsident der Akademie, Hofbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Gouverneur",
+ "namen": "Michael Radetzky, Karl Philipp von Hiller, Peter von Wurmser, Dagobert Mack, Heinrich von Liechtenstein, Andreas von Hiller, Michael von Kray, Karl Philipp von Bellegarde",
+ "herr": "Friedrich, Maximilian, Heinrich, Dagobert, Karl, Karl",
+ "frau": "Caroline, Caroline, Maria Theresia, Maria Theresia, Maria Theresia",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "vm_latein_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der geduldige Kaiser",
+ "kapiteltext": "In Rom verliert man Schlachten mit Haltung und gewinnt Frieden mit Ausdauer. Kein Haus Europas hat öfter verhandelt. Die Regimenter sprechen elf Sprachen und fluchen in allen.",
+ "schritte": "Die Basteien der Hauptstadt | Erblande | Das Feld der Entscheidung"
+}
+[377] TAFEL preussen {
+ "name": "Königreich Preußen",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich",
+  "Königin von Preußen / Königreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Feldmarschall, Präsident der Akademie, Oberbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Oberpräsident",
+ "namen": "Gebhard von Tauentzien, Bogislav von Gneisenau, Friedrich von Yorck, Gerhard von Bülow, Hans Joachim von Möllendorff, Gerhard von Bülow, Bogislav von Kleist, Friedrich von Tauentzien",
+ "herr": "Bogislav, Hans David, Friedrich Wilhelm, Bogislav, Ferdinand, Friedrich Wilhelm",
+ "frau": "Luise, Friederike, Marie, Luise, Wilhelmine",
+ "haus": [
+  "Hohenzollern",
+  "Hohenzollern-Schwedt"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Gold gab ich für Eisen",
+ "kapiteltext": "Der alte Fritz ist tot, aber in Rom marschiert man noch immer nach seinem Takt. Andere Heere haben inzwischen laufen gelernt. Junge Offiziere schreiben Denkschriften und hoffen, dass jemand sie liest,",
+ "schritte": "Freie Bauern, freie Gewerbe | Flicken auf der Landkarte | Das Feld der Entscheidung"
+}
+[377] TAFEL russland {
+ "name": "Russisches Reich",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich",
+  "Zarin aller Reußen / Zarenreich"
+ ],
+ "staat": "Autokratie",
+ "amt": "Finanzminister, Feldmarschall, Präsident der Akademie, Hofarchitekt, Außenminister, Generalquartiermeister, Reichskanzler, Gouverneur",
+ "namen": "Denis Platow, Iwan Suworow, Nikolai Potjomkin, Iwan Rumjanzew, Dmitri Kutusow, Denis Suworow, Nikolai Miloradowitsch, Dmitri Kutusow",
+ "herr": "Pawel, Fjodor, Denis, Matwei, Nikolai, Alexei",
+ "frau": "Jekaterina, Maria, Jelisaweta, Jelisaweta, Darja",
+ "haus": [
+  "Romanow",
+  "Orlow",
+  "Golizyn"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Kosaken, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "gp_e4_0",
+  "vm_latein_n1",
+  "vm_slawisch_n1"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "General Winter dient mit",
+ "kapiteltext": "Zwischen Rom und der Grenze liegt so viel Land, dass sich schon mancher Eroberer darin verlaufen hat. Der Zar spricht Französisch bei Tisch und Russisch mit Gott.",
+ "schritte": "Die Hauptstadt wird fest | Zum nächsten Meer | Das Feld der Entscheidung"
+}
+[377] TAFEL spanien {
+ "name": "Königreich Spanien",
+ "kultur": "iberisch",
+ "bild": "iberisch",
+ "titel": [
+  "Königin von Spanien / Königreich",
+  "Königin von Spanien / Königreich",
+  "Königin von Spanien / Königreich",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Generalkapitän, Präsident der Akademie, Hofbaumeister, Botschafter, Generalinspekteur, Erster Staatssekretär, Intendant",
+ "namen": "Francisco de Palafox, Luis Gravina, Agustín Blake, José Reding, Teodoro Gravina, Joaquín de Aranda, Manuel Reding, Gregorio de Palafox",
+ "herr": "Pedro, Joaquín, Luis, Luis, Ventura, José",
+ "frau": "Agustina, Cayetana, Cayetana, Cayetana, Josefa",
+ "haus": [
+  "Borbón",
+  "Alba",
+  "Bonaparte"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_0",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der kleine Krieg",
+ "kapiteltext": "In Rom hat man sich daran gewöhnt, dass das Silber von weit her kommt. Nun kommen von weit her auch Erklärungen, man wolle es künftig behalten. In den Bergen ölen die Bauern derweil ihre Flinten.",
+ "schritte": "Was das Silber übrig ließ | Die Halbinsel | Das Feld der Entscheidung"
+}
+[377] TAFEL habsburg {
+ "name": "Habsburgermonarchie",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum",
+  "Kaiserin von Österreich / Kaisertum"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Hofkammerpräsident, Feldmarschall, Präsident der Akademie, Hofbaudirektor, Außenminister, Generalquartiermeister, Staatskanzler, Gouverneur",
+ "namen": "Michael Mack, Johann von Hiller, Josef Mack, Michael von Bellegarde, Peter Alvinczy, Dagobert von Schwarzenberg, Dagobert von Liechtenstein, Andreas Mack",
+ "herr": "Karl Philipp, Karl, Dagobert, Josef, Heinrich, Peter",
+ "frau": "Caroline, Leopoldine, Luise, Leopoldine, Leopoldine",
+ "haus": [
+  "Habsburg-Lothringen",
+  "Liechtenstein",
+  "Schwarzenberg"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Der geduldige Kaiser",
+ "kapiteltext": "In Rom verliert man Schlachten mit Haltung und gewinnt Frieden mit Ausdauer. Kein Haus Europas hat öfter verhandelt. Die Regimenter sprechen elf Sprachen und fluchen in allen.",
+ "schritte": "Die Basteien der Hauptstadt | Erblande | Das Feld der Entscheidung"
+}
+[377] TAFEL usa {
+ "name": "Vereinigte Staaten",
+ "kultur": "britisch",
+ "bild": "britisch",
+ "titel": [
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik",
+  "Präsidentin der Vereinigten Staaten / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Bibliothekar des Kongresses, Architekt des Kapitols, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "John Morgan, Benjamin Hamilton, Israel Gates, Henry Dearborn, Thomas Gates, Andrew Hamilton, Anthony Lincoln, Benjamin Sullivan",
+ "herr": "Anthony, Nathanael, Nathanael, Nathanael, Nathanael, Anthony",
+ "frau": "Dolley, Betsy, Abigail, Martha, Dolley",
+ "haus": [
+  "Washington",
+  "Adams",
+  "Jefferson"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Kontinentalarmee, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Ein Volk ohne König",
+ "kapiteltext": "In Rom wählt man sein Oberhaupt, und wer verliert, schreibt wütende Briefe an die Zeitung statt ein Heer zu sammeln. Europas Höfe geben der Sache zehn Jahre.",
+ "schritte": "Der freie Hafen | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL haiti {
+ "name": "Haiti",
+ "kultur": "afrikanisch",
+ "bild": "afrikanisch",
+ "titel": [
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik",
+  "Präsidentin von Haiti / Republik"
+ ],
+ "staat": "Republik mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Gelehrter der Republik, Generalingenieur, Außenminister, Generalinspekteur, Vizepräsident, Gouverneur",
+ "namen": "Henri Bélair, Alexandre Biassou, Toussaint Christophe, Alexandre Louverture, Moïse Christophe, Alexandre Bélair, André Dessalines, Toussaint Dessalines",
+ "herr": "Toussaint, André, Moïse, Toussaint, Alexandre, Alexandre",
+ "frau": "Suzanne, Catherine, Marie-Jeanne, Marie-Jeanne, Suzanne",
+ "haus": [
+  "Louverture",
+  "Dessalines",
+  "Christophe",
+  "Pétion"
+ ],
+ "truppen": "Speerkrieger, Schwertkrieger, Musketenschützen, Lanzenreiter, Kanonen",
+ "gesicht": [
+  "vm_afrikanisch_n1",
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1"
+ ],
+ "hof": [
+  "vm_afrikanisch_x1",
+  "vm_afrikanisch_m1",
+  "vm_afrikanisch_n1",
+  "hof_statthalter_afrika",
+  "hof_berater_afrika",
+  "vm_habescha_n1"
+ ],
+ "portraet": "afrika",
+ "kapitel": "Ein Volk ohne König",
+ "kapiteltext": "In Rom wählt man sein Oberhaupt, und wer verliert, schreibt wütende Briefe an die Zeitung statt ein Heer zu sammeln. Europas Höfe geben der Sache zehn Jahre.",
+ "schritte": "Der freie Hafen | Die Karte wird neu gezeichnet | Verträge und Zölle"
+}
+[377] TAFEL polen {
+ "name": "Polen-Litauen",
+ "kultur": "slawisch",
+ "bild": "slawisch",
+ "titel": [
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich",
+  "Königin von Polen / Königreich"
+ ],
+ "staat": "Monarchie mit Verfassung",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Krzysztof Potocki, Konstanty Tarnowski, Mikołaj Lubomirski, Mikołaj Lubomirski, Konstanty Firlej, Jakub Lubomirski, Stefan Poniatowski, Mikołaj Czartoryski",
+ "herr": "Józef, Tadeusz, Stefan, Jerzy, Jerzy, Krzysztof",
+ "frau": "Katarzyna, Marysieńka, Anna, Barbara, Izabela",
+ "haus": [
+  "Poniatowski",
+  "Czartoryski",
+  "Potocki"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Flügelhusaren, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_slawisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_kaukasisch_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Polen-Litauen",
+ "kapiteltext": "Die Zeit verlangt viel von Polen-Litauen. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[377] TAFEL schweden {
+ "name": "Schweden",
+ "kultur": "nordisch",
+ "bild": "nordisch",
+ "titel": [
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich",
+  "Königin von Schweden / Königreich"
+ ],
+ "staat": "Monarchie mit Ministern",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Gustaf von Döbeln, Axel von Döbeln, Curt af Ugglas, Fredrik Adlercreutz, Fredrik Adlercreutz, Fredrik von Döbeln, Carl Armfelt, Hans Cronstedt",
+ "herr": "Karl August, Axel, Johan, Johan, Curt, Curt",
+ "frau": "Ulrika, Lovisa, Ulrika, Ulrika, Lovisa",
+ "haus": [
+  "Holstein-Gottorp",
+  "Bernadotte",
+  "Fersen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1",
+  "gp_e4_1"
+ ],
+ "hof": [
+  "vm_britisch_n1",
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Das Zeitalter der Revolutionen: Schweden",
+ "kapiteltext": "Die Zeit verlangt viel von Schweden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann.",
+ "schritte": "Feste Mauern für Rom | Ein wachsendes Reich | Der Markt von Rom"
+}
+[377] TAFEL rheinbund {
+ "name": "Rheinbund",
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Fürstprimas des Rheinbunds / Rheinbund",
+  "Königin von Italien / Großreich"
+ ],
+ "staat": "Bund der Fürsten",
+ "amt": "Finanzminister, Kriegsminister, Präsident der Akademie, Generalingenieur, Außenminister, Generalinspekteur, Staatskanzler, Präfekt",
+ "namen": "Karl Philipp von Württemberg, Dominikus von Wrede, Friedrich von Hessen, Karl Philipp von Baden, Ludwig von Thurn und Taxis, Erasmus von Baden, Wilhelm von Dalberg, Ludwig von Württemberg",
+ "herr": "Ludwig, Wilhelm, Clemens, Dominikus, Clemens, Karl",
+ "frau": "Charlotte, Karoline, Auguste, Auguste, Auguste",
+ "haus": [
+  "Wittelsbacher",
+  "Württemberg",
+  "Baden",
+  "Hessen"
+ ],
+ "truppen": "Füsiliere, Sturminfanterie, Linieninfanterie, Linienkavallerie, Feldartillerie",
+ "gesicht": [
+  "gp_e4_1",
+  "vm_latein_n1",
+  "gp_e4_0",
+  "vm_britisch_n1"
+ ],
+ "hof": [
+  "gp_e4_0",
+  "gp_e4_1",
+  "vm_latein_n1",
+  "vm_britisch_n1",
+  "hof_berater_eu_nz",
+  "vm_griechisch_n1",
+  "hof_statthalter_eu_nz",
+  "vm_keltisch_n1",
+  "vm_nordisch_n1",
+  "vm_germanisch_n1"
+ ],
+ "portraet": "napoleon",
+ "kapitel": "Gold gab ich für Eisen",
+ "kapiteltext": "Der alte Fritz ist tot, aber in Rom marschiert man noch immer nach seinem Takt. Andere Heere haben inzwischen laufen gelernt. Junge Offiziere schreiben Denkschriften und hoffen, dass jemand sie liest,",
+ "schritte": "Freie Bauern, freie Gewerbe | Flicken auf der Landkarte | Das Feld der Entscheidung"
+}
+[401] Bild b weit
+[422] Bild b nah
+[434] Bild b hof
+[447] Bild b fam
+[460] Bild b amt
+[473] Bild b stadt
+[481] Bild b ort
+[491] Bild b heer
+[500] Bild b reg
+[502]   GOLD Runde 95533 -> 97113
+[505]   [runde2 1] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 1791 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Ancona, Ordnung +0,5 für 12 Runden · 193 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Ancona, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[516]   [runde2 2] Krise der Epoche, Nachspiel Die Völker am Grenzfluss: schwer gezeichnet 1791 n. Chr. Die Scharen sind satt weitergezogen. In den Grenzdörfern stehen die Türen offen, weil es nichts mehr zu holen gibt. Was bleibt: Ordnung −0,5 auf Dauer, bis du eine spätere Krise meisterst. Ruf −4. Die Schuld selbst tragen Ruf +6, Ordnung +1 für 10 Runden, Steuern −8 % für 10 Runden Einen Schuldigen vorführen Ordnung +2 für 6 Runden, Ruf −5
+      » Die Schuld selbst tragen Ruf +6, Ordnung +1 für 10 | Einen Schuldigen vorführen Ordnung +2 für 6 Runden
+[528]   Runde 2 Entscheidungen 2 Fenster 2 wartet {"kr":4,"dip":1,"mig":5,"welt":6,"props":4,"ket":1}
+[532]   GOLD Runde 96920 -> 98511
+[536]   [runde3 1] ✕ ♛ Aufstieg: Kaiserin des Römischen Reichs Dein Reich gilt nun als Kaiserreich. +2 Heere gleichzeitig im Feld, neues Amt: Diplomat. Heere im Feld: 3 von 14. Weiter
+      » ✕ | Weiter
+[546]   [runde3 2] Krise der Epoche, Nachspiel Der Schwarze Tod: überstanden 1792 n. Chr. Das Sterben hat aufgehört. Die Überlebenden zählen nach, wer fehlt. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Genua, Nizza und Foggia, Ordnung +0,5 für 12 Runden · 193 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Genua,  | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[553]   [runde3 3] Krise der Epoche, Nachspiel Der Streit um den Glauben: „Hüter des inneren Friedens“ 1792 n. Chr. Der Aufstand ist vorbei, das Land ist ganz. Niemand ruft mehr den anderen Namen. Was bleibt: Ordnung +0,5 auf Dauer. Ruf +6. Eine alte Narbe ist verheilt. Den Nachbarn die Hand reichen Beziehung +10 zu allen Nachbarn im Frieden, Kultur +40 Die Stunde nutzen Angriff +10 % für 14 Runden, Beziehung −6 zu allen Nachbarn
+      » Den Nachbarn die Hand reichen Beziehung +10 zu all | Die Stunde nutzen Angriff +10 % für 14 Runden, Bez
+[566]   Runde 3 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":1,"mig":5,"welt":6,"props":4,"ket":1}
+[568]   GOLD Runde 98318 -> 99938
+[572]   [runde4 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter Napoleons. Gelingt sie, bleibt der Titel für immer. Treue Verbündete Halte 18 Runden lang ein Bündnis. Haupt der Koalition Garnisonen +5 %, dauerhaft Das soll es sein Städte wachsen lassen Lass deine Orte zusammen 16 Stufen wachsen (Dorf, Stadt, Großstadt). Baumeister der Metropolen Wachstum +5 %, dauerhaft Das soll es sein Häfen an jeder Küste Besitze 18 Häfen. Meister der Werften Steuern +3 %, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[583]   [runde4 2] ✕ ERZFEIND Griechenland König von Russland und Anatolien · Konstantinos, 55 Jahre Dein Erzfeind: Griechenland. Griechenland ist die stärkste Macht an deinen Grenzen. Konstantinos wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[596]   Runde 4 Entscheidungen 1 Fenster 2 wartet {"kr":1,"dip":1,"mig":5,"welt":6,"props":4,"ket":0}
+[597]   GOLD Runde 99938 -> 101540
+[601]   [runde5 1] Krise der Epoche Revolution! 1794 n. Chr. In Paris stürmt das Volk die Bastille. Die Ideen von Freiheit und Gleichheit verbreiten sich. Reformen gewähren Steuern −10 % und Ordnung +3 für 10 Runden Ordnung erzwingen Angriff +10 % und Ordnung −3 für 10 Runden
+      » Reformen gewähren Steuern −10 % und Ordnung +3 für | Ordnung erzwingen Angriff +10 % und Ordnung −3 für
+[617]   [runde5 2] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Niederlande ist stärker als jeder Nachbar. Osmanisches Reich, Peru, Rumänien, Fürstentum Serbien reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Zürich, Nizza und Valencia. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Beziehung +15 zum Osmanischen Reich, Peru, Rumänien, Fürstentum Serbien · 210 Gold Das Volk bewaffnen Beim Ausbruch stehen 6 Einheiten an der Grenze. Bevölkerung −3 % im ganzen Reich, sofort Die Grenze befestigen Zürich, Nizza, Valencia und Chambéry: je 6 Mann mehr Garnison, sofort · 25
+      » ✕ | Boten an alle Höfe Beziehung +15 zum Osmanischen R | Das Volk bewaffnen Beim Ausbruch stehen 6 Einheite | Die Grenze befestigen Zürich, Nizza, Valencia und  | Auf der Karte zeigen | Weiter
+[626]   [runde5 3] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Niederlande ist stärker als jeder Nachbar. Osmanisches Reich, Peru, Rumänien, Fürstentum Serbien reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Zürich, Nizza und Valencia. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Ist vorbereitet. Das Volk bewaffnen Beim Ausbruch stehen 6 Einheiten an der Grenze. Bevölkerung −3 % im ganzen Reich, sofort Die Grenze befestigen Zürich, Nizza, Valencia und Chambéry: je 6 Mann mehr Garnison, sofort · 250 Gold Auf der Karte zeigen Weiter
+      » ✕ | Das Volk bewaffnen Beim Ausbruch stehen 6 Einheite | Die Grenze befestigen Zürich, Nizza, Valencia und  | Auf der Karte zeigen | Weiter
+[634]   [runde5 4] ✕ Der Übermächtige Vorzeichen Ausbruch Nachspiel Niederlande ist stärker als jeder Nachbar. Osmanisches Reich, Peru, Rumänien, Fürstentum Serbien reden offen von einem Bund. Beide Seiten wollen wissen, wo du stehst. Noch etwa 7 Runden. Deine Grenze zu diesem Krieg liegt bei Zürich, Nizza und Valencia. Gute Beziehungen und Verträge machen den Bund kleiner. Am Ende steht ein Friedenskongress. Boten an alle Höfe Ist vorbereitet. Das Volk bewaffnen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[647]   Runde 5 Entscheidungen 2 Fenster 4 wartet {"kr":0,"dip":1,"mig":5,"welt":6,"props":4,"ket":0}
+[648]   GOLD Runde 101330 -> 102960
+[652]   [runde6 1] Mission oder Zwang Der Glaube in 19 neuen Orten 1795 n. Chr. · Emilia Die Menschen in Emilia, Savoyen, Venetien, Westsizilien, Ostsizilien, Tunis, Südsardinien, Valencia, Constantine, Dscherid, Algier, Wargla, Waddan, Kyrenaika, Marmarika, Siwa, Unterägypten, Fessan, Tlemcen hängen einem anderen Glauben an. Wie soll mit ihnen verfahren werden? Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 Mönche schicken Bekehrung +12,5 % je Runde für 8 Runden, zusätzlich zur normalen Rate: in höchstens 8 Runden friedlich dein Glaube Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+      » Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 | Mönche schicken Bekehrung +12,5 % je Runde für 8 R | Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+[663]   [runde6 2] Zwischen den Religionen Ein Schutzbrief 1795 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 105 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Ru
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[676]   Runde 6 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":6,"props":4,"ket":0}
+[677]   GOLD Runde 102855 -> 104465
+[681]   [runde7 1] ✕ ERZFEIND Griechenland König von Russland und Anatolien · Kitsos, 27 Jahre König Kitsos erklärt dir den Krieg. Griechenland hat lange gerüstet. Rechne mit Feldzügen gegen deine Grenzorte. Kitsos: „Wir holen uns Griechenland, Stadt für Stadt.“ Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[690]   [runde7 2] Hofbaumeister Womit wird man sich an dich erinnern? 1796 n. Chr. Der Hofbaumeister hat Rollen unter beiden Armen und Kreide am Rock. Er redet von Kuppeln, Kanälen und Gärten, und davon, dass Gold in Truhen niemanden je beeindruckt habe. Zeig mir die Pläne Großbauten in drei Stufen. Du findest sie jederzeit unter „Reich“ Später Die Rollen bleiben bei ihm. Du findest sie unter „Reich“
+      » Zeig mir die Pläne Großbauten in drei Stufen. Du f | Später Die Rollen bleiben bei ihm. Du findest sie 
+[698]   [runde7 3] Was soll von dir bleiben? Deine Baumeister sind frei. In der Kasse liegen 104.465 Gold. Residenz Schloss: Ordnung +1 9.350 Gold · 6 Runden Großer Kanal Durchstich: Steuern +3 % 9.350 Gold · 6 Runden Arsenal Gießhaus: Angriff +3 % 9.350 Gold · 6 Runden Akademie und Sternwarte Sternwarte: Forschung +5 % 9.350 Gold · 6 Runden Das große Gotteshaus Mauern und Pfeiler: Ordnung +1 9.350 Gold · 6 Runden Festungsgürtel Bastionen: Garnisonen an der Grenze +4 9.350 Gold · 6 Runden ✕
+      » Residenz Schloss: Ordnung +1 9.350 Gold · 6 Runden | Großer Kanal Durchstich: Steuern +3 % 9.350 Gold · | Arsenal Gießhaus: Angriff +3 % 9.350 Gold · 6 Rund | Akademie und Sternwarte Sternwarte: Forschung +5 % | Das große Gotteshaus Mauern und Pfeiler: Ordnung + | Festungsgürtel Bastionen: Garnisonen an der Grenze | ✕
+[712]   Runde 7 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":0,"mig":0,"welt":5,"props":4,"ket":0}
+[712] PASS Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,2,1,2,2,2]
+[713] FORSCH {"runde":7,"ep":4,"jahr":1797,"rate":198.2,"offen":5,"ohneWende":5,"kosten":191,"epGesamt":21,"epMein":1,"res":null}
+[718] FORSCH {"runde":10,"ep":4,"jahr":1800,"rate":234.4,"offen":4,"ohneWende":4,"kosten":190,"epGesamt":21,"epMein":3,"res":null}
+[721] FORSCH {"runde":13,"ep":4,"jahr":1803,"rate":257.8,"offen":3,"ohneWende":3,"kosten":181,"epGesamt":21,"epMein":5,"res":null}
+[723] FORSCH {"runde":16,"ep":4,"jahr":1806,"rate":260.9,"offen":4,"ohneWende":4,"kosten":229,"epGesamt":21,"epMein":7,"res":null}
+[727] FORSCH {"runde":19,"ep":4,"jahr":1809,"rate":279.3,"offen":4,"ohneWende":4,"kosten":236,"epGesamt":21,"epMein":9,"res":"d4c"}
+[730] FORSCH {"runde":22,"ep":4,"jahr":1812,"rate":294.6,"offen":3,"ohneWende":3,"kosten":119,"epGesamt":21,"epMein":11,"res":"klassizismus"}
+[732]    129 Das Haus der Safawiden ist mit dem erloschenen Herrscherhaus von Mamluken verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[732]    129 Das Haus der Safawiden ist mit dem erloschenen Herrscherhaus von Zaiditen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[732]    129 Neue Bauweise: Bastion in Algier ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    129 Die Zeitenwende naht. Alle Provinzen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.
+[732]    130 Cornelia starb ohne Erben. Nach Machtkämpfen setzt sich Carolina aus dem Haus Chigi durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[732]    130 Erbfall: Das Herrscherhaus der Safawiden ist erloschen. Nasir aus dem Haus der Yufiriden erbt die Krone. Safawiden bleiben ein eigenes Reich, ist aber in Personalunion mit Zaiditen verbunden.
+[732]    130 Das Haus von Schweden ist mit dem erloschenen Herrscherhaus von Goryeo verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[732]    130 Die Vereinigten Staaten betreten die Bühne der Geschichte.
+[732]    130 Marathen betreten die Bühne der Geschichte.
+[732]    130 Komantschen betreten die Bühne der Geschichte.
+[732]    130 Eine neue Epoche beginnt: Napoleonisches Zeitalter.
+[732]    130 Ein neues Zeitalter: In dieser Zeit drohen vor allem Völker, die eigene Staaten wollen, und Generäle, die nach der Krone greifen. Unzufriedene Völker sagen sich früher los: Abfall droht schon ab +30 Zufriedenheit statt 25. Siegreiche Generäle greifen wiede
+[732]    130 Erster Kontakt mit Fulbe-Reiche.
+[732]    130 Erster Kontakt mit den Marathen.
+[732]    130 Die Nation erwacht: Das Volk zu den Waffen rufen.
+[732]    130 Reform: Konskription.
+[732]    130 Carolina ist gestorben. Die Versammlung wählt Baldassarre Barberini zum neuen Oberhaupt der Republik. Ordnung −1 für 3 Runden.
+[732]    130 Carolina ist gestorben. Die Versammlung wählt Andrew Pickering zum neuen Oberhaupt der Republik. Ordnung −1 für 3 Runden.
+[732]    130 Carolina ist gestorben. Die Versammlung wählt Baldassarre Barberini zum neuen Oberhaupt der Republik. Ordnung −1 für 3 Runden.
+[732]    130 Herbst: Jahrmärkte in 12 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    130 Dem Fürstentum Serbien gelingt als erstem Reich der Durchbruch „Dampfmaschine“.
+[732]    130 Griechenland gelingt als erstem Reich der Durchbruch „Levée en masse“.
+[732]    130 Eine neue Zeit: Die Viertel in Rom, Campobasso, Neapel und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+[732]    130 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[732]    131 Der Bürgerkrieg: überstanden: Aufbauen.
+[732]    131 Dein Ruf steigt (Offene Worte): jetzt 64 von 100.
+[732]    131 Die Völker am Grenzfluss: schwer gezeichnet: Die Schuld selbst tragen.
+[732]    131 Purépecha sind untergegangen.
+[732]    131 Auftrag verfallen: Bastion I in Nordsizilien.
+[732]    132 Amalia herrscht nun über Niederlande. Der Hof gilt als misstrauisch, nicht mehr als friedliebend.
+[732]    132 Der Schwarze Tod: überstanden: Aufbauen.
+[732]    132 Der Streit um den Glauben: „Hüter des inneren Friedens“: Den Nachbarn die Hand reichen.
+[732]    132 Griechenland beansprucht Russland.
+[732]    132 Griechenland erhebt sich zum Königreich Russland.
+[732]    132 Geburt im Herrscherhaus: ein Sohn, Giulio.
+[732]    132 ⚠ Das Osmanische Reich fordert Tlemcen zurück. Groll 86 (Rückeroberung, Lange Grenze, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+[732]    133 Vorzeichen: Der Übermächtige. Deine Grenze zu diesem Krieg liegt bei Zürich, Nizza und Valencia. Noch etwa 8 Runden.
+[732]    133 Siwa kann zur Stadt aufsteigen.
+[732]    133 Auftrag erfüllt: Schatz von 100650 Gold. Steuern +10 % für 10 Runden.
+[732]    133 Fürstentum Böhmen plündern Höfe in Innerösterreich. Steuern dort diese Runde halbiert. Ein Heer vor Ort schreckt sie ab.
+[732]    134 Mustafa herrscht nun über das Osmanische Reich. Der Hof gilt als bündnisfreudig, nicht mehr als stolz.
+[732]    134 Revolution!: Reformen gewähren.
+[732]    134 Der Übermächtige: Boten an alle Höfe.
+[732]    134 Der Übermächtige: Das Volk bewaffnen.
+[732]    134 ⚠ Griechenland zieht Heere an der Grenze zusammen. Nächste Runde bricht der Erzfeind den Frieden.
+[732]    134 Herbst: Jahrmärkte in 12 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    134 Marianna aus dem Haus Chigi ist volljährig: Kriegerisch, Kränklich.
+[732]    134 Valencia bekennt sich nun zum Glauben: Katholische Kirche.
+[732]    134 ⚑ Ein Aufsteiger: Persien unter Ahmad wächst rasch (+3 Orte in 15 Runden). Ahmad: „Die Zeit von Rom ist abgelaufen.“
+[732]    135 Kitsos herrscht nun über Griechenland. Der Hof gilt als opportunistisch, nicht mehr als bündnisfreudig.
+[732]    135 Der Glaube in 19 neuen Orten: Die Taufe erzwingen.
+[732]    135 Ein Schutzbrief: Schutzbrief und Wachen vor die Häuser.
+[732]    135 Griechenland erklärt Rom den Krieg.
+[732]    135 Auftrag verfallen: Neuer Handelspartner.
+[732]    135 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[732]    136 Womit wird man sich an dich erinnern?: Zeig mir die Pläne.
+[732]    136 Tiaret ergibt sich nach 3 Runden Belagerung Rom.
+[732]    136 Flotte III (Griechenland) blockiert den Hafen von Marmarika.
+[732]    136 Flotte VII (Griechenland) blockiert den Hafen von Unterägypten.
+[732]    137 Neue Bauweise: Festungsring in Tlemcen ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    137 Kairouan hat die Kultur der Italiener angenommen.
+[732]    137 Wargla hat die Kultur der Italiener angenommen.
+[732]    137 Auftrag erfüllt: Schatz von 102600 Gold. Steuern +10 % für 10 Runden.
+[732]    137 Fürstentum Bayern plündern Höfe in Innerösterreich. Steuern dort diese Runde halbiert. Ein Heer vor Ort schreckt sie ab.
+[732]    138 Der Übermächtige: noch etwa 3 Runden. Vorbereitet: Boten an alle Höfe, Das Volk bewaffnen.
+[732]    138 Granada ergibt sich nach 3 Runden Belagerung Rom.
+[732]    138 Die Nördliche Yuan ist untergegangen.
+[732]    138 Herbst: Jahrmärkte in 14 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    138 Málaga kann zur Großstadt aufsteigen.
+[732]    138 Neue Bauweise: Festungsring in Algier ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    138 Volksaufstand: Aufständische fallen in Louisiana, Cherokee, La Florida ein.
+[732]    138 Koalition gegen Griechenland: Osmanisches Reich, Fürstentum Serbien, Oman, Äthiopien, Französisches Kaiserreich schließen sich gegen das übermächtige Reich zusammen.
+[732]    138 Rom: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Campobasso: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Neapel: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Brescia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Bologna: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Sassari: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Bastia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Tunis: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Constantine: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Tlemcen: Veraltet und immer schwächer: Geschäftsviertel, Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Algier: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Alexandria: Veraltet und immer schwächer: Geschäftsviertel, Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Mistra: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Candia: Veraltet und immer schwächer: Geschäftsviertel, Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Delvina: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Durazzo: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Graz: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Augsburg: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Zürich: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Nizza: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Valencia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Siwa: Veraltet und immer schwächer: Geschäftsviertel. Erneuern bringt die Kraft zurück.
+[732]    138 Wargla: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Chambéry: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[732]    138 Eine neue Zeit: Die Viertel in Málaga sind veraltet. 8 Runden wirken sie noch voll.
+[732]    139 Mateja herrscht nun über das Fürstentum Serbien. Der Hof gilt als vorsichtig, nicht mehr als fromm.
+[732]    139 Neue Bauweise: 4 Gebäude (Dom) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    139 Neue Bauweise: 3 Gebäude (Handelskammer) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    139 Neue Bauweise: Kaserne in Tiaret ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    140 Baldassarre Barberini (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+[732]    140 Murcia ergibt sich nach 3 Runden Belagerung Rom.
+[732]    140 Murcia kann zur Großstadt aufsteigen.
+[732]    140 Erbfall: Das Herrscherhaus der Marathen ist erloschen. Äthiopien erbt das ganze Reich (1 Orte).
+[732]    140 Mit dem Thronwechsel in Oman zerbricht die Personalunion: Persien hat wieder einen eigenen Herrscher aus dem Haus Zand.
+[732]    140 Neue Bauweise: 4 Gebäude (Kaserne) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    140 Neue Bauweise: 2 Gebäude (Dom) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    140 Neue Bauweise: 4 Gebäude (Handelskammer) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    140 Neue Bauweise: Festungsring in Murcia ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    140 Siwa hat die Kultur der Italiener angenommen.
+[732]    140 Eine neue Zeit: Die Viertel in Murcia sind veraltet. 8 Runden wirken sie noch voll.
+[732]    140 Niederlande gewährt Holstein die Selbstverwaltung.
+[732]    140 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[732]    141 Koalition gegen Niederlande: Osmanisches Reich, Peru, Rumänien, Vereinigte Staaten.
+[732]    141 Das bewaffnete Volk: 6 Einheiten stehen in Zürich bereit.
+[732]    141 Griechenland verliert den Anspruch auf Russland.
+[732]    141 Griechenland verliert den Anspruch auf Südindien.
+[732]    141 Neue Bauweise: 2 Gebäude (Dom) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    141 Neue Bauweise: 6 Gebäude (Handelskammer) sind nach dem Vorbild der Nachbarn modernisiert.
+[732]    141 Legio IV zieht über den Pass in Schweiz: 5 % Verluste.
+[732]    141 Persien gewährt Kurdistan die Selbstverwaltung.
+[732]    142 Baldassarre Barberini (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+[732]    142 Tanger ergibt sich nach 3 Runden Belagerung Rom.
+[732]    142 Herbst: Jahrmärkte in 16 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    142 Du bist jetzt Herr von Marokko und Algier: Steuern +8 % und Ordnung +0,5 in der Provinz.
+[732]    142 Du trägst jetzt die Krone von Maghreb: Ordnung +1 im ganzen Königreich.
+[732]    142 Neue Bauweise: Kaserne in Fessan ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    143 Tlemcen kann zur Metropole aufsteigen.
+[732]    143 Kyrenaika hat die Kultur der Italiener angenommen.
+[732]    143 Granada hat die Kultur der Italiener angenommen.
+[732]    144 Baldassarre Barberini (Legio I) steigt auf Stufe 5.
+[732]    144 Fes ergibt sich nach 3 Runden Belagerung Rom.
+[732]    144 Neue Bauweise: Handelskammer in Fes ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    144 Neue Bauweise: Festungsring in Fes ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    144 Fürstentum Böhmen plündern Höfe in Innerösterreich. Steuern dort diese Runde halbiert. Ein Heer vor Ort schreckt sie ab.
+[732]    145 Auftrag verfallen: Hochschule I in Dscherid.
+[732]    145 Auftrag verfallen: Levée en masse erforschen.
+[732]    145 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[732]    146 Sevilla ist gefallen, mit der Stadt fällt 1 Ort: Cádiz. Córdoba hält aus.
+[732]    146 Andalusien ergibt sich nach 3 Runden Belagerung Rom.
+[732]    146 Herbst: Jahrmärkte in 19 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    146 Fes kann zur Großstadt aufsteigen.
+[732]    147 ⚠ Das Osmanische Reich fordert Tlemcen zurück. Groll 72 (Rückeroberung, Landsleute, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[732]    148 Marrakesch ergibt sich nach 3 Runden Belagerung Rom.
+[732]    148 Aufständische ist untergegangen.
+[732]    148 Du bist jetzt Herr von Andalusien: Steuern +8 % und Ordnung +0,5 in der Provinz.
+[732]    148 Giulio aus dem Haus Chigi ist volljährig: Bauherr.
+[732]    148 Neue Bauweise: Festungsring in Marrakesch ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    148 Tiaret hat die Kultur der Italiener angenommen.
+[732]    148 Auftrag erfüllt: Aufständische zurückschlagen. +700 Gold, Angriff +10 % für 10 Runden.
+[732]    148 Hungersnot in Neurussland: Nach schlechten Ernten fehlt das Brot.
+[732]    148 Hungersnot in Dekkan: Nach schlechten Ernten fehlt das Brot.
+[732]    149 Zentralamerika ist untergegangen.
+[732]    149 Tanger kann zur Metropole aufsteigen.
+[732]    149 Marmarika hat die Kultur der Italiener angenommen.
+[732]    150 Baldassarre Barberini (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+[732]    150 Sidschilmasa ergibt sich nach 3 Runden Belagerung Rom.
+[732]    150 Herbst: Jahrmärkte in 19 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[732]    150 Andalusien ist eingegliedert. Volle Steuern, du kannst dort ausheben.
+[732]    150 Neue Bauweise: Große Moschee in Marrakesch ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    150 Neue Bauweise: Kaserne in Marrakesch ist nach dem Vorbild der Nachbarn modernisiert.
+[732]    150 Auftrag erfüllt: Divisionssystem erforschen. Forschung +15 % für 10 Runden.
+[732]    150 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[732]    151 Auftrag erfüllt: Schatz von 127900 Gold. Steuern +10 % für 10 Runden.
+[732]    151 Auftrag verfallen: Neuer Handelspartner.
+[732]    153 Cholera in Küstendsche: Händler und Seeleute tragen eine Krankheit ins Land. Sie springt über Nachbarländer und Häfen weiter.
+[732] FORSCH {"runde":24,"ep":4,"jahr":1814,"rate":294.6,"offen":4,"ohneWende":4,"kosten":253,"epGesamt":21,"epMein":12,"res":"d4f"}
+[736] FORSCH {"runde":27,"ep":4,"jahr":1817,"rate":329.7,"offen":2,"ohneWende":2,"kosten":106,"epGesamt":21,"epMein":15,"res":null}
+[737] FORSCH Ende: Runde im Zeitalter 28 Epoche 4 alles erforscht ab Runde null
+[737] PASS Rom lebt nach 20 Runden  62
+[737] PASS Meldungen ohne undefined
+[737] PASS Reichsnamen gebeugt  []
+[737] PASS Spielstand lädt in Epoche 4  {"t":158,"titel":"Kaiserin des Römischen Reichs"}
+[782] Bild c weit
+[806] Bild c stadt
+[818] Bild c ort
+[830] Bild c reg
+[833]   GOLD Runde 144114 -> 146436
+[856]   [vorende0 1] ✕ ♚ Aufstieg: Kaiserin des Römischen Reichs Dein Reich gilt nun als Kaiserreich. +4 Heere gleichzeitig im Feld, neues Amt: Heermeister, Steuern +5 %. Heere im Feld: 4 von 20. Weiter
+      » ✕ | Weiter
+[866]   [vorende0 2] ✕ Meldung · Eroberung Tiaret gehört dir Tiaret · 1819 n. Chr. Deine Truppen ziehen in Tiaret ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +9 Garnison 32/32 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[874]   [vorende0 3] ✕ Meldung · Eroberung Málaga gehört dir Granada · 1819 n. Chr. Deine Truppen ziehen in Granada ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +9,2 Garnison 42/42 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[883]   [vorende0 4] ✕ Meldung · Eroberung Murcia gehört dir Murcia · 1819 n. Chr. Deine Truppen ziehen in Murcia ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +7,7 Garnison 54/54 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[894]   [vorende0 5] ✕ Meldung · Eroberung Tanger gehört dir Tanger · 1819 n. Chr. Deine Truppen ziehen in Tanger ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +8,6 Garnison 37/37 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[902]   [vorende0 6] ✕ Meldung · Eroberung Fes gehört dir Fes · 1819 n. Chr. Deine Truppen ziehen in Fes ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +6,1 Garnison 33/33 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[909]   [vorende0 7] ✕ Meldung · Eroberung Sevilla gehört dir Andalusien · 1819 n. Chr. Deine Truppen ziehen in Andalusien ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +6,2 Garnison 40/47 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[918]   [vorende0 8] ✕ Meldung · Eroberung Marrakesch gehört dir Marrakesch · 1819 n. Chr. Deine Truppen ziehen in Marrakesch ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +6,6 Garnison 29/29 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[930]   [vorende0 9] ✕ Meldung · Eroberung Sidschilmasa gehört dir Sidschilmasa · 1819 n. Chr. Deine Truppen ziehen in Sidschilmasa ein. Die Bürger beobachten die neuen Herren mit Misstrauen. In den ersten Runden ist mit Unruhe zu rechnen. Ordnung +8,7 Garnison 23/23 Zum Ort Weiter
+      » ✕ | Zum Ort | Weiter
+[938]   [vorende0 10] Historisches Ereignis Industrialisierung 1819 n. Chr. Dampfmaschinen und Manufakturen verändern die Arbeit. Fabriken fördern Steuern +20 % für 20 Runden · 525 Gold Abwarten Nichts geschieht
+      » Fabriken fördern Steuern +20 % für 20 Runden · 525 | Abwarten Nichts geschieht
+[947]   [vorende0 11] Historisches Ereignis Das Vaterland in Gefahr (1792) 1819 n. Chr. Fremde Mächte marschieren gegen die Revolution. Das Volk wird zu den Waffen gerufen. Levée en masse Sold −15 % und Angriff +5 % für 10 Runden, Ordnung −1 Söldner anwerben Verteidigung +10 % für 10 Runden · 350 Gold
+      » Levée en masse Sold −15 % und Angriff +5 % für 10  | Söldner anwerben Verteidigung +10 % für 10 Runden 
+[956]   [vorende0 12] Mission oder Zwang Der Glaube in 6 neuen Orten 1819 n. Chr. · Tiaret Die Menschen in Tiaret, Murcia, Tanger, Fes, Marrakesch, Sidschilmasa hängen einem anderen Glauben an. Wie soll mit ihnen verfahren werden? Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 Mönche schicken Bekehrung +12,5 % je Runde für 8 Runden, zusätzlich zur normalen Rate: in höchstens 8 Runden friedlich dein Glaube Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+      » Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 | Mönche schicken Bekehrung +12,5 % je Runde für 8 R | Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+[966]   [vorende0 13] Zwischen den Religionen Ein Schutzbrief 1819 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 105 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Ru
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[975]   [vorende0 14] Zwischen den Religionen Bücher aus der Fremde 1819 n. Chr. Drei Kisten aus Äthiopien: Sternkunde, Heilkunst, Rechenkunst. Dein Hofgelehrter hat zwei Nächte nicht geschlafen. Er bittet um Übersetzer, auch wenn sie anders beten. Eine Übersetzerschule gründen Forschung +12 % für 14 Runden. Christen, Muslime und Juden an einem Tisch · 245 Gold Nur die Heilkunst Forschung +5 % für 10 Runden, niemand regt sich auf Zurückschicken Die Geistlichkeit atmet auf
+      » Eine Übersetzerschule gründen Forschung +12 % für  | Nur die Heilkunst Forschung +5 % für 10 Runden, ni | Zurückschicken Die Geistlichkeit atmet auf
+[984]   [vorende0 15] Zwischen den Religionen Gold kennt kein Gebet 1819 n. Chr. Kaufleute aus dem Osmanischen Reich bitten um ein eigenes Viertel am Hafen: Lagerhaus, Bad, ein Ort zum Beten. „Wir müssen uns nicht lieben“, sagt ihr Sprecher, „nur ehrlich wiegen.“ Ein Viertel für die Fremden Handelsabkommen mit dem Osmanischen Reich, Steuern +3 % für 12 Runden. Einige Prediger schimpfen Nur einmal im Jahr zum Markt Ein kleiner Anfang: Die Beziehung bessert sich etwas Ablehnen Der Hafen bleibt unter sich
+      » Ein Viertel für die Fremden Handelsabkommen mit de | Nur einmal im Jahr zum Markt Ein kleiner Anfang: D | Ablehnen Der Hafen bleibt unter sich
+[992]   [vorende0 16] Zwischen den Religionen Ein Schutzbrief 1819 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 105 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Ru
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[997]   GOLD Runde 145456 -> 148007
+[1001]   [vorende1 1] Bologna Ein Anschlag droht Ein Fremder will das Volk aufwiegeln. Noch 3 Runden, dann schlägt er zu. Verdacht: Französisches Kaiserreich. Nachforschen lassen 90 Gold, 2 Runden. Du entscheidest am Ende, wie du zugreifst Wachen verdoppeln 105 Gold. Gefahr sinkt von 60 auf 25 % Es darauf ankommen lassen Gefahr 60 % ✕
+      » Nachforschen lassen 90 Gold, 2 Runden. Du entschei | Wachen verdoppeln 105 Gold. Gefahr sinkt von 60 au | Es darauf ankommen lassen Gefahr 60 % | ✕
+[1008]   [vorende1 2] Krise der Epoche, Nachspiel Der Übermächtige: überstanden 1820 n. Chr. Der Kongress ist vorbei. Man hat viel getanzt und wenig verschenkt. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Zürich, Nizza und Valencia, Ordnung +0,5 für 12 Runden · 193 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Zürich, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[1018]   [vorende1 3] Adriano Sigisvult, Sohn von Flavius Sigisvult Ein neuer Name Einer steht am Tor 1820 n. Chr. Am Tor steht Adriano Sigisvult, der Sohn von Flavius Sigisvult, der dir lange gedient hat. Er trägt den Mantel des Vaters, der ihm zu groß ist, und bittet um eine Aufgabe. Ihn in Dienst nehmen Adriano Sigisvult übernimmt Legio III. Er ist jung und will dir etwas beweisen. Ihm Geld und guten Rat mitgeben Man wird davon erzählen: Ruf +3. · 90 Gold Das Tor bleibt zu Er geht. Irgendwohin.
+      » Ihn in Dienst nehmen Adriano Sigisvult übernimmt L | Ihm Geld und guten Rat mitgeben Man wird davon erz | Das Tor bleibt zu Er geht. Irgendwohin.
+[1027]   [vorende1 4] ✕ Eine Gesandtschaft Französisches Kaiserreich · Beziehung +9 Das Französische Kaiserreich schlägt ein Bündnis vor. Verbündete verteidigen sich gegenseitig. Lage 3 Orte entfernt · Hauptstadt Bourges Größe 1 Orte · deutlich schwächer Kriege keine Bündnisse Niederlande, Rumänien, Oman Handel kein Abkommen Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[1036]   [vorende1 5] ✕ Eine Gesandtschaft Griechenland · Beziehung −26 Griechenland schlägt ein Handelsabkommen vor. Beide Reiche verdienen jede Runde Gold. Lage Direkter Nachbar · Hauptstadt Aleppo Größe 50 Orte · deutlich stärker als du Kriege Fürstentum Serbien Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen das Fürstentum Serbien ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[1050]   GOLD Runde 147814 -> 150363
+[1054]   [vorende2 1] Weltgeschehen · Hungersnot Hungersnot in Griechenland 1821 n. Chr. Die zweite schlechte Ernte in Folge hat die Speicher in Griechenland geleert. Auf den Märkten gibt es kein Brot mehr, die Menschen essen Saatgut und Baumrinde. Wer kann, zieht in die Städte. Getreide aus der Ferne kaufen Die Hungersnot trifft deine Orte dort nicht · 123 Gold Die Speicher bewachen lassen 4 Runden: Ordnung −2 (mit Kornspeicher −1), Steuern −10 %, Bevölkerung schrumpft
+      » Getreide aus der Ferne kaufen Die Hungersnot triff | Die Speicher bewachen lassen 4 Runden: Ordnung −2 
+[1063]   [vorende2 2] Bologna Ein Anschlag droht Ein Fremder will das Volk aufwiegeln. Noch 3 Runden, dann schlägt er zu. Verdacht: Französisches Kaiserreich. Nachforschen lassen 90 Gold, 2 Runden. Du entscheidest am Ende, wie du zugreifst Wachen verdoppeln 105 Gold. Gefahr sinkt von 60 auf 25 % Es darauf ankommen lassen Gefahr 60 % ✕
+      » Nachforschen lassen 90 Gold, 2 Runden. Du entschei | Wachen verdoppeln 105 Gold. Gefahr sinkt von 60 au | Es darauf ankommen lassen Gefahr 60 % | ✕
+[1072]   [vorende2 3] ✕ 1821 n. Chr., das Buch schließt sich Ein Reich aus Eisen Rom hat alle Stürme überstanden und steht an 18. Stelle unter den Mächten der Welt. Die Zeit der Eroberer Antike, unter Antonia, 16 Orte Die Zeit der Eroberer Völkerwanderung, unter Eudoxia, 32 Orte Die Zeit der Eroberer Mittelalter, unter Valentin, 44 Orte Die Zeit der Eroberer Frühe Neuzeit, unter Cornelia, 53 Orte Die Zeit der Eroberer Napoleonisches Zeitalter, unter Carolina, 62 Orte Das Buch des Reiches Rückblick Weiterspielen
+      » ✕ | Das Buch des Reiches | Rückblick | Weiterspielen
+[1083] Ende {"j":1821,"e":{"name":"Ein Reich aus Eisen","rg":18,"t":161},"sieg":"Kultur","kap":[{"e":0,"k":"erob","y":347,"h":"Antonia","p":16},{"e":1,"k":"erob","y":847,"h":"Eudoxia","p":32},{"e":2,"k":"erob","y":1441,"h":"Valentin","p":44},{"e":3,"k":"erob","y":1756,"h":"Cornelia","p":53},{"e":4,"k":"erob","y":1821,"h":"Carolina","p":62}]}
+[1083] PASS 1821 schließt sich das Buch  1821
+[1083] PASS Jedes Zeitalter hat sein Kapitel  ["0erob","1erob","2erob","3erob","4erob"]
+[1085]   GOLD Runde 150240 -> 152789
+[1085] PASS Danach geht es weiter
+[1085] PASS Keine Warnungen  []
+[1085] 58 von 58 bestanden
+ENDE 0 nach 1087 s

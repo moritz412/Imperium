@@ -1,0 +1,16 @@
+rom4 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild rom4_fern
+Bild rom4_mauer
+Bild rom4_tor
+Bild rom4_innen
+Bild rom4_kosten
+KOSTEN rom4 {"bilder":0,"aufrufe":236,"dreiecke":817831,"netze":243,"texturen":83,"eckenMB":49.6}
+byz4 {"x":-93.12634331996355,"z":64.37119516033161,"nx":0.9856291238315369,"nz":0.16892374094566043}
+Bild byz4_fern
+Bild byz4_mauer
+Bild byz4_tor
+Bild byz4_innen
+Bild byz4_kosten
+KOSTEN byz4 {"bilder":0,"aufrufe":240,"dreiecke":818033,"netze":243,"texturen":83,"eckenMB":49.6}
+Fehler 0
+ENDE 0 nach 264 s
