@@ -23,3 +23,13 @@ function rossHalt(u){
   if(d>9){u.destX=x;u.destZ=z;u.hasDest=true;u.atkT=-1;u.run=d>35;}else if(u.atkT>=0)halt(u);
   return true;
 }
+/* Musketiere der Frühen Neuzeit (nur Computer): Die Linie nimmt ihnen sonst die Sicht, im Schnitt blieben zwei Drittel der Schüsse im Lauf.
+   Sobald eigenes Fußvolk vor ihnen steht, ziehen sie an den nächsten freien Flügel der Spießhaufen, so wie Tercios ihre Schützen aufstellten. Höchstens zweimal je Schlacht */
+function musketFluegel(u,d){
+  if(!NZ_WERT.fluegel||WA||ORTE||(u.ein.epoche|0)!==3||u.def.reit||d<26||u.engaged||u.sperrG!=='reihe'||u.sperrT<1||u.hasDest&&u.flgZ||(u.flgN||0)>=2)return false;
+  const L=U.filter(v=>v.side===u.side&&v.linie&&!v.fern&&!gone(v)&&v.state!=='flieht'&&v.state!=='wartet');if(!L.length)return false;
+  let a=L[0],b=L[0];for(const v of L){if(v.cx<a.cx)a=v;if(v.cx>b.cx)b=v;}
+  const q=Math.abs(u.cx-a.cx)<Math.abs(u.cx-b.cx)?-1:1,l=q<0?a:b,vz=u.side===0?1:-1,n=U.filter(v=>v!==u&&v.side===u.side&&v.flgZ===q&&!gone(v)&&v.state!=='flieht').length;
+  const x=Math.max(-FELD_X+6,Math.min(FELD_X-6,l.cx+q*(l.br*l.abx*.5+u.br*u.abx*.5+4+n*(u.br*u.abx+4)))),z=Math.max(-FELD_Z+6,Math.min(FELD_Z-6,l.cz+vz*3));
+  u.flgZ=q;u.flgN=(u.flgN||0)+1;u.destX=x;u.destZ=z;u.hasDest=true;u.atkT=-1;u.run=true;u.vorS=false;return true;
+}

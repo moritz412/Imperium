@@ -174,6 +174,7 @@ function fernKI(u){   // true = Fernkampf-Verhalten führt die Einheit (Aufruf a
   if(!eigen&&F.typ==='kugel'){   // Musketen (22.12.): in Schussweite vorrücken, feuern; Bajonettangriff, wenn der Gegner wankt, der Vorrat schwindet oder die Zeit drängt
     const T=naechster(u,false);if(!T)return true;const d=Math.hypot(T.cx-u.cx,T.cz-u.cz)||1,wankt=T.morale<38||T.strength<T.np*.55;
     if(d<62&&(wankt||u.mun<u.strength*5||schlachtZ>(210+u.i*9)*ZK)||schlachtZ>330*ZK){u.bajo=true;auftrag(u,T.i,true);return false;}
+    if(musketFluegel(u,d))return true;
     if(d>F.reich*.74){if(!u.hasDest){u.destX=T.cx+(u.cx-T.cx)/d*F.reich*.62;u.destZ=T.cz+(u.cz-T.cz)/d*F.reich*.62;u.hasDest=true;u.atkT=-1;u.run=false;}}
     else if(u.sperrG){if((WA||!stellungSuchen(u))&&!u.hasDest&&u.sperrT>(WA?4:8)&&d>(WA?16:34)){u.destX=T.cx;u.destZ=T.cz;u.vorS=true;u.hasDest=true;u.atkT=-1;u.run=false;}else if(u.vorS&&u.hasDest&&d<(WA?16:34))u.hasDest=u.vorS=false;}   // 28.12.: verdeckt – andere Stellung suchen oder näher heran, bis das Ziel frei liegt
     else if(u.hasDest&&d<F.reich*.66)u.hasDest=false;
