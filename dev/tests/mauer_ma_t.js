@@ -13,7 +13,7 @@ const MIME = { '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'imag
   await p.addInitScript(() => { try { localStorage.setItem('imperium.gfx', JSON.stringify({ q: 'leicht' })); } catch (e) {} });
   await p.route(/cdnjs/, r => r.fulfill({ body: fs.readFileSync(path.join(__dirname, 'node_modules/three/build/three.min.js')), contentType: 'application/javascript' }));
   await p.route(/fonts\.g/, r => r.abort());
-  await p.route(/imperium\.html/, r => { const A = "const fr=o.volk==='fr',", h = fs.readFileSync(FILE, 'utf8'); if (h.split(A).length !== 2) console.log('FAIL Ansatzpunkt in WEHR'); r.fulfill({ body: h.replace(A, "window.WEHRV=o.volk||(o.sand?'sand':'west');" + A), contentType: 'text/html; charset=utf-8' }); });
+  await p.route(/imperium\.html/, r => { const A = "const ALB=9,fr=o.volk==='fr',", h = fs.readFileSync(FILE, 'utf8'); if (h.split(A).length !== 2) console.log('FAIL Ansatzpunkt in WEHR'); r.fulfill({ body: h.replace(A, "window.WEHRV=o.volk||(o.sand?'sand':'west');" + A), contentType: 'text/html; charset=utf-8' }); });
   await p.route(/\/proto\//, r => {   // Assets der Schlacht aus dev/proto
     const u = new URL(r.request().url()), f = path.join(PROTO, decodeURIComponent(u.pathname.replace(/^.*\/proto\//, '')));
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
