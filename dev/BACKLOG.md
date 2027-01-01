@@ -126,6 +126,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 
 ## Zuletzt erledigt
 - **v540 (erledigt):** Italien, Iberien
+- **v540 (erledigt):** Italien, Iberien, Ungarn
 - **v539 (erledigt):** Mittelalter Rom und Byzanz, Kniffe
 - **v538 (erledigt):** Schlachtoberfläche, Schlachtton, Seeschlacht (see_kurs_t), Gemälde Azteken, Donjon-Burg (burgarten_t, burgkampf_t, burgtor_t), Republik und Gemahlin (republik_t). Offen: im Jurtenlager hängt manchmal ein Trupp Plänkler (2 von 8 Läufen, schon vor v536, `feldlager_t`); an der Redoute stocken Trupps manchmal bis zu 20 s
 - **GEPLANT, eigenes Projekt nach der Grafikrunde (Moritz 29.12.): Three.js von r128 auf den aktuellen Stand.** Zuerst nur WebGL2, WebGPU erst danach (Safari ab iPadOS 26).

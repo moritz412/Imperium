@@ -7,7 +7,7 @@ const ALLE=[0,1,2,3,4],ALT=[0,1,2,3];
 const Z=[
   ['matrix','leicht-geschuetz',ALLE,75,100,6],['matrix','schwer-geschuetz',ALLE,90,100,6],
   ['matrix','schwert-geschuetz',ALLE,90,100,12],['matrix','speer-geschuetz',ALLE,75,100,12],
-  ['matrix','speer-schwer',ALLE,90,100],['matrix','speer-leicht',ALLE,90,100],
+  ['matrix','speer-schwer',ALLE,90,100],['matrix','speer-leicht',ALLE,75,100],
   ['matrix','schuetz-schwer',ALT,0,20],['matrix','schwert-speer',ALT,70,100],
   ['sturm','schwer-speer-front',ALLE,0,15],['sturm','schwer-speer-ruecken',ALLE,75,100],
   ['sturm','schwer-schwert-flanke',ALLE,75,100],['sturm','leicht-speer-front',ALLE,0,25],
