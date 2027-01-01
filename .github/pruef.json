@@ -1,0 +1,1 @@
+[{"n": "rest", "c": "VOLK=fr,it HALTER=1 node -r ./cloud.js speicher_mess.js hoch sturm2,sturm2"}, {"n": "haken", "c": "node -r ./cloud.js haken_t.js"}, {"n": "tests", "c": "node -r ./cloud.js stadt_t.js P,R,S,C - ; node -r ./cloud.js licht_speicher.js hoch"}]
