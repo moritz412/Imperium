@@ -40,6 +40,7 @@ schlacht/013b_feldzeichen_spaet.js
 schlacht/013c_feldzeichen_mittelalter.js
 schlacht/014_3_einheiten_soldaten.js
 schlacht/015_4_kampfregeln.js
+schlacht/015_4b_feuer_hinterhalt.js
 schlacht/015b_kinomoment.js
 schlacht/015c_rollen.js
 schlacht/015d_umringt.js
@@ -78,6 +79,7 @@ schlacht/026b_vorwaermen.js
 schlacht/026_8_ablauf_hauptschleife_test.js
 schlacht/027_boden.js
 schlacht/028_rom_italien.js
+schlacht/028b_stadtplan.js
 schlacht/029_kleinkram.js
 schlacht/030_kleinkram.js
 schlacht/030c_volkbau_mittelalter.js
