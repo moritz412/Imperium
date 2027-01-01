@@ -1,0 +1,655 @@
+[43] Völkerwanderung {"ep":1,"runde":34,"wahl":["rom","westrom","ostgoten"],"volk":"Rom","orte":17}
+[51] Vor dem Wechsel {"runde":65,"jahr":834,"herr":"Olybrius 76","haus":"Valentinianer","orte":32,"titel":"Augustus des Römischen Reichs","aemter":"Praefectus Praetorio, Magister Militum, Quaestor Sacri Palatii, Curator Operum, Magister Officiorum, Comes Rei Militaris, Praefectus Urbi"}
+[73]   [laden 1] ✕ Du beherrschst den Po Von der Quelle bis zur Mündung fahren die Kähne unter deinem Schutz. Weiter
+      » ✕ | Weiter
+[120]   [wechsel 1] Das Zeitalter der Völkerwanderung endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 8 große Städte 17 → 32 Orte 19 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 10. von 22 1. Sassaniden 50 Orte 2. Odrysen 26 Orte 3. Armenien 31 Orte 10. Rom 32 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[133]   [wechsel 2] 900 n. Chr. · 53 Jahre später Mittelalter Burgen, Lehen und die Kirche prägen die Zeit. Krone und Lehen Es drohen Thronstreit, untreue Lehnsleute und Gegenkönige. Was jetzt hilft Jede größere Siedlung wählt: Burg oder Stadt. 6 Runden Schonfrist 18 Einheiten und 37 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Julian aus dem Haus Tusculum folgt auf Olybrius. In Ämtern, Provinzen und Heeren stehen Nachfolger. Wohin entwickelt sich dein Volk? Rom Das alte Reich besteht weiter, unter seinem Kaiser. Name und Farbe bleiben. Kirchenstaat Rom als Sitz des Papstes, mächtig durch Glauben und Bündnisse. Königreich Sizilien Normannen, Griechen und Araber unter einer Krone.
+      » Rom Das alte Reich besteht weiter, unter seinem Ka | Kirchenstaat Rom als Sitz des Papstes, mächtig dur | Königreich Sizilien Normannen, Griechen und Araber | Alles, was sich geändert hat | ✕
+[145]   [wechsel 3] Epochenwechsel · Entscheidung Wem gehört das Land? Große Herren, Bischöfe und Städte fordern ihren Anteil an der Macht. Auf wen stützt sich die Krone? Was bleibt Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Blüte der Kultur · Ordnung +0,5 dauerhaft Vermächtnis Großreich · Steuern +5 % dauerhaft Den Adel stärken Angriff +10 %, Ordnung −0,5 für 40 Runden Mit der Kirche gehen Ordnung +1, Forschung −5 % für 40 Runden Die Städte fördern Steuern +10 %, Garnison −10 % für 40 Runden
+      » ✕ | Den Adel stärken Angriff +10 %, Ordnung −0,5 für 4 | Mit der Kirche gehen Ordnung +1, Forschung −5 % fü | Die Städte fördern Steuern +10 %, Garnison −10 % f
+[157]   [wechsel 4] Epochenwechsel · Reform Eine Reform für Rom Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 900 Gold nachholen. Neues Kaiserrecht Ordnung +0,5, dauerhaft Zünfte der Stadt Steuern +6 %, dauerhaft Miliz der Scholen Angriff +6 %, dauerhaft
+      » ✕ | Neues Kaiserrecht Ordnung +0,5, dauerhaft | Zünfte der Stadt Steuern +6 %, dauerhaft | Miliz der Scholen Angriff +6 %, dauerhaft
+[178] Nach dem Wechsel {
+ "ep": 2,
+ "jahr": 900,
+ "volk": "Rom",
+ "titel": "Kaiser des Römischen Reichs",
+ "staat": "Kaiserreich",
+ "herr": "Julian 34",
+ "haus": "Haus Tusculum",
+ "fam": [
+  "Theodor 13",
+  "Anastasius 6"
+ ],
+ "hof": [
+  "Magister Militum Adrian Pierleoni",
+  "Protoscriniar Gregor vom Aventin",
+  "Magister Operum Gregor Tebaldi",
+  "Vestararius Theophylakt Frangipani",
+  "Arcarius Crescentius vom Aventin",
+  "Legat Benedikt Crescenzi"
+ ],
+ "hofN": 6,
+ "hofV": 6,
+ "gov": [
+  "Benedikt Corsi",
+  "Petrus Savelli",
+  "Alberich Corsi"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Das Reich, das nicht unterging – Tausend Jahre nach Caesar regiert in Rom noch immer ein Kaiser. Ihm gehorchen 32 Orte. Ringsum bauen Fürsten Burgen auf jeden Hügel und nennen sich Könige. Sie bewundern Rom, und sie warten auf seine Schwäche.",
+ "ki": [
+  "Kaiser des Heiligen Römischen Reichs Ulrich, Haus der Salier",
+  "Basileus der Rhomäer Andronikos, Haus Dukas",
+  "Zar von Balkan Boris, Haus der Kometopulen",
+  "König von Spanien Sancho, Haus des Ordoño",
+  "Signore von Tarent Enrico, Haus der Archyteer",
+  "Kalif der Fatimiden Maisur, Haus der Fatimiden",
+  "Kalif der Abbasiden Zubaida, Haus der Barmakiden",
+  "König von Frankreich Eudes, Haus Vermandois",
+  "König von England Æthelred, Haus Godwinson",
+  "Negus von Ägypten Gebre Mesqel, Haus der Salomoniden",
+  "Huangdi von Westchina und Sichuan und Dsungarei und Turfan Li Wanrou, Haus Li",
+  "Wang von Südchina Zhao Su, Haus Zhao",
+  "Hou von Chu der Ma Sima Gui, Haus Sima",
+  "Huangdi von Liaodong und Mongolei Li Yun, Haus Li"
+ ]
+}
+[178] PASS Epoche 2 erreicht
+[178] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  4 von 4
+[178] PASS Herrscher bleibt Kaiser  Kaiser des Römischen Reichs
+[178] PASS Herrschername der Zeit  Julian 34, Haus Tusculum
+[178] PASS Hofämter bleiben besetzt  ["Magister Militum Adrian Pierleoni","Protoscriniar Gregor vom Aventin","Magister Operum Gregor Tebaldi","Vestararius Theophylakt Frangipani","Arcarius Crescentius vom Aventin","Legat Benedikt Crescenzi"]
+[178] PASS Statthalter sind Nachfolger  ["Benedikt Corsi","Petrus Savelli","Alberich Corsi"]
+[178] PASS Kein Computerreich mit Haus der Antike  []
+[178] PASS Gesichter und Namen der Zeit: rom   Johannes Cenci, Leo von Tusculum, Stephan Savelli, Gregor Corsi, Alberich Tebaldi, Georg Cenci, Theophylakt Corsi, Theophylakt Savelli
+[178] PASS Gesichter und Namen der Zeit: westrom   Stephan Cenci, Leo Corsi, Demetrius vom Aventin, Crescentius Cenci, Petrus Tebaldi, Alberich von Tusculum, Johannes Cenci, Petrus Corsi
+[178] PASS Gesichter und Namen der Zeit: ostrom   Michael Laskaris, Michael Laskaris, Theodoros Skleros, Andronikos Kantakuzenos, Bardas Skleros, Nikephoros Phokas, Isaak Laskaris, Nikephoros Bryennios
+[178] PASS Gesichter und Namen der Zeit: byzanz   Leon Komnenos, Leon Bryennios, Konstantinos Kurkuas, Andronikos Bryennios, Isaak Maniakes, Bardas Kurkuas, Georgios Palaiologos, Leon Maniakes
+[178] PASS Gesichter und Namen der Zeit: kirchenstaat   Leo Pierleoni, Johannes Crescenzi, Cencio Crescenzi, Alberich von Tusculum, Teobaldo Crescenzi, Crescentius Crescenzi, Benedikt Annibaldi, Annibaldo von Tusculum
+[178] PASS Gesichter und Namen der Zeit: sizilien_kgr   Manfred von Hauteville, Tankred von Acerra, Robert von Molise, Matthäus von Hauteville, Manfred von Molise, Wilhelm von Ajello, Roger von Acerra, Walter von Lecce
+[178] PASS Gesichter und Namen der Zeit: langobarden   Pandulf von Capua, Desiderius von Spoleto, Adelchis von Capua, Landulf von Benevent, Waimar von Benevent, Waimar von Friaul, Atenulf von Spoleto, Radelchis von Capua
+[178] PASS Gesichter und Namen der Zeit: italien   Lothar von Turin, Otbert von Ivrea, Otbert von Friaul, Arduin von Ivrea, Lambert von Friaul, Anselm von Spoleto, Adalbert von Turin, Lambert von Turin
+[178] PASS Rom und Byzanz behalten den Kaiser, auch klein  Kaiser des Römischen Reichs / Kaiserreich
+[178] PASS Eigene Kapitel für Rom, Byzanz, Kirchenstaat, Sizilien  ["Das Reich, das nicht unterging","Das Reich, das nicht unterging","Die Rhomäer","Die Rhomäer","Das Erbe des Petrus","Drei Sprachen, ein Hof","Die Zeit der Burgen: Langobarden","Die Zeit der Burgen: Königreich Italien"]
+[178] PASS Herrscher hat Familie  ["Theodor 13","Anastasius 6"]
+[178] TAFEL rom {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich",
+  "Kaiser des Römischen Reichs / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Arcarius, Magister Militum, Protoscriniar, Magister Operum, Legat, Comes Stabuli, Vestararius, Dux",
+ "namen": "Johannes Cenci, Leo von Tusculum, Stephan Savelli, Gregor Corsi, Alberich Tebaldi, Georg Cenci, Theophylakt Corsi, Theophylakt Savelli",
+ "herr": "Anastasius, Valentin, Alberich, Markian, Theodor, Leo",
+ "frau": "Theodora, Tullia, Tullia, Konstantia, Stefania",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Stadtmiliz, Scholares, Bogenmiliz, Caballarii",
+ "gesicht": [
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "gp_e2_1",
+  "gp_e2_0"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Das Reich, das nicht unterging",
+ "kapiteltext": "Tausend Jahre nach Caesar regiert in Rom noch immer ein Kaiser. Ihm gehorchen 32 Orte. Ringsum bauen Fürsten Burgen auf jeden Hügel und nennen sich Könige. Sie "
+}
+[178] TAFEL westrom {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich",
+  "Kaiser im Westen / Kaiserreich"
+ ],
+ "staat": "Kaiserreich",
+ "amt": "Arcarius, Magister Militum, Protoscriniar, Magister Operum, Legat, Comes Stabuli, Vestararius, Dux",
+ "namen": "Stephan Cenci, Leo Corsi, Demetrius vom Aventin, Crescentius Cenci, Petrus Tebaldi, Alberich von Tusculum, Johannes Cenci, Petrus Corsi",
+ "herr": "Konstantin, Leo, Hadrian, Alberich, Johannes, Theodor",
+ "frau": "Emilia, Stefania, Emilia, Emilia, Tullia",
+ "haus": [
+  "Haus des Theophylakt",
+  "Tusculum",
+  "Crescentier",
+  "Frangipani"
+ ],
+ "truppen": "Stadtmiliz, Scholares, Bogenmiliz, Caballarii",
+ "gesicht": [
+  "vm_latein_x1",
+  "gp_e2_1",
+  "gp_e2_0",
+  "vm_nordisch_m1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Das Reich, das nicht unterging",
+ "kapiteltext": "Tausend Jahre nach Caesar regiert in Rom noch immer ein Kaiser. Ihm gehorchen 32 Orte. Ringsum bauen Fürsten Burgen auf jeden Hügel und nennen sich Könige. Sie "
+}
+[178] TAFEL ostrom {
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich, in Themen geteilt",
+ "amt": "Logothet der Staatskasse, Domestikos der Scholen, Protasekretis, Baumeister, Logothet des Dromos, Stratopedarch, Parakoimomenos, Strategos",
+ "namen": "Michael Laskaris, Michael Laskaris, Theodoros Skleros, Andronikos Kantakuzenos, Bardas Skleros, Nikephoros Phokas, Isaak Laskaris, Nikephoros Bryennios",
+ "herr": "Bardas, Basileios, Nikephoros, Isaak, Nikephoros, Basileios",
+ "frau": "Irene, Zoe, Helena, Helena, Maria",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Skutatoi, Thematen-Fußvolk, Toxotai, Kataphrakten",
+ "gesicht": [
+  "vm_latein_x1",
+  "vm_kaukasisch_m1",
+  "gp_e1_1",
+  "vm_griechisch_m1"
+ ],
+ "hof": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "hof_berater_orient",
+  "vm_iberisch_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "byz",
+ "kapitel": "Die Rhomäer",
+ "kapiteltext": "Sie nennen sich Rhomäer, Römer, und beten auf Griechisch. In Rom hält der Basileus Hof mit Gold, Seide und Zeremoniell. Bauern in den Themen bestellen ihr Land "
+}
+[178] TAFEL byzanz {
+ "kultur": "griechisch",
+ "bild": "griechisch",
+ "titel": [
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich",
+  "Basileus der Rhomäer / Kaiserreich"
+ ],
+ "staat": "Kaiserreich, in Themen geteilt",
+ "amt": "Logothet der Staatskasse, Domestikos der Scholen, Protasekretis, Baumeister, Logothet des Dromos, Stratopedarch, Parakoimomenos, Strategos",
+ "namen": "Leon Komnenos, Leon Bryennios, Konstantinos Kurkuas, Andronikos Bryennios, Isaak Maniakes, Bardas Kurkuas, Georgios Palaiologos, Leon Maniakes",
+ "herr": "Romanos, Alexios, Ioannes, Konstantinos, Theodoros, Andronikos",
+ "frau": "Theodora, Helena, Theophano, Eudokia, Helena",
+ "haus": [
+  "Lakapenen",
+  "Makedonen",
+  "Dukas",
+  "Komnenen",
+  "Angeloi"
+ ],
+ "truppen": "Skutatoi, Thematen-Fußvolk, Toxotai, Kataphrakten",
+ "gesicht": [
+  "gp_e1_1",
+  "vm_latein_x1",
+  "vm_kaukasisch_m1",
+  "vm_griechisch_m1"
+ ],
+ "hof": [
+  "vm_griechisch_m1",
+  "gp_e1_1",
+  "vm_kaukasisch_m1",
+  "vm_latein_x1",
+  "hof_berater_orient",
+  "vm_iberisch_x1",
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "byz",
+ "kapitel": "Die Rhomäer",
+ "kapiteltext": "Sie nennen sich Rhomäer, Römer, und beten auf Griechisch. In Rom hält der Basileus Hof mit Gold, Seide und Zeremoniell. Bauern in den Themen bestellen ihr Land "
+}
+[178] TAFEL kirchenstaat {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Patricius der Römer / Patrimonium Petri",
+  "Patricius der Römer / Patrimonium Petri",
+  "Princeps der Römer / Fürstentum",
+  "Princeps der Römer / Fürstentum"
+ ],
+ "staat": "Patrimonium Petri",
+ "amt": "Arcarius, Bannerträger der Kirche, Protoscriniar, Baumeister, Legat, Magister Militum, Vestararius, Rektor",
+ "namen": "Leo Pierleoni, Johannes Crescenzi, Cencio Crescenzi, Alberich von Tusculum, Teobaldo Crescenzi, Crescentius Crescenzi, Benedikt Annibaldi, Annibaldo von Tusculum",
+ "herr": "Cencio, Cencio, Stephan, Gregor, Annibaldo, Annibaldo",
+ "frau": "Stefania, Tullia, Marozia, Marozia, Stefania",
+ "haus": [
+  "Tusculum",
+  "Crescentier",
+  "Pierleoni",
+  "Conti"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_1",
+  "gp_e2_0",
+  "vm_latein_x1",
+  "vm_nordisch_m1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Das Erbe des Petrus",
+ "kapiteltext": "Der Kaiser ist fort, geblieben ist der Papst. In Rom streiten die Adelsfamilien um jeden Turm und um den Stuhl Petri dazu. Wer die Stadt führt, schützt den Paps"
+}
+[178] TAFEL sizilien_kgr {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "Graf von Sizilien / Grafschaft",
+  "Herzog von Süditalien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien / Königreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Ammiratus, Großjustitiar, Justitiar",
+ "namen": "Manfred von Hauteville, Tankred von Acerra, Robert von Molise, Matthäus von Hauteville, Manfred von Molise, Wilhelm von Ajello, Roger von Acerra, Walter von Lecce",
+ "herr": "Maio, Wilhelm, Walter, Stephan, Walter, Friedrich",
+ "frau": "Margarete, Margarete, Sibylla, Sibylla, Sibylla",
+ "haus": [
+  "Hauteville",
+  "Staufer",
+  "Anjou",
+  "Barcelona"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_0",
+  "vm_nordisch_m1",
+  "vm_latein_x1",
+  "gp_e2_1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Drei Sprachen, ein Hof",
+ "kapiteltext": "Am Hof in Rom schreiben die Kanzlisten Latein, Griechisch und Arabisch. Normannische Ritter, griechische Beamte und arabische Baumeister dienen demselben Herrn."
+}
+[178] TAFEL langobarden {
+ "kultur": "germanisch",
+ "bild": "germanisch",
+ "titel": [
+  "Fürst der Langobarden / Fürstentum",
+  "Herzog von Süditalien / Herzogtum",
+  "König von Italien / Königreich",
+  "König von Italien / Königreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Bannerherr, Seneschall, Graf",
+ "namen": "Pandulf von Capua, Desiderius von Spoleto, Adelchis von Capua, Landulf von Benevent, Waimar von Benevent, Waimar von Friaul, Atenulf von Spoleto, Radelchis von Capua",
+ "herr": "Adelchis, Gisulf, Aistulf, Landulf, Grimoald, Arichis",
+ "frau": "Gaitelgrima, Adelperga, Sikelgaita, Ansa, Adelperga",
+ "haus": [
+  "Landulfiden",
+  "Haus des Arichis",
+  "Haus des Atto"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_0",
+  "vm_nordisch_m1",
+  "gp_e2_1"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_nordisch_m1",
+  "vm_keltisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_nordisch_x1",
+  "vm_germanisch_x1",
+  "vm_kaukasisch_m1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Die Zeit der Burgen: Langobarden",
+ "kapiteltext": "Die Zeit verlangt viel von den Langobarden. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kann."
+}
+[178] TAFEL italien {
+ "kultur": "latein",
+ "bild": "latein",
+ "titel": [
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien / Königreich",
+  "König von Italien / Großreich"
+ ],
+ "staat": "Lehnsstaat",
+ "amt": "Kanzler, Marschall, Hofkaplan, Baumeister, Gesandter, Bannerherr, Seneschall, Graf",
+ "namen": "Lothar von Turin, Otbert von Ivrea, Otbert von Friaul, Arduin von Ivrea, Lambert von Friaul, Anselm von Spoleto, Adalbert von Turin, Lambert von Turin",
+ "herr": "Otbert, Lothar, Hugo, Boso, Guido, Anselm",
+ "frau": "Mathilde, Bertha, Ermengard, Mathilde, Willa",
+ "haus": [
+  "Unruochinger",
+  "Anskarier",
+  "Widonen",
+  "Bosoniden"
+ ],
+ "truppen": "Lanzenknechte, Schwertknechte, Fußschützen, Lehnsreiter",
+ "gesicht": [
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "gp_e2_0"
+ ],
+ "hof": [
+  "gp_e2_0",
+  "gp_e2_1",
+  "vm_latein_x1",
+  "vm_nordisch_m1",
+  "vm_iberisch_x1",
+  "hof_berater_orient",
+  "vm_griechisch_m1",
+  "vm_kaukasisch_m1",
+  "hof_berater_rom",
+  "vm_thrakisch_x1"
+ ],
+ "portraet": "mittel",
+ "kapitel": "Die Zeit der Burgen: Königreich Italien",
+ "kapiteltext": "Die Zeit verlangt viel vom Königreich Italien. Die Ratgeber des Herrschers haben drei Ziele aufgeschrieben, an denen sich zeigen soll, ob das Reich bestehen kan"
+}
+[184]   [runde2 1] ✕ Die Nordmänner Kunde aus der Ferne Drachenboote tauchen an den Küsten auf. Klöster brennen, Städte zahlen Tribut oder fallen. Auf der Karte siehst du, wo der Sturm steht. Tippe ihn an, wenn du dich vorbereiten willst. Weiter
+      » ✕ | Weiter
+[195]   [runde2 2] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 917 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Ancona, Ordnung +0,5 für 12 Runden · 138 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Ancona, | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[206]   [runde2 3] Krise der Epoche, Nachspiel Die Völker am Grenzfluss: schwer gezeichnet 917 n. Chr. Die Scharen sind satt weitergezogen. In den Grenzdörfern stehen die Türen offen, weil es nichts mehr zu holen gibt. Was bleibt: Ordnung −0,5 auf Dauer, bis du eine spätere Krise meisterst. Ruf −4. Die Schuld selbst tragen Ruf +6, Ordnung +1 für 10 Runden, Steuern −8 % für 10 Runden Einen Schuldigen vorführen Ordnung +2 für 6 Runden, Ruf −5
+      » Die Schuld selbst tragen Ruf +6, Ordnung +1 für 10 | Einen Schuldigen vorführen Ordnung +2 für 6 Runden
+[219]   Runde 2 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":1,"mig":5,"welt":0,"props":4,"ket":1}
+[225]   [runde3 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter des Mittelalters. Gelingt sie, bleibt der Titel für immer. Städte wachsen lassen Lass deine Orte zusammen 16 Stufen wachsen (Dorf, Stadt, Großstadt). Städtefürst Wachstum +5 %, dauerhaft Das soll es sein Netz der Händler Halte 13 Runden lang 2 Handelsabkommen zugleich. Schutzherr der Messen Handel +5 %, dauerhaft Das soll es sein Ruhm im Feld Gewinne 24 Schlachten, im Angriff oder in der Abwehr. Schlachtenlenker Angriff +3 %, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[234]   [runde3 2] ✕ ♛ Aufstieg: Kaiser des Römischen Reichs Dein Reich gilt nun als Kaiserreich. +2 Heere gleichzeitig im Feld, neues Amt: Diplomat. Heere im Feld: 3 von 11. Weiter
+      » ✕ | Weiter
+[245]   Runde 3 Entscheidungen 1 Fenster 2 wartet {"kr":0,"dip":1,"mig":0,"welt":0,"props":4,"ket":0}
+[250]   [runde4 1] ✕ ERZFEIND Heiliges Römisches Reich Kaiser des Heiligen Römischen Reichs · Ulrich, 45 Jahre Dein Erzfeind: Heiliges Römisches Reich. Das Heilige Römische Reich ist die stärkste Macht an deinen Grenzen. Ulrich wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[262]   [runde4 2] Koalition Einladung in die Koalition gegen die Abbasiden 951 n. Chr. Fatimiden, Bulgarisches Reich, Asturien-León, Heiliges Römisches Reich, Kiewer Rus, Seldschuken bitten dich, ihrem Bund gegen die Abbasiden beizutreten. Mitglieder stehen einander bei, wenn Abbasiden eines von ihnen angreifen. Beitreten Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zu den Abbasiden −10 sofort und −20 solange der Bund hält. Ablehnen Beziehung zu den Mitgliedern −5.
+      » Beitreten Beziehung zu den Mitgliedern +5 sofort u | Ablehnen Beziehung zu den Mitgliedern −5.
+[271]   [runde4 3] Zwischen den Religionen Ein Schutzbrief 951 n. Chr. Nach einer schlechten Ernte sucht die Straße Schuldige, und wie so oft zeigt sie auf die jüdische Gemeinde von Rom. Ihr Vorsteher, Arzt und Kaufmann, bittet dich um einen Brief mit deinem Siegel. „Es ist nicht viel, Herr. Nur, dass wir morgen noch hier wohnen.“ Schutzbrief und Wachen vor die Häuser Ärzte, Gelehrte und Händler bleiben: Forschung +6 % und Steuern +3 % für 15 Runden. Die Aufgehetzten murren (Ordnung −1 für 4 Runden) · 75 Gold Die Hetzer vor Gericht Ordnung +1 für 12 Runden. Das Bürgertum schätzt klare Verhältnisse, einige Prediger nicht Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Forschung −8 % und Steuern −5 % für 15 Rund
+      » Schutzbrief und Wachen vor die Häuser Ärzte, Geleh | Die Hetzer vor Gericht Ordnung +1 für 12 Runden. D | Wegsehen Ein Unrecht mit Folgen: Viele fliehen. Fo
+[283]   Runde 4 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":4,"ket":0}
+[288]   [runde5 1] Ereignis Ein fähiger Feldherr 968 n. Chr. Ein junger Offizier hat sich in Gefechten ausgezeichnet. Befördern Angriff +10 % für 10 Runden · 63 Gold Übergehen Nichts geschieht
+      » Befördern Angriff +10 % für 10 Runden · 63 Gold | Übergehen Nichts geschieht
+[298]   [runde5 2] Rom Ein Anschlag droht Ein Fremder will deine Schatzkammer plündern. Noch 3 Runden, dann schlägt er zu. Verdacht: Bulgarisches Reich. Nachforschen lassen 65 Gold, 2 Runden. Du entscheidest am Ende, wie du zugreifst Wachen verdoppeln 75 Gold. Gefahr sinkt von 60 auf 25 % Es darauf ankommen lassen Gefahr 60 % ✕
+      » Nachforschen lassen 65 Gold, 2 Runden. Du entschei | Wachen verdoppeln 75 Gold. Gefahr sinkt von 60 auf | Es darauf ankommen lassen Gefahr 60 % | ✕
+[310]   Runde 5 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":4,"ket":0}
+[315]   [runde6 1] Ereignis Stadtbrand 985 n. Chr. · Nordsizilien Ein Feuer wütet in Messina. Wiederaufbau bezahlen Kein bleibender Schaden · 88 Gold Schaden hinnehmen Ein Gebäude verliert eine Stufe
+      » Wiederaufbau bezahlen Kein bleibender Schaden · 88 | Schaden hinnehmen Ein Gebäude verliert eine Stufe
+[325]   [runde6 2] Rom Ein Anschlag droht Ein Fremder will deine Schatzkammer plündern. Noch 3 Runden, dann schlägt er zu. Verdacht: Bulgarisches Reich. Nachforschen lassen 65 Gold, 2 Runden. Du entscheidest am Ende, wie du zugreifst Wachen verdoppeln 75 Gold. Gefahr sinkt von 60 auf 25 % Es darauf ankommen lassen Gefahr 60 % ✕
+      » Nachforschen lassen 65 Gold, 2 Runden. Du entschei | Wachen verdoppeln 75 Gold. Gefahr sinkt von 60 auf | Es darauf ankommen lassen Gefahr 60 % | ✕
+[337]   Runde 6 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":4,"ket":0}
+[343]   [runde7 1] ✕ Die Nordmänner 1002 n. Chr. Drachenboote tauchen an den Küsten auf. Klöster brennen, Städte zahlen Tribut oder fallen. Wikinger halten Pommerellen, Kurland, Schlesien. Sie greifen jede Runde an. Der Heerzug zerfällt nach einiger Zeit von selbst. Befestigte Heere und Mauern halten ihn am besten auf. Zeigen Weiter
+      » ✕ | Zeigen | Weiter
+[352]   [runde7 2] Historisches Ereignis Aufruf zum Kreuzzug 1002 n. Chr. Der Papst ruft die Fürsten der Christenheit zum Kreuzzug gegen das Heilige Römische Reich. Ziel ist Marseille. Wer das Kreuz nimmt, kämpft 16 Runden lang mit dem Segen der Kirche. Das Kreuz nehmen Gunst der Kirche +10, Angriff gegen das Heilige Römische Reich +15 %, Kriegsgrund. Bei Erfolg: Gunst +25, 375 Gold, Ordnung +2 · 188 Gold Ablehnen Gunst der Kirche −10
+      » Das Kreuz nehmen Gunst der Kirche +10, Angriff geg | Ablehnen Gunst der Kirche −10
+[362]   [runde7 3] Zwischen den Religionen Die Straße der Pilger 1002 n. Chr. Pilger aus Fatimiden wollen durch dein Land zu ihren heiligen Stätten, und deine Gläubigen durch ihres. Bisher zahlen beide an Räuber. Ein Vertrag wäre billiger. Freies Geleit für beide Seiten Steuern +4 % für 12 Runden, die Beziehung bessert sich spürbar Geleit gegen Zoll 200 Gold. Man reist trotzdem, nur schlechter gelaunt Die Grenze bleibt zu Die eigene Geistlichkeit ist zufrieden
+      » Freies Geleit für beide Seiten Steuern +4 % für 12 | Geleit gegen Zoll 200 Gold. Man reist trotzdem, nu | Die Grenze bleibt zu Die eigene Geistlichkeit ist 
+[374]   Runde 7 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":4,"ket":0}
+[374] PASS Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,1,2,2,2,2]
+[405]    65 Olybrius starb ohne Kinder. Bruder Iovinus besteigt den Thron. Die Seitenlinie bewahrt das Haus der Valentinianer, aber der Adel murrt: Ordnung −2 für 5 Runden.
+[405]    65 Die Zeitenwende naht. Alle Provinzen deines Reichs sind gefestigt: Statthalter oder Ordnung ab 2.
+[405]    65 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[405]    66 Iovinus starb ohne Erben. Nach Machtkämpfen setzt sich Julian aus dem Haus Tusculum durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[405]    66 Erbfall: Das Herrscherhaus der Hellenischen Liga ist erloschen. Briten erben das ganze Reich (5 Orte).
+[405]    66 Das Haus der Belger ist mit dem erloschenen Herrscherhaus der Odrysen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[405]    66 Das Haus der Belger ist mit dem erloschenen Herrscherhaus von Tarent verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[405]    66 Das Haus von Tarent ist mit dem erloschenen Herrscherhaus der Belger verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[405]    66 Mit dem Thronwechsel in Belger zerbricht die Personalunion: Burgunder haben wieder einen eigenen Herrscher aus dem Haus der Bosoniden.
+[405]    66 Die Kiewer Rus betritt die Bühne der Geschichte.
+[405]    66 Wikinger betreten die Bühne der Geschichte.
+[405]    66 Ghana betritt die Bühne der Geschichte.
+[405]    66 Seldschuken betreten die Bühne der Geschichte.
+[405]    66 Das Kilwa-Sultanat betritt die Bühne der Geschichte.
+[405]    66 Groß-Simbabwe betritt die Bühne der Geschichte.
+[405]    66 Buganda betritt die Bühne der Geschichte.
+[405]    66 Die Song-Dynastie betritt die Bühne der Geschichte.
+[405]    66 Die Liao-Dynastie betritt die Bühne der Geschichte.
+[405]    66 Die Westlichen Xia betreten die Bühne der Geschichte.
+[405]    66 Goryeo betritt die Bühne der Geschichte.
+[405]    66 Der Heian-Hof betritt die Bühne der Geschichte.
+[405]    66 Das Khmer-Reich betritt die Bühne der Geschichte.
+[405]    66 Đại Việt betritt die Bühne der Geschichte.
+[405]    66 Pagan betritt die Bühne der Geschichte.
+[405]    66 Rouran sind untergegangen.
+[405]    66 Baekje ist untergegangen.
+[405]    66 Eine neue Epoche beginnt: Mittelalter.
+[405]    66 Ostafrika ist jetzt auf der Karte. Über Land führt kein Weg hin: Schiffe fahren vom Horn von Afrika (Zeila) nach Mogadischu, ab der Frühen Neuzeit auch über den Ozean von Oman und Hormus.
+[405]    66 Ein neues Zeitalter: In dieser Zeit drohen vor allem Thronstreit, untreue Lehnsleute und Gegenkönige. Statthalter fallen eher ab, und nach einem Thronwechsel steht öfter ein Gegenkönig auf. Statthalter aus der Familie und abgekaufte Ansprüche schützen die K
+[405]    66 Wem gehört das Land?: Den Adel stärken.
+[405]    66 Reform: Neues Kaiserrecht.
+[405]    66 Genua wächst zum Marktflecken.
+[405]    66 Genua ist jetzt ein Marktflecken.
+[405]    66 Kaufleute erzählen von brennenden Dörfern. Die Nordmänner: Noch ist es weit weg.
+[405]    66 Eine neue Zeit: Die Viertel in Rom, Rieti, Bojano und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+[405]    67 Der Bürgerkrieg: überstanden: Aufbauen.
+[405]    67 Dein Ruf steigt (Offene Worte): jetzt 56 von 100.
+[405]    67 Die Völker am Grenzfluss: schwer gezeichnet: Die Schuld selbst tragen.
+[405]    67 Theodor aus dem Haus Tusculum ist volljährig: Gerecht, Volksnah.
+[405]    67 Geburt im Herrscherhaus: ein Sohn, Romanus.
+[405]    68 Das Heilige Römische Reich verhängt ein Embargo gegen Rom.
+[405]    68 Geburt im Herrscherhaus: eine Tochter, Marozia.
+[405]    68 Die Nordmänner: Flüchtlinge stehen vor deinen Grenzposten. Sie bringen nichts mit außer Angst.
+[405]    68 Hungersnot in Ostspanien: Nach schlechten Ernten fehlt das Brot.
+[405]    69 Du trittst der Koalition gegen die Abbasiden bei.
+[405]    69 Einladung in die Koalition gegen die Abbasiden: Beitreten.
+[405]    69 Ein Schutzbrief: Schutzbrief und Wachen vor die Häuser.
+[405]    70 Ein fähiger Feldherr: Befördern.
+[405]    70 Anastasius aus dem Haus Tusculum ist volljährig: Gerecht.
+[405]    70 ⚑ Ein Aufsteiger: Angelsachsen unter Æthelred wächst rasch (+3 Orte in 15 Runden). Æthelred: „Wir holen uns Sizilien und Sardinien, Stadt für Stadt.“
+[405]    70 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[405]    71 Erster Kontakt mit den Wikingern.
+[405]    71 Stadtbrand: Wiederaufbau bezahlen.
+[405]    71 Tarent ist untergegangen.
+[405]    71 Die Liao-Dynastie ist untergegangen.
+[405]    71 ⚠ Das Heilige Römische Reich zieht Heere an der Grenze zusammen. Nächste Runde bricht der Erzfeind den Frieden.
+[405]    71 Der Papst ruft zum Kreuzzug gegen das Heilige Römische Reich. Ziel ist Marseille.
+[405]    71 Erbfall: Das Herrscherhaus von Chu der Ma ist erloschen. Srivijaya erbt das ganze Reich (2 Orte).
+[405]    71 Die Nordmänner: Wikinger fallen in Pommerellen, Kurland, Schlesien ein.
+[405]    71 Auftrag verfallen: Gutshof II in Flaminia.
+[405]    71 Auftrag verfallen: Fernhändler erforschen.
+[405]    72 Erster Kontakt mit den Wikingern.
+[405]    72 Aufruf zum Kreuzzug: Das Kreuz nehmen.
+[405]    72 Die Straße der Pilger: Freies Geleit für beide Seiten.
+[405]    72 Krain ergibt sich nach 3 Runden Belagerung Rom.
+[405]    72 Venetien hat die Kultur der Italiener angenommen.
+[405]    72 ⚠ Das Bulgarische Reich fordert Krain zurück. Groll 60 (Rückeroberung, Landsleute, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[405]    73 Das Khmer-Reich ist untergegangen.
+[405]    73 Venedig kann zur Großstadt aufsteigen.
+[405]    74 Vorzeichen: Der Schwarze Tod. Zuerst kommt es dorthin, wo viele Menschen handeln: Venedig, Laibach, Florenz und Tarent. Noch etwa 10 Runden.
+[405]    74 Westsizilien ergibt sich nach 3 Runden Belagerung Rom.
+[405]    74 Herbst: Jahrmärkte in 1 Stadt. Steuern +10 % und Ordnung +1 in dieser Runde.
+[405]    74 Marsala kann zur Großstadt aufsteigen.
+[405]    74 Nizza kann zur Großstadt aufsteigen.
+[405]    74 Neue Bauweise: Hafen in Venetien ist nach dem Vorbild der Nachbarn modernisiert.
+[405]    74 Kärnten hat die Kultur der Italiener angenommen.
+[405]    74 Die Koalition zieht in den Krieg: Bulgarisches Reich, Seldschuken gegen die Abbasiden.
+[405]    74 Rom: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Rieti: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Bojano: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Neapel: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Brescia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Bologna: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Terranova: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Bonifacio: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Butrint: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Durazzo: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Augsburg: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Zürich: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Nizza: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    74 Susa: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[405]    75 Theodoros herrscht nun über das Byzantinische Reich. Der Hof gilt als rachsüchtig, nicht mehr als misstrauisch.
+[405]    75 Romanus aus dem Haus Tusculum ist volljährig: Träge.
+[405]    75 Ostschwaben hat die Kultur der Italiener angenommen.
+[405]    75 Die Gesandten der Franzosen reisen enttäuscht ab: Ihr Wunsch (Kein Krieg gegen Stammverwandte) blieb ohne Antwort.
+[405]    75 ⚠ Die Franzosen wollen sich lossagen: In 4 Runden fallen ihre Orte ab, wenn ihre Zufriedenheit nicht über +30 steigt. Ein Wunsch gewähren oder ihre Identität achten hilft.
+[405]    75 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[405]    76 Gregor Conti (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+[405]    76 Ostsizilien ergibt sich nach 3 Runden Belagerung Rom.
+[405]    76 Du bist jetzt Herr von Sizilien und Sardinien: Steuern +8 % und Ordnung +0,5 in der Provinz.
+[405]    76 Das Heilige Römische Reich beansprucht Polen und Preußen.
+[405]    76 Marozia aus dem Haus Tusculum ist volljährig: Kaufmännisch.
+[405]    76 Syrakus kann zur Großstadt aufsteigen.
+[405]    76 Auftrag erfüllt: Schatz von 27200 Gold. Steuern +10 % für 10 Runden.
+[405]    77 Hugues herrscht nun über das Königreich Frankreich. Der Hof gilt als vertragstreu, nicht mehr als opportunistisch.
+[405]    77 Das Spätere Baekje ist untergegangen.
+[405]    77 Messina kann zur Großstadt aufsteigen.
+[405]    77 Neue Bauweise: 2 Gebäude (Waffenhof) sind nach dem Vorbild der Nachbarn modernisiert.
+[405]    77 Auftrag verfallen: Neuer Handelspartner.
+[405]    78 Gregor Conti (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+[405]    78 Lakonien ergibt sich nach 3 Runden Belagerung Rom.
+[405]    78 Herbst: Jahrmärkte in 2 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[405]    78 Fatimiden gelingt als erstem Reich der Durchbruch „Karawanenbünde“.
+[405]    78 Neue Bauweise: 2 Gebäude (Kathedrale) sind nach dem Vorbild der Nachbarn modernisiert.
+[405]    78 Seealpen hat die Kultur der Italiener angenommen.
+[405]    78 Savoyen hat die Kultur der Italiener angenommen.
+[405]    78 Eine neue Zeit: Die Viertel in Mistra sind veraltet. 8 Runden wirken sie noch voll.
+[405]    79 Brescia hat die Kultur der Italiener angenommen.
+[405]    79 ⚠ Das Heilige Römische Reich fordert Hochburgund zurück. Groll 90 (Rückeroberung, Lange Grenze, Schlechte Beziehung). Ohne Zugeständnis droht Krieg.
+[405]    79 Bund der Franzosen erklärt Rom den Krieg.
+[405]    79 Die Franzosen sagen sich los: Hochburgund, Mark Ivrea, Lombardei folgen Bertrand, ihr Heer zieht gegen dich.
+[405]    79 Auftrag erfüllt: Schatz von 30150 Gold. Steuern +10 % für 10 Runden.
+[405]    79 Eine neue Zeit: Die Viertel in Karnburg sind veraltet. 8 Runden wirken sie noch voll.
+[405]    80 ⚠ Bund der Franzosen sammelt sich vor Augsburg. Ein Angriff steht bevor.
+[405]    80 Gregor Conti (Legio I) steigt auf Stufe 5.
+[405]    80 Mailand ist gefallen. Ivrea hält aus.
+[405]    80 Lombardei ergibt sich nach 3 Runden Belagerung Rom.
+[405]    80 Hastati heißen nach diesem Tag „Die Standhaften von Augsburg“.
+[405]    80 Rom wehrt den Angriff von Bund der Franzosen auf Ostschwaben ab.
+[405]    80 Das Bulgarische Reich garantiert die Unabhängigkeit von den Angelsachsen.
+[405]    80 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[405]    81 Der Schwarze Tod: noch etwa 3 Runden. Noch ist nichts vorbereitet.
+[405]    81 Wikinger sind untergegangen.
+[405]    81 Dem Bulgarischen Reich gelingt als erstem Reich der Durchbruch „Renaissance“.
+[405]    81 Neue Bauweise: Kathedrale in Ostsizilien ist nach dem Vorbild der Nachbarn modernisiert.
+[405]    81 Neue Bauweise: Waffenhof in Ostsizilien ist nach dem Vorbild der Nachbarn modernisiert.
+[405]    81 Kaufleute erzählen von brennenden Dörfern. Die Mongolen: Noch ist es weit weg.
+[405]    81 Auftrag erfüllt: Wikinger zurückschlagen. +500 Gold, Angriff +10 % für 10 Runden.
+[405]    82 Wynflæd herrscht nun über die Angelsachsen. Der Hof gilt als eroberungslustig, nicht mehr als vertragstreu.
+[405]    82 Mark Ivrea ergibt sich nach 3 Runden Belagerung Rom.
+[405]    82 Herbst: Jahrmärkte in 2 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[405]    82 Papst Paul ist gestorben. Sein Nachfolger heißt Bonifatius.
+[405]    82 Die Mongolen: Mongolen fallen in Schirwan, Armenien, Aserbaidschan, Gilan ein.
+[405]    82 Legio I zieht über den Pass in Mark Ivrea: 8 % Verluste.
+[405]    83 Brescia kann zur Stadt aufsteigen.
+[405]    84 Kurultai am Onon: Temüdschin wird zum Dschingis Khan ausgerufen. Die Mongolen vereinen die Steppe.
+[405]    84 Raoul herrscht nun über Bund der Franzosen. Der Hof gilt als friedliebend, nicht mehr als eroberungslustig.
+[405]    84 Hochburgund ergibt sich nach 3 Runden Belagerung Rom.
+[405]    84 Bund der Franzosen ist untergegangen.
+[405]    84 Das Heilige Römische Reich verliert den Anspruch auf Franken und Schwaben.
+[405]    84 ⚠ Das Byzantinische Reich fordert Venetien zurück. Groll 60 (Rückeroberung, Lange Grenze, Anderer Glaube). Ohne Zugeständnis droht Krieg.
+[405]    84 Bund der Franzosen ist besiegt. Das Reich ist wieder geeint: Ordnung +2 für 6 Runden.
+[405]    84 Legio I zieht über den Pass in Hochburgund: 5 % Verluste.
+[405]    85 Der Schwarze Tod: Auf Galeeren aus dem Osten kommt eine Seuche in die Häfen. Sie springt von Stadt zu Stadt.
+[405]    85 Der Schwarze Tod ist in Venedig. Ein Schiff trieb ohne lebende Seele in den Hafen, sagen die einen. Ein Händler hustete, sagen die anderen.
+[405]    85 Crescentius vom Aventin (Arcarius) wird alt und kränkelt.
+[405]    85 Der Kreuzzug gegen das Heilige Römische Reich endet ohne Sieg.
+[405]    85 Turin kann zur Großstadt aufsteigen.
+[405]    85 Augsburg kann zur Stadt aufsteigen.
+[405]    85 Die Koalition gegen die Abbasiden löst sich auf. Die Macht von den Abbasiden wirkt nicht mehr bedrohlich.
+[405]    85 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[405]    86 Gregor Conti (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+[405]    86 Ifriqiya ergibt sich nach 3 Runden Belagerung Rom.
+[405]    86 ⚠ Asturien-León droht mit Krieg: Ohne Zugeständnis erklärt Asturien-León in 2 Runden den Krieg.
+[405]    86 Herbst: Jahrmärkte in 3 Städten. Steuern +10 % und Ordnung +1 in dieser Runde.
+[405]    86 Tunis kann zur Großstadt aufsteigen.
+[405]    86 Eine neue Zeit: Die Viertel in Tunis sind veraltet. 8 Runden wirken sie noch voll.
+[405]    87 Julian ist gestorben. Theodor besteigt den Thron von Rom.
+[405]    87 Mailand kann zur Stadt aufsteigen.
+[405]    87 Neue Bauweise: Messe in Westsizilien ist nach dem Vorbild der Nachbarn modernisiert.
+[405]    87 ⚠ Das Bulgarische Reich fordert Krain zurück. Groll 82 (Rückeroberung, Landsleute, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[405]    87 Auftrag verfallen: Messe I in Emilia.
+[405]    88 Caterina herrscht nun über die Angelsachsen. Der Hof gilt als vorsichtig, nicht mehr als eroberungslustig.
+[405]    88 Südsardinien ergibt sich nach 3 Runden Belagerung Rom.
+[405]    88 Asturien-León erklärt Rom den Krieg.
+[405]    88 Tunis: Die Verteidiger sind geschlagen, doch die Stadt hält stand. Die Belagerung beginnt. Sturm erst nach 1 Runden Belagerung.
+[405]    88 Asturien-León schlägt die Verteidiger von Ifriqiya. Die Stadt hält noch, die Belagerung beginnt.
+[405]    88 Asturien-León schlägt die Verteidiger von Ifriqiya. Die Stadt hält noch, die Belagerung läuft.
+[405]    88 Asturien-León schlägt die Verteidiger von Ifriqiya. Die Stadt hält noch, die Belagerung läuft.
+[405]    88 Asturien-León schlägt die Verteidiger von Ifriqiya. Die Stadt hält noch, die Belagerung läuft.
+[405]    88 Asturien-León erobert Ifriqiya von Rom.
+[405]    88 Das Heilige Römische Reich verliert den Anspruch auf Polen und Preußen.
+[405]    88 Laibach kann zur Großstadt aufsteigen.
+[405]    88 Auftrag erfüllt: Sizilien und Sardinien vereinen. +313 Gold, Ordnung +1 für 10 Runden.
+[405]    89 Die Tang-Dynastie ist untergegangen.
+[405]    89 Genua kann zur Stadt aufsteigen.
+[405]    89 Mistra kann zur Großstadt aufsteigen.
+[405]    89 Neue Bauweise: Messe in Ostsizilien ist nach dem Vorbild der Nachbarn modernisiert.
+[405]    89 Auftrag erfüllt: Schatz von 40950 Gold. Steuern +10 % für 10 Runden.
+[405]    90 Jimena herrscht nun über Asturien-León. Der Hof gilt als vorsichtig, nicht mehr als rachsüchtig.
+[405] PASS Rom lebt nach 20 Runden  37
+[405] PASS Meldungen ohne undefined
+[405] PASS Reichsnamen gebeugt  []
+[405] PASS Spielstand lädt in Epoche 2  {"t":90,"titel":"Kaiser des Römischen Reichs"}
+[413] PASS Keine Warnungen  []
+[413] 24 von 24 bestanden
+ENDE 0 nach 414 s

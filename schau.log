@@ -1,0 +1,22 @@
+rom3 [{"n":"Degenfechter","p":"N1_landsknecht","x":-34,"z":30,"f":0,"atk":11.3,"def":10.3,"mor":63,"np":40,"fern":null},{"n":"Spießknechte","p":"M2_pike","x":-17,"z":30,"f":0,"atk":8.3,"def":9.7,"mor":66,"np":40,"fern":null},{"n":"Musketiere","p":"N1_musketier","x":0,"z":30,"f":0,"atk":6.2,"def":6.2,"mor":56,"np":40,"fern":85},{"n":"Pistolenreiter","p":"N1_reiter","x":17,"z":30,"f":0,"atk":12.4,"def":9.3,"mor":71,"np":20,"fern":null},{"n":"Schwertknechte","p":"M2_knecht","x":34,"z":30,"f":0,"atk":9.5,"def":8.7,"mor":57,"np":40,"fern":null}]
+Bild rom3_hoch
+Bild rom3_schraeg
+Bild rom3_nah
+Bild rom3_nah2
+rhom3 [{"n":"Degenfechter I","p":"M2_hellebarde","x":-34,"z":30,"f":0,"atk":11.6,"def":10.5,"mor":64,"np":40,"fern":null},{"n":"Spießknechte","p":"M2_pike","x":-17,"z":30,"f":0,"atk":8.4,"def":9.9,"mor":67,"np":40,"fern":null},{"n":"Musketiere","p":"N1_musketier","x":0,"z":30,"f":0,"atk":6.3,"def":6.3,"mor":56,"np":40,"fern":85},{"n":"Pistolenreiter","p":"N1_reiter","x":17,"z":30,"f":0,"atk":12.6,"def":9.5,"mor":72,"np":20,"fern":null},{"n":"Degenfechter II","p":"N1_landsknecht","x":34,"z":30,"f":0,"atk":11,"def":10,"mor":62,"np":40,"fern":null}]
+Bild rhom3_hoch
+Bild rhom3_schraeg
+Bild rhom3_nah
+Bild rhom3_nah2
+osman3 [{"n":"Säbelkrieger","p":"M3_ar_schwert","x":-34,"z":30,"f":0,"atk":9.2,"def":8.4,"mor":57,"np":40,"fern":null},{"n":"Lanzenkrieger","p":"M3_ar_speer","x":-17,"z":30,"f":0,"atk":6.7,"def":7.9,"mor":60,"np":40,"fern":null},{"n":"Janitscharen","p":"N1_janitschar","x":0,"z":30,"f":0,"atk":5.6,"def":6.9,"mor":67,"np":40,"fern":85},{"n":"Sipahi","p":"N1_sipahi","x":17,"z":30,"f":0,"atk":10.9,"def":7.4,"mor":63,"np":20,"fern":null},{"n":"Bogenschützen","p":"N1_ar_musket","x":34,"z":30,"f":0,"atk":4.7,"def":4.7,"mor":49,"np":40,"fern":85}]
+Bild osman3_hoch
+Bild osman3_schraeg
+Bild osman3_nah
+Bild osman3_nah2
+west3 [{"n":"Landsknechte","p":"N1_landsknecht","x":-34,"z":30,"f":0,"atk":14,"def":10.2,"mor":74,"np":40,"fern":null},{"n":"Tercio","p":"M2_pike","x":-17,"z":30,"f":0,"atk":7.8,"def":12.8,"mor":80,"np":40,"fern":null},{"n":"Musketiere","p":"N1_musketier","x":0,"z":30,"f":0,"atk":6,"def":6,"mor":55,"np":40,"fern":85},{"n":"Kürassiere","p":"N1_reiter","x":17,"z":30,"f":0,"atk":12.1,"def":10.9,"mor":68,"np":20,"fern":null},{"n":"Spießknechte","p":"M2_pike","x":34,"z":30,"f":0,"atk":8,"def":9.4,"mor":65,"np":40,"fern":null}]
+Bild west3_hoch
+Bild west3_schraeg
+Bild west3_nah
+Bild west3_nah2
+Fehler 0
+ENDE 0 nach 316 s
