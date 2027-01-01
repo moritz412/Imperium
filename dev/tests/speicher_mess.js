@@ -3,6 +3,7 @@
 // Szenen im Spiel (nacheinander in EINER Sitzung): menue · karte0 karte2 karte4 · feld0 feld2 feld4 (22 Einheiten, 20 s Kampf, dann Ende und zurück) · feuer (Napoleon mit Feldbrand) · sturm · besuch · verlust (Kontextverlust nachgestellt)
 // GERAET=iphone: 874×402 Punkte bei Dichte 3 und Handy-Kennung (Vergleichsmarke, läuft auf Moritz' Handy); sonst iPad 1194×834 bei Dichte 2
 // verst0/2/4: Feldschlacht mit Verstärkung, die im Kampf eintrifft · VORHER=niedrig: vorige Schlacht lief auf dieser Stufe
+// FEST=1: während jeder Schlacht ein Material der Karte übersetzen und behalten (erzwingt den seltenen Fall, dass die Karte Uniformen der Schlacht mitnimmt)
 // VOLK=fr,it,ru: Bauweise je Schlacht nacheinander (Volksbau)
 // Szene auf der Testseite: burg (volle Burg). BILD=<marke>: Bilder /tmp/bild_sp_<marke>_<stufe>_<szene>.jpg · HTML=<datei>: andere Fassung des Spiels messen
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
@@ -75,7 +76,7 @@ function haken(){
   await spiel();
   if(art==='menue'){await stetig();await bild('menue');await zeig('Startmenü');}
   if(art==='karte'){await leer();await welt(e);await bild('karte'+e);await zeig('Karte Epoche '+e);}
-  if(art==='feld'||art==='feuer'||art==='sturm'||art==='verst'){const E=art==='feuer'?4:e;await welt(E);await leer();console.log('Ziel',await heer(E,art));await da();await zeig(s+' geladen');console.log('  '+await p.evaluate(()=>ESCH.api.units.length+' Einheiten, Texturen '+renderer.info.memory.textures));await ruhe(6000);await bild(s);await leer();await ruhe(5000);await zeig(s+' Aufstellung 5 s');
+  if(art==='feld'||art==='feuer'||art==='sturm'||art==='verst'){const E=art==='feuer'?4:e;await welt(E);await leer();console.log('Ziel',await heer(E,art));await da();if(process.env.FEST)await p.evaluate(()=>{const s=new THREE.Scene(),m=new THREE.MeshLambertMaterial();s.add(new THREE.Mesh(new THREE.BoxGeometry(1,1,1),m),new THREE.DirectionalLight());renderer.compile(s,new THREE.PerspectiveCamera());(window.__km=window.__km||[]).push(m);});await zeig(s+' geladen');console.log('  '+await p.evaluate(()=>ESCH.api.units.length+' Einheiten, Texturen '+renderer.info.memory.textures));await ruhe(6000);await bild(s);await leer();await ruhe(5000);await zeig(s+' Aufstellung 5 s');
    await leer();await kampf(15);await bild(s+'_kampf');await zeig(s+' Kampf');
    if(art==='feuer'){await leer();console.log('  Feuer:',await f("(()=>{if(!FEU)return'kein FEU';let n=0;for(let k=0;k<4000&&FEU.L.length<120;k++)if(FEU.start((Math.random()-.5)*300,(Math.random()-.5)*240))n++;return n+' Zellen';})()"));await p.evaluate(()=>ESCH.api.rechne(30,1/20));await ruhe(20000);await bild(s+'_brand');await zeig(s+' Feldbrand');console.log('  brennt:',await f('FEU?FEU.L.length:0'));}
    if(art==='verst'){const wart=()=>p.evaluate(()=>ESCH.api.units.filter(u=>u.state==='wartet').map(u=>u.side+':'+u.name));console.log('  wartet:',JSON.stringify(await wart()));await leer();await p.evaluate(()=>{const K=ESCH.api;for(let i=0;i<40&&K.phase==='schlacht'&&K.units.some(u=>u.state==='wartet');i++)K.rechne(5,1/20);});await ruhe(20000);await bild(s+'_da');console.log('  wartet noch:',JSON.stringify(await wart()));await zeig(s+' Verstärkung eingetroffen');}
