@@ -1,0 +1,293 @@
+[82] Antike {"runde":33,"jahr":336,"herr":"Titus 42","haus":"Valerier","orte":17,"titel":"Konsul von Süditalien","aemter":"Quästor, Legat, Hofgelehrter, Architekt, Diplomat, Heermeister, Prokonsul"}
+[133] Bild a weit
+[154] Bild a nah
+[179] Bild a hof
+[195] Bild a fam
+[212] Bild a amt
+[229] Bild a stadt
+[248] Bild a ort
+[264] Bild a heer
+[277] Bild a reg
+[297]   [wechsel 1] Das Zeitalter der Antike endet Die Zeit der Eroberer Grenzsteine wanderten, und fremde Könige lernten das Knien. 2 große Städte 2 → 17 Orte 19 Künste erforscht Die neue Zeit beginnt Unter den Mächten der Welt 5. von 29 1. Ptolemäerreich 23 Orte 2. Arverner 12 Orte 3. Seleukidenreich 6 Orte 5. Rom 17 Orte ✕
+      » Die neue Zeit beginnt | ✕
+[314]   [wechsel 2] 400 n. Chr. · 53 Jahre später Völkerwanderung Völker sind in Bewegung: Grenzen zu halten ist jetzt wichtiger als Prunk. Völker in Bewegung Es drohen wandernde Völker, unruhige Föderaten und Invasionen. Was jetzt hilft Kornspeicher puffern schlechte Ernten, Grenzbefestigungen bremsen Plünderer. 6 Runden Schonfrist 18 Einheiten und 17 Bauten aus alter Zeit. Umrüsten kostet jetzt die Hälfte. Ein neuer Herrscher Gratian aus dem Haus der Symmachier folgt auf Titus. In Ämtern, Provinzen und Heeren stehen Nachfolger. Wohin entwickelt sich dein Volk? Rom Ein ungeteiltes Reich unter deinem Kaiser. Name und Farbe bleiben. Weströmisches Reich Das alte Herz des Imperiums, bedrängt an allen Grenzen. Ostg
+      » Rom Ein ungeteiltes Reich unter deinem Kaiser. Nam | Weströmisches Reich Das alte Herz des Imperiums, b | Ostgoten Ein Gotenreich, das Italien und den Balka | Alles, was sich geändert hat | ✕
+[328]   [wechsel 3] Epochenwechsel · Glaube Christentum erfasst dein Reich Die Glaubenswelle des neuen Zeitalters hat Latium und 76 % deiner Orte erfasst. Dort gilt jetzt: Christentum. Dein Staatsglaube ist bisher: Götter Roms und Griechenlands. Dem neuen Glauben folgen Staatsglaube wird Christentum. Ordnung −1 für 4 Runden, während sich Kirche und Hof umstellen. Beim bisherigen Glauben bleiben Staatsglaube bleibt Götter Roms und Griechenlands, die Hauptstadt kehrt zu ihm zurück. Ordnung −1 für 8 Runden durch den Glaubensstreit. Die übrigen Orte bleiben beim neuen Glauben.
+      » ✕ | Dem neuen Glauben folgen Staatsglaube wird Christe | Beim bisherigen Glauben bleiben Staatsglaube bleib
+[343]   [wechsel 4] Epochenwechsel · Entscheidung Die Grenzen brennen Ganze Völker sind unterwegs. Sie suchen Land und Beute, und manche bitten um Aufnahme. Der Herrscher muss entscheiden, wie das Reich dieser Zeit begegnet. Was bleibt Vermächtnis Wachsendes Volk · Wachstum +0,2 % dauerhaft Vermächtnis Meister der Belagerung · Angriff +3 % dauerhaft Vermächtnis Großreich · Steuern +5 % dauerhaft Die Grenzen schließen Garnison +30 %, Steuern −5 % für 40 Runden Föderaten aufnehmen Sofort ein Heer aus vier Einheiten an der Grenze, Ordnung −1 für 20 Runden Das Reich gliedern Ordnung +1, Steuern −5 % für 40 Runden
+      » ✕ | Die Grenzen schließen Garnison +30 %, Steuern −5 % | Föderaten aufnehmen Sofort ein Heer aus vier Einhe | Das Reich gliedern Ordnung +1, Steuern −5 % für 40
+[355]   [wechsel 5] Epochenwechsel · Reform Eine Reform für Rom Jede Zeit verlangt eine neue Ordnung. Wähle eine Reform; sie wirkt bis zum Ende des Spiels. Die anderen kannst du später im Reich für 750 Gold nachholen. Gefolgschaftsrecht Angriff +6 %, dauerhaft Föderatenverträge Garnison +15 %, dauerhaft Klosterschulen Forschung +8 %, dauerhaft
+      » ✕ | Gefolgschaftsrecht Angriff +6 %, dauerhaft | Föderatenverträge Garnison +15 %, dauerhaft | Klosterschulen Forschung +8 %, dauerhaft
+[383] Nach dem Wechsel {
+ "ep": 1,
+ "jahr": 400,
+ "volk": "Rom",
+ "titel": "Augustus des Römischen Reichs",
+ "staat": "Kaiserreich unter dem Augustus",
+ "herr": "Gratian 31",
+ "haus": "Haus der Symmachier",
+ "fam": [
+  "Severus 10",
+  "Serena 5"
+ ],
+ "hof": [
+  "Praefectus Praetorio Petronius Felix",
+  "Magister Militum Flavius Aëtius",
+  "Quaestor Sacri Palatii Rufius Felix",
+  "Curator Operum Aelius Sigisvult",
+  "Praefectus Urbi Petronius Probus"
+ ],
+ "hofN": 5,
+ "hofV": 5,
+ "gov": [
+  "Anicius Paulinus",
+  "Caecina Marcellinus",
+  "Valerius Agricola"
+ ],
+ "govAlt": 0,
+ "passt": true,
+ "altHaus": [],
+ "kapitel": "Ein Reich, viele Grenzen – Von Roma aus regiert der Kaiser 17 Orte. An den Grenzen warten ganze Völker mit Wagen, Kindern und Vieh. Sie suchen Land. Das Reich kann sie abweisen, oder es kann sie brauchen.",
+ "ki": [
+  "Fürst der Burgunder Gibica, Haus des Gundowech",
+  "Fürst der Vandalen Ammatas, Haus der Hasdingen",
+  "Fürstin der Franken Chlothilde, Haus der Agilolfinger",
+  "Fürst der Sueben Rechiar, Haus des Hermerich",
+  "Fürst der Thüringer Radulf, Haus des Bisinus",
+  "Augusta im Osten Arkadia, Haus des Justinian",
+  "Archon der Hellenischen Liga Nikanor, Haus des Herakleios",
+  "Archon der Odrysen Perikles, Haus der Odrysen",
+  "Fürst von Mauretanien Masties, Haus des Masuna",
+  "Herzog von Illyrien und Epirus Aulus, Haus des Nikon",
+  "Schahanschah von Africa Zarmihr, Haus Karen",
+  "Nakharar von Armenien Manuel, Haus Mamikonjan",
+  "Archon von Pergamon Antigonos, Haus der Attaliden",
+  "Archon von Bithynien Theodoros, Haus der Zipoitiden"
+ ]
+}
+[383] PASS Epoche 1 erreicht
+[383] PASS Fenster beim Wechsel ohne Zufallsereignisse: 3 bis 5  5 von 5
+[383] PASS Herrscher ist Augustus  Augustus des Römischen Reichs
+[383] PASS Herrschername spätrömisch  Gratian 31, Haus der Symmachier
+[383] PASS Hofämter bleiben besetzt  ["Praefectus Praetorio Petronius Felix","Magister Militum Flavius Aëtius","Quaestor Sacri Palatii Rufius Felix","Curator Operum Aelius Sigisvult","Praefectus Urbi Petronius Probus"]
+[383] PASS Statthalter sind Nachfolger  ["Anicius Paulinus","Caecina Marcellinus","Valerius Agricola"]
+[383] PASS Kein Computerreich mit Haus der Antike  []
+[383] PASS Kein Gesicht mit Kleidung nach 700 (Rom, Westrom, Ostrom)  {"alle":["gp_e1_1","vm_griechisch_m1","vm_latein_x1","hof_statthalter_rom","hof_berater_rom","vm_griechisch_x1","gp_e0_0","gp_e0_1"],"falsch":[]}
+[411] Bild b weit
+[435] Bild b nah
+[450] Bild b hof
+[468] Bild b fam
+[484] Bild b amt
+[501] Bild b stadt
+[517] Bild b ort
+[531] Bild b heer
+[542] Bild b reg
+[548]   [runde2 1] ✕ Der Sturm der Hunnen Kunde aus der Ferne Reiterheere aus der Steppe überrennen die Grenzvölker. Wer sich ihnen in den Weg stellt, muss stark sein. Auf der Karte siehst du, wo der Sturm steht. Tippe ihn an, wenn du dich vorbereiten willst. Weiter
+      » ✕ | Weiter
+[566]   [runde2 2] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Potentia, Bononia und Olbia: je 6 Mann mehr Garnison, sofort. Palisaden und Wachtürme machen die Orte bei Überfällen um ein Viertel stärker · 150 Gold Ihre Anführer bezahlen Zwei Überfälle weniger, und die Scharen sind schwächer. Dafür spricht sich herum, dass du zahlst: Ordnung −0,5 für 10 Runden · 110 Gold Die La
+      » ✕ | Die Grenze befestigen Potentia, Bononia und Olbia: | Ihre Anführer bezahlen Zwei Überfälle weniger, und | Die Landwehr aufbieten Beim Ausbruch steht ein Hee | Auf der Karte zeigen | Weiter
+[585]   [runde2 3] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Ist vorbereitet. Ihre Anführer bezahlen Zwei Überfälle weniger, und die Scharen sind schwächer. Dafür spricht sich herum, dass du zahlst: Ordnung −0,5 für 10 Runden · 110 Gold Die Landwehr aufbieten Beim Ausbruch steht ein Heer aus 4 Einheiten in Potentia. Dafür fehlen 5 % der Bevölkerung im bedrohten Land auf den 
+      » ✕ | Ihre Anführer bezahlen Zwei Überfälle weniger, und | Die Landwehr aufbieten Beim Ausbruch steht ein Hee | Auf der Karte zeigen | Weiter
+[601]   [runde2 4] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 8 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Ist vorbereitet. Ihre Anführer bezahlen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[620]   [runde2 5] Krise der Epoche, Nachspiel Der Bürgerkrieg: überstanden 414 n. Chr. Der Aufstand ist beigelegt. Man grüßt sich wieder, aber man setzt sich nicht an denselben Tisch. Was bleibt: Ruf +2. Aufbauen Unruhe −2 und Bevölkerung +4 % in Asculum, Ordnung +0,5 für 12 Runden · 121 Gold Die Kasse schonen Steuern +6 % für 10 Runden, Ordnung −1 für 6 Runden
+      » Aufbauen Unruhe −2 und Bevölkerung +4 % in Asculum | Die Kasse schonen Steuern +6 % für 10 Runden, Ordn
+[655]   Runde 2 Entscheidungen 2 Fenster 5 wartet {"kr":1,"dip":1,"mig":0,"welt":0,"props":2,"ket":0}
+[661]   [runde3 1] Was soll diese Zeit bringen? Eine Ambition für das Zeitalter der Völkerwanderung. Gelingt sie, bleibt der Titel für immer. Eine Provinz vereinen Halte alle 6 Orte der Provinz Tyrrhenische Inseln. Heerkönig von Tyrrhenische Inseln Ordnung +0,3, dauerhaft Das soll es sein Ein Zeitalter des Bauens Stelle 43 Ausbaustufen in deinen heutigen Orten fertig. Erneuerer der Straßen Wachstum +5 %, dauerhaft Das soll es sein Ein Ring aus Mauern Gib 5 Orten Mauern der Stufe II. Wächter der Grenzen Garnisonen +5 %, dauerhaft Das soll es sein Ohne Ambition weiter ✕
+      » Das soll es sein | Das soll es sein | Das soll es sein | Ohne Ambition weiter | ✕
+[685]   Runde 3 Entscheidungen 1 Fenster 1 wartet {"kr":1,"dip":1,"mig":0,"welt":1,"props":2,"ket":0}
+[690]   [runde4 1] ✕ ERZFEIND Sassaniden Schahanschah von Africa · Zarmihr, 42 Jahre Dein Erzfeind: Sassaniden. Sassaniden sind die stärkste Macht an deinen Grenzen. Zarmihr wird dir keinen Frieden gönnen. Seine Lage findest du unter Reich bei den Mächten. Erzfeind ansehen Weiter
+      » ✕ | Erzfeind ansehen | Weiter
+[715]   [runde4 2] Krise der Epoche Die Hunnen kommen 442 n. Chr. Reiterhorden aus der Steppe ziehen nach Westen und verwüsten alles auf ihrem Weg. Grenzen befestigen Garnisonen +30 % für 10 Runden · 110 Gold Abwarten Grenzorte verlieren die halbe Garnison und Bevölkerung
+      » Grenzen befestigen Garnisonen +30 % für 10 Runden  | Abwarten Grenzorte verlieren die halbe Garnison un
+[735]   [runde4 3] ✕ Die Völker am Grenzfluss Vorzeichen Ausbruch Nachspiel Der Winter hat den Fluss zugefroren. Am anderen Ufer brennen mehr Feuer, als dort Menschen wohnen. Noch etwa 6 Runden. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Ein Ort hält stand, wenn Garnison, Mauern und Heer zusammen stark genug sind. Eine schwache Garnison allein reicht nicht. Die Grenze befestigen Ist vorbereitet. Ihre Anführer bezahlen Ist vorbereitet. Auf der Karte zeigen Weiter
+      » ✕ | Auf der Karte zeigen | Weiter
+[757]   Runde 4 Entscheidungen 2 Fenster 3 wartet {"kr":0,"dip":1,"mig":0,"welt":1,"props":2,"ket":0}
+[762]   [runde5 1] Mission oder Zwang Der Glaube in Aemilia und Salento 456 n. Chr. · Aemilia Die Menschen in Aemilia und Salento hängen einem anderen Glauben an. Wie soll mit ihnen verfahren werden? Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 Mönche schicken Bekehrung +12,5 % je Runde für 8 Runden, zusätzlich zur normalen Rate: in höchstens 8 Runden friedlich dein Glaube Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+      » Die Taufe erzwingen Sofort dein Glaube, Unruhe +4 | Mönche schicken Bekehrung +12,5 % je Runde für 8 R | Ihren Glauben dulden Nichts ändert sich, Unruhe −1
+[784]   [runde5 2] Koalition Einladung in die Koalition gegen die Sassaniden 456 n. Chr. Armenien, Bithynien, Usurpator Magas, Pontus, Sueben, Vandalen bitten dich, ihrem Bund gegen die Sassaniden beizutreten. Mitglieder stehen einander bei, wenn Sassaniden eines von ihnen angreifen. Beitreten Beziehung zu den Mitgliedern +5 sofort und +15 solange der Bund hält, zu den Sassaniden −10 sofort und −20 solange der Bund hält. Ablehnen Beziehung zu den Mitgliedern −5.
+      » Beitreten Beziehung zu den Mitgliedern +5 sofort u | Ablehnen Beziehung zu den Mitgliedern −5.
+[802]   Runde 5 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":1,"props":2,"ket":0}
+[808]   [runde6 1] Weltgeschehen · Naturgewalt Vulkanausbruch in Beneventum 470 n. Chr. · Hirpinien Der Berg speit Feuer und Asche. Felder verschwinden unter grauem Staub, Dächer brechen unter der Last. Bevölkerung −12 %. Wiederaufbau bezahlen die Unruhe im Ort halbiert sich · 77 Gold Die Leute sich selbst helfen lassen Ordnung -2 im Ort für 6 Runden, das Gebäude bleibt zerstört
+      » Wiederaufbau bezahlen die Unruhe im Ort halbiert s | Die Leute sich selbst helfen lassen Ordnung -2 im 
+[830]   [runde6 2] ✕ Eine Gesandtschaft Burgunder · Beziehung +20 Burgunder schlagen ein Bündnis vor. Verbündete verteidigen sich gegenseitig. Lage Direkter Nachbar · Hauptstadt Genua Größe 2 Orte · deutlich schwächer Kriege Franken Bündnisse Mauren, Balten Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen die Franken ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[852]   Runde 6 Entscheidungen 2 Fenster 2 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":1,"ket":0}
+[858]   [runde7 1] ✕ Eine Gesandtschaft Vandalen · Beziehung +26 Vandalen schlagen einen Glaubensbund vor (Christentum). Beziehung +6. Wird einer von euch angegriffen, kann er den anderen um Goldhilfe bitten. Lage Direkter Nachbar · Hauptstadt Messana Größe 2 Orte · deutlich schwächer Kriege Hellenische Liga, Arabische Stämme Bündnisse Sassaniden, Pergamon Handel kein Abkommen Ein Bündnis kann dich in den Krieg gegen die Hellenische Liga, Arabische Stämme ziehen. Auf Karte zeigen Verhandeln Ablehnen Annehmen
+      » ✕ | Auf Karte zeigen | Verhandeln | Ablehnen | Annehmen
+[882]   Runde 7 Entscheidungen 1 Fenster 1 wartet {"kr":0,"dip":0,"mig":0,"welt":0,"props":0,"ket":0}
+[882] PASS Runden nach dem Wechsel: höchstens zwei Entscheidungsfenster  [2,1,2,2,2,1]
+[904]    33 Auftrag verfallen: Villa rustica II in Kampanien.
+[904]    34 Titus starb ohne Erben. Nach Machtkämpfen setzt sich Gratian aus dem Haus der Symmachier durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[904]    34 Das Haus der Keltiberer ist mit dem erloschenen Herrscherhaus der Samniten verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Das Haus von Bithynien ist mit dem erloschenen Herrscherhaus von Syrakus verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Das Haus der Belger ist mit dem erloschenen Herrscherhaus von Massilia verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Das Haus von Bithynien ist mit dem erloschenen Herrscherhaus der Odrysen verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Das Haus der Lusitaner ist mit dem erloschenen Herrscherhaus der Keltiberer verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Das Haus von Makedonien ist mit dem erloschenen Herrscherhaus von Pergamon verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Erbfall: Das Herrscherhaus der Lusitaner ist erloschen. Keltiberer erben das ganze Reich (5 Orte).
+[904]    34 Das Haus der Boier ist mit dem erloschenen Herrscherhaus der Belger verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    34 Erbfall: Das Herrscherhaus von Âu Lạc ist erloschen. Gojoseon erbt das ganze Reich (3 Orte).
+[904]    34 Kimbern und Teutonen: Der Heerzug zerfällt. Die Länder fallen an die freien Völker zurück.
+[904]    34 Germanen betreten die Bühne der Geschichte.
+[904]    34 Briten betreten die Bühne der Geschichte.
+[904]    34 Westgoten betreten die Bühne der Geschichte.
+[904]    34 Arabische Stämme betreten die Bühne der Geschichte.
+[904]    34 Die Nördliche Wei betritt die Bühne der Geschichte.
+[904]    34 Die Östliche Jin betritt die Bühne der Geschichte.
+[904]    34 Rouran betreten die Bühne der Geschichte.
+[904]    34 Goguryeo betritt die Bühne der Geschichte.
+[904]    34 Baekje betritt die Bühne der Geschichte.
+[904]    34 Silla betritt die Bühne der Geschichte.
+[904]    34 Yamato betritt die Bühne der Geschichte.
+[904]    34 Srivijaya betritt die Bühne der Geschichte.
+[904]    34 Zhao ist untergegangen.
+[904]    34 Xiongnu sind untergegangen.
+[904]    34 Eine neue Epoche beginnt: Völkerwanderung.
+[904]    34 Ein neues Zeitalter: In dieser Zeit drohen vor allem wandernde Völker, unruhige Föderaten und Invasionen. Die Völker in deinem Reich reagieren stärker auf Gunst und Kränkung. Wanderzüge bitten öfter um Land, als Föderaten oder Grenzmark. Heerzüge fallen grö
+[904]    34 Auftrag erfüllt: Kimbern und Teutonen zurückschlagen. +400 Gold, Angriff +10 % für 10 Runden.
+[904]    34 Neuer Staatsglaube: Christentum (Glaubenswelle).
+[904]    34 Die Grenzen brennen: Die Grenzen schließen.
+[904]    34 Reform: Gefolgschaftsrecht.
+[904]    34 Reate kann zur Stadt aufsteigen.
+[904]    34 Spoletium kann zur Stadt aufsteigen.
+[904]    34 Kaufleute erzählen von brennenden Dörfern. Der Sturm der Hunnen: Noch ist es weit weg.
+[904]    34 ⚠ Burgunder fordern Umbrien zurück. Groll 76 (Rückeroberung, Furcht vor deiner Macht, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[904]    34 Eine neue Zeit: Die Viertel in Roma, Bovianum, Capua und anderen Orten sind veraltet. 8 Runden wirken sie noch voll.
+[904]    35 Vorzeichen: Die Völker am Grenzfluss. Sie werden Potentia, Bononia und Olbia heimsuchen, Ort für Ort. Noch etwa 8 Runden.
+[904]    35 Erster Kontakt mit den Briten.
+[904]    35 Wachen an der Grenze: Potentia, Bononia, Olbia.
+[904]    35 Die Völker am Grenzfluss: Die Grenze befestigen.
+[904]    35 Die Völker am Grenzfluss: Ihre Anführer bezahlen.
+[904]    35 Der Bürgerkrieg: überstanden: Aufbauen.
+[904]    35 Asculum kann zur Stadt aufsteigen.
+[904]    35 Der Hellenischen Liga gelingt als erstem Reich der Durchbruch „Wassermühle“.
+[904]    35 Nordleute garantiert die Unabhängigkeit von den Burgundern.
+[904]    35 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[904]    36 Severus aus dem Haus der Symmachier ist volljährig: Kränklich.
+[904]    36 Florentia kann zur Stadt aufsteigen.
+[904]    36 Bovianum kann zur Stadt aufsteigen.
+[904]    37 Die Hunnen kommen: Grenzen befestigen.
+[904]    37 Der Sturm der Hunnen: Flüchtlinge stehen vor deinen Grenzposten. Sie bringen nichts mit außer Angst.
+[904]    38 Der Glaube in Aemilia und Salento: Die Taufe erzwingen.
+[904]    38 Du trittst der Koalition gegen die Sassaniden bei.
+[904]    38 Einladung in die Koalition gegen die Sassaniden: Beitreten.
+[904]    38 ⚑ Ein Aufsteiger: Tarent unter Aulus wächst rasch (+5 Orte in 15 Runden). Aulus: „Wer sich uns in den Weg stellt, wird fallen.“
+[904]    39 Vulkanausbruch in Beneventum: Wiederaufbau bezahlen.
+[904]    39 Burgunder und Rom schließen ein Bündnis.
+[904]    39 Serena aus dem Haus der Symmachier ist volljährig: Bauherr, Prunksüchtig.
+[904]    39 Tarquinii kann zur Stadt aufsteigen.
+[904]    39 Potentia kann zur Stadt aufsteigen.
+[904]    40 Die Völker am Grenzfluss: noch etwa 3 Runden. Vorbereitet: Die Grenze befestigen, Ihre Anführer bezahlen.
+[904]    40 Erster Kontakt mit Usurpator Magas.
+[904]    40 Vandalen und Rom schließen einen Glaubensbund (Christentum).
+[904]    40 Dyrrhachion ist gefallen. Scodra, Salona und 2 weitere halten aus.
+[904]    40 Neuepirus ergibt sich nach 40 Runden Belagerung Rom.
+[904]    40 Roma kann zur Großstadt aufsteigen.
+[904]    40 Dyrrhachion kann zur Stadt aufsteigen.
+[904]    40 Der Sturm der Hunnen: Hunnen fallen in Trapezunt, Armenien, Sophene, Kleinarmenien ein.
+[904]    40 Eine neue Zeit: Die Viertel in Dyrrhachion sind veraltet. 8 Runden wirken sie noch voll.
+[904]    40 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[904]    41 Wenden sind untergegangen.
+[904]    41 Ariminum kann zur Stadt aufsteigen.
+[904]    41 Auftrag verfallen: Neuer Handelspartner.
+[904]    42 Altepirus ergibt sich nach 42 Runden Belagerung Rom.
+[904]    42 Phoinike kann zur Stadt aufsteigen.
+[904]    42 Das Oströmische Reich ist untergegangen.
+[904]    42 Auftrag erfüllt: Schildwall erforschen. Forschung +15 % für 10 Runden.
+[904]    42 Roma: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Bovianum: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Capua: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Bononia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Olbia: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Aleria: Veraltet und immer schwächer: Kirche. Erneuern bringt die Kraft zurück.
+[904]    42 Eine neue Zeit: Die Viertel in Phoinike sind veraltet. 8 Runden wirken sie noch voll.
+[904]    43 Publius herrscht nun über Tarent. Der Hof gilt als fromm, nicht mehr als friedliebend.
+[904]    43 Die Nachbarn trifft es auch: Nicaea (Burgunder), Messana (Vandalen), Valentia (Sueben).
+[904]    44 Germanische Kriegerscharen stehen vor Potentia und ziehen wieder ab. Der Ort hält stand.
+[904]    44 Claudius Stilicho (Legio I) gilt jetzt als „Städtebezwinger“: Feindliche Garnisonen zählen 20 % weniger.
+[904]    44 Bruttium ergibt sich nach 44 Runden Belagerung Rom.
+[904]    44 Consentia kann zur Stadt aufsteigen.
+[904]    44 Sassaniden gelingt als erstem Reich der Durchbruch „Steigbügel“.
+[904]    44 Auftrag erfüllt: Schatz von 8950 Gold. Steuern +10 % für 10 Runden.
+[904]    44 Auftrag erfüllt: Süditalien vereinen. +250 Gold, Ordnung +1 für 10 Runden.
+[904]    45 Germanische Kriegerscharen stehen vor Bononia und ziehen wieder ab. Der Ort hält stand.
+[904]    45 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[904]    46 Germanische Kriegerscharen stehen vor Olbia und ziehen wieder ab. Der Ort hält stand.
+[904]    46 Dein Ruf steigt (Die Völker am Grenzfluss): jetzt 58 von 100.
+[904]    46 Die Völker am Grenzfluss ist vorüber: gemeistert. Man nennt dich „Wächter der Grenze“.
+[904]    46 Claudius Stilicho (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Bewährter Heerführer“. Kampfkraft des Heeres +2 %.
+[904]    46 Claudius Stilicho (Legio I) steigt auf Stufe 4 und gilt nun als „Ausbilder“.
+[904]    46 Nordsizilien ergibt sich nach 46 Runden Belagerung Rom.
+[904]    46 Vandalen sind untergegangen.
+[904]    46 Messana kann zur Stadt aufsteigen.
+[904]    46 Neue Bauweise: Kastell in Tuszien ist nach dem Vorbild der Nachbarn modernisiert.
+[904]    46 Wächter melden: Die Sachsen sind mit Wagen und Vieh unterwegs nach Aemilia.
+[904]    47 Sigismund herrscht nun über die Burgunder. Der Hof gilt als vorsichtig, nicht mehr als vertragstreu.
+[904]    47 Neue Bauweise: Tempel in Tuszien ist nach dem Vorbild der Nachbarn modernisiert.
+[904]    47 Neue Bauweise: Kastell in Salento ist nach dem Vorbild der Nachbarn modernisiert.
+[904]    47 ⚠ Tarent fordert Hirpinien zurück. Groll 60 (Rückeroberung, Anderer Glaube, Furcht vor deiner Macht). Ohne Zugeständnis droht Krieg.
+[904]    48 Brixia ergibt sich nach 48 Runden Belagerung Rom.
+[904]    48 Die Koalition zieht in den Krieg: Armenien, Bithynien, Usurpator Magas, Pontus, Sueben gegen die Sassaniden.
+[904]    48 Auftrag erfüllt: Kettenhemd erforschen. Forschung +15 % für 10 Runden.
+[904]    49 Sisegunthia herrscht nun über die Sueben. Der Hof gilt als eroberungslustig, nicht mehr als händlerisch.
+[904]    49 Berenike herrscht nun über die Odrysen. Der Hof gilt als händlerisch, nicht mehr als habgierig.
+[904]    49 Sassaniden gelingt als erstem Reich der Durchbruch „Erneuerung des Reiches“.
+[904]    49 Neue Bauweise: Kirche in Salento ist nach dem Vorbild der Nachbarn modernisiert.
+[904]    50 Rätien ergibt sich nach 50 Runden Belagerung Rom.
+[904]    50 Rom erklärt Franken den Krieg.
+[904]    50 Dein Ruf steigt (Bündnispflicht erfüllt): jetzt 60 von 100.
+[904]    50 Bündnispflicht: Du stehst Burgunder gegen die Franken bei.
+[904]    50 Rom erklärt Tarent den Krieg.
+[904]    50 Dein Ruf steigt (Bündnispflicht erfüllt): jetzt 62 von 100.
+[904]    50 Bündnispflicht: Du stehst Burgunder gegen Tarent bei.
+[904]    50 Capua kann zur Stadt aufsteigen.
+[904]    50 Tarentum kann zur Großstadt aufsteigen.
+[904]    50 Das Haus von Tarent ist mit dem erloschenen Herrscherhaus der Franken verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    50 Legio I zieht über den Pass in Rätien: 8 % Verluste.
+[904]    50 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[904]    51 Herminafried herrscht nun über die Thüringer. Der Hof gilt als rachsüchtig, nicht mehr als eroberungslustig.
+[904]    51 Sassaniden verlieren den Anspruch auf Africa.
+[904]    51 Euphemia, Gemahlin des Herrschers, ist gestorben.
+[904]    51 Augusta Vindelicum wächst zum Marktflecken.
+[904]    51 Mit dem Thronwechsel in Nordleute zerbricht die Personalunion: Balten haben wieder einen eigenen Herrscher aus dem Haus des Videvut.
+[904]    51 Erbfall: Das Herrscherhaus der Westgoten ist erloschen. Odrysen erben das ganze Reich (1 Orte).
+[904]    51 Augusta Vindelicum ist jetzt ein Marktflecken.
+[904]    51 Sassaniden beherrschen das Östliche Mittelmeer.
+[904]    51 Wächter melden: Die Awaren sind mit Wagen und Vieh unterwegs nach Brixia.
+[904]    52 Philippos herrscht nun über die Hellenische Liga. Der Hof gilt als vertragstreu, nicht mehr als stolz.
+[904]    52 Transpadanien ergibt sich nach 52 Runden Belagerung Rom.
+[904]    52 Trauer am Hof: Severus ist im Alter von 48 Jahren gestorben.
+[904]    52 Olbia kann zur Stadt aufsteigen.
+[904]    53 Petronius Felix (Praefectus Praetorio) wird alt und kränkelt.
+[904]    53 Bithynien ist untergegangen.
+[904]    54 Rostam herrscht nun über die Sassaniden. Der Hof gilt als vertragstreu, nicht mehr als fromm.
+[904]    54 Claudius Stilicho (Legio I) erwirbt sich Ruhm und trägt nun den Ehrentitel „Held des Reiches“. Kampfkraft des Heeres +4 %.
+[904]    54 Helvetien ergibt sich nach 54 Runden Belagerung Rom.
+[904]    54 Pergamon tritt der Koalition gegen die Sassaniden bei.
+[904]    54 Arabische Stämme treten der Koalition gegen die Sassaniden bei.
+[904]    54 Legio I zieht über den Pass in Helvetien: 8 % Verluste.
+[904]    55 Trauer am Hof: Serena ist im Alter von 49 Jahren gestorben.
+[904]    55 ⚠ Die Hellenische Liga fordert Altepirus zurück. Groll 60 (Rückeroberung, Vergeltung, Lange Grenze). Ohne Zugeständnis droht Krieg.
+[904]    55 Berichte der Statthalter: 3 Provinzen, 0 Bauprojekte seit dem letzten Bericht.
+[904]    56 Manius herrscht nun über Tarent. Der Hof gilt als vorsichtig, nicht mehr als fromm.
+[904]    56 Claudius Stilicho (Legio I) steigt auf Stufe 5.
+[904]    56 Grajische Alpen ergibt sich nach 56 Runden Belagerung Rom.
+[904]    56 Gratian starb ohne Erben. Nach Machtkämpfen setzt sich Majorian aus dem Haus der Theodosianer durch. Thronfolgekrise: Ordnung −3 für 8 Runden, Unruhe in Orten.
+[904]    56 Eporedia ist jetzt ein Marktflecken.
+[904]    56 Die Gallorömer in deinem Reich (6 Orte) schicken Gesandte an deinen Hof. Unter Hof › Stände › Völker im Reich siehst du, was sie wollen.
+[904]    56 Legio I zieht über den Pass in Grajische Alpen: 5 % Verluste.
+[904]    57 Das Haus von Nordleute ist mit dem erloschenen Herrscherhaus der Balten verschwägert und erhebt Anspruch auf den Thron (Kriegsgrund für 30 Runden).
+[904]    57 Sassaniden beherrschen das Östliche Mittelmeer.
+[904]    57 Wächter melden: Die Heruler sind mit Wagen und Vieh unterwegs nach Altepirus.
+[904] PASS Rom lebt nach 20 Runden  26
+[904] PASS Meldungen ohne undefined
+[904] PASS Kein Durchbruch aus späterer Zeit
+[906] PASS Spielstand lädt in Epoche 1  {"t":58,"titel":"Augustus des Römischen Reichs"}
+[939] Bild c weit
+[953] Bild c stadt
+[974] Bild c ort
+[989] Bild c reg
+[989] PASS Keine Warnungen  []
+[989] 14 von 14 bestanden
+ENDE 0 nach 993 s

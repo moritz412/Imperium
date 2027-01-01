@@ -1,0 +1,5 @@
+PASS Kein Fenster bei voller Kasse  {"voll":false,"schuld":true,"nach":0,"guthaben":5000}
+PASS Fenster bei Schulden  {"voll":false,"schuld":true,"nach":0,"guthaben":5000}
+PASS Bankrott streicht die Schulden  {"voll":false,"schuld":true,"nach":0,"guthaben":5000}
+PASS Guthaben bleibt  {"voll":false,"schuld":true,"nach":0,"guthaben":5000}
+ENDE 0 nach 45 s
