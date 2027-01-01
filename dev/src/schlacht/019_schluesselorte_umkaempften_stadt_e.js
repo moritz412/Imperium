@@ -194,7 +194,7 @@ function marker(){
   U.forEach(u=>{
     u.ring=ringBauen(FARBE[u.side],.35);scene.add(u.ring);
     const g=new THREE.Group(),kul=ROSTER[u.i]&&ROSTER[u.i].kultur||'latein',ep=ROSTER[u.i]&&ROSTER[u.i].epoche|0,rs=ROMSPAET(kul,ep),draco=rs&&u.def.reit&&!u.gen,hoch=!draco&&(ep===0||rs||kul==='steppe');
-    const z=ep===2||ep===3?maZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk,ep):ep===1&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?spaetZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk):ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
+    const z=ep>=2?maZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk,ep):ep===1&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?spaetZeichen(kul,ROSTER[u.i].stamm||ROSTER[u.i].volk):ep>0&&/latein|griechisch|germanisch|britisch|keltisch|iberisch|kaukasisch/.test(kul)?'kreuz':FAHNZEICHEN[kul]||'raute';
     const teil=(ge,ma,x,y)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,0);o.castShadow=true;o.userData.sonne=0;g.add(o);return o;};
     teil(STANGEGEO,FAHNHOLZ,0,2.6);teil(SPITZGEO,FAHNGOLD,0,5.42);teil(KNAUFGEO,FAHNGOLD,0,5.2);
     if(hoch){const q=teil(QUERGEO,FAHNHOLZ,0,4.95);q.rotation.z=Math.PI/2;teil(KNAUFGEO,FAHNGOLD,-.51,4.95).scale.setScalar(.7);teil(KNAUFGEO,FAHNGOLD,.51,4.95).scale.setScalar(.7);}

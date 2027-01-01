@@ -429,7 +429,7 @@ function durchTreffer(j,nx,nz,u0,F){   // zweiter Mann in der Schusslinie hinter
       if(al<bd){bd=al;b=m;}}
   if(b<0)return;
   const Ud=U[sUnit[b]];sHP[b]-=F.schaden*WFERN*.7;G.treffer++;zaehler.fernTreffer++;ereignis('treffer_fern',sX[b],sZ[b]);spritzer(sX[b],sZ[b],nx,nz,3);
-  if(F.moral)Ud.morale-=F.moral;
+  if(F.moral)Ud.morale-=F.moral*altPanzer(Ud);
   if(sHP[b]<=0)sterbeDir(b,-nx,-nz,u0,1);
 }
 const gFT=[];   // Geschosse der Mauertürme bringen ihre eigene Art mit
@@ -536,12 +536,12 @@ function geschossAufprall(q){
   }
   const ex=sX[j]-gSX[q],ez=sZ[j]-gSZ[q],el=Math.hypot(ex,ez)+1e-6,nx=ex/el,nz=ez/el;
   if(F.durch&&Math.random()<.5)durchTreffer(j,nx,nz,u0,F);   // Bolzen schlägt durch: noch ein Mann dahinter
-  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:FD.fern||1);   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
-  sHP[j]-=dmg;G.treffer++;Ud.morale-=formBeschuss(Ud,F,gSX[q],gSZ[q])-(F.moral||0)+rolleFern(F,Ud);zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
+  const dmg=(u0.art?1:FERN_FELD)*F.schaden*(F.voll&&Math.random()<F.voll?2.4:1)*WFERN*((F.ungeschuetzt&&Kd.bloss)?F.ungeschuetzt:1)*(Kd.ele?1.5:1)*(F.typ==='kanone'||F.typ==='brocken'?1:(FD.fern||1)*altPanzer(Ud));   // Schildkröte: Schilde auch oben; Ring: dichtes Ziel
+  sHP[j]-=dmg;G.treffer++;Ud.morale-=(formBeschuss(Ud,F,gSX[q],gSZ[q])-(F.moral||0)+rolleFern(F,Ud))*altPanzer(Ud);zaehler.fernTreffer++;stoss(j,nx,nz,F.typ==='kanone'||F.typ==='brocken'?.22:.11);sFat[j]=Math.min(1,sFat[j]+.01*WFATK);ereignis('treffer_fern',sX[j],sZ[j]);
   if(F.typ==='brocken'){krater(tx,tz,.9+Math.random()*.4);erde(tx,H(tx,tz),tz,5,.6);}
   if(F.typ==='kanone'){krater(tx,tz,1.7+Math.random()*.7);erde(tx,H(tx,tz),tz,7,.85);}
   spritzer(sX[j],sZ[j],nx,nz,3+(Math.random()*3|0));if(Math.random()<.5)blutFleck(sX[j]+nx*.4,sZ[j]+nz*.4,.5);
-  if(F.moral)Ud.morale-=F.moral;
+  if(F.moral)Ud.morale-=F.moral*altPanzer(Ud);
   if(sHP[j]<=0){sterbeDir(j,-nx,-nz,u0,1);return;}
   if(sSt[j]===S_FLIEH)return;
   if(sRad[j]>1){sHurt[j]+=1;Ud.morale-=.3;if(pT[j]<=0&&Math.random()<.3)pferdZuck(j,Math.random()<.5?P_TREFF2:P_TREFF,.8);return;}   // Elefant: zuckt, wird wild

@@ -2,7 +2,7 @@
    Grundfarbe bleibt die der Seite, nur das Zeichen nennt das Volk. Byzanz: Kreuz mit vier Feuerstählen (Münzen und Flaggen des 13. und 14. Jh.),
    Reich und Rom: Adler, Frankreich: Lilie, Normannen Siziliens: geschachtes Schrägband der Hauteville, Papst: Schlüssel, Nordleute: Rabe, Ungarn: Doppelkreuz. */
 function maZeichen(kul,stamm,ep){const s=String(stamm||'');
-  if(ep===3){if(/^osman/.test(s))return'mond';if(/^(kastil|spanien|burgund)/.test(s))return'astkreuz';if(/^(habsburg|brandenburg)/.test(s))return'adler';if(/^england/.test(s))return'kreuz';}   // Frühe Neuzeit: burgundisches Astkreuz der spanischen Truppen
+  if(ep>=3){if(/^osman/.test(s))return'mond';if(/^(kastil|spanien|burgund)/.test(s))return'astkreuz';if(/^(habsburg|brandenburg)/.test(s))return'adler';if(/^(oesterreich|preuss|russland)/.test(s))return'adler';if(/^(england|grossbrit)/.test(s))return'kreuz';}   // Frühe Neuzeit: burgundisches Astkreuz der spanischen Truppen
  
   if(/^(ostrom|byzanz|rhomaeer)/.test(s))return'stahlkreuz';if(/^kirchenstaat/.test(s))return'schluessel';if(/^(rom|westrom|hrr|ostfranken)/.test(s))return'adler';if(/^frankreich/.test(s))return'lilie';
   if(/^(sizilien|nordleute)/.test(s))return'schach';if(/^(wikinger|daenemark|sveak|jarl)/.test(s))return'rabe';if(/^ungarn/.test(s))return'doppelkreuz';if(kul==='griechisch')return'stahlkreuz';

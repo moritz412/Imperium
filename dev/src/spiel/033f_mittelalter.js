@@ -19,7 +19,7 @@ const romMa=f=>spFrei()&&ep()===2&&['rom','westrom'].includes(facPid(f));
 /* Reiche, deren Name schon sagt, wer dort herrscht. r: ab dieser Rangstufe gilt wieder der erworbene Titel, 4: nie */
 const MIN_TITEL={fatimiden:['Kalif',4],abbasiden:['Kalif',4],cordoba:['Kalif',4],angelsachsen:['König',2],wessex:['König',2],mercia:['König',2],northumbria:['König',2],asturien:['König',2],aragon:['König',2],schottland:['König',2],daenemark:['König',2],wikinger:['König',2],sveakoenige:['König',2],kroatien:['König',2],italien:['König',2]};
 const NAMEN_TITEL=[['Königreich ','König',2],['Großfürstentum ','Großfürst',2],['Großherzogtum ','Großherzog',2],['Herzogtum ','Herzog',1],['Fürstentum ','Fürst',1],['Emirat ','Emir',1],['Sultanat ','Sultan',2]];
-function namTitel(f){if(!spFrei()||ep()<2)return null;{const N=nzTitel(f);if(N)return N;}const n=FACTIONS[f].name;if(ep()===2){const M=MIN_TITEL[facPid(f)];if(M&&!fremdCul(f))return{t:M[0],r:M[1],w:{Kalif:'Kalifat',König:'Königreich'}[M[0]],g:/^(Kalifat|Königreich) /.test(n)?'von '+n.replace(/^(Kalifat von|Königreich) /,''):dessen(n)};}
+function namTitel(f){if(!spFrei()||ep()<2)return null;{const N=nzTitel(f)||napTitel(f);if(N)return N;}const n=FACTIONS[f].name;if(ep()===2){const M=MIN_TITEL[facPid(f)];if(M&&!fremdCul(f))return{t:M[0],r:M[1],w:{Kalif:'Kalifat',König:'Königreich'}[M[0]],g:/^(Kalifat|Königreich) /.test(n)?'von '+n.replace(/^(Kalifat von|Königreich) /,''):dessen(n)};}
   for(const[a,t,r]of NAMEN_TITEL)if(n.startsWith(a))return{t,r,w:a.trim(),g:'von '+n.slice(a.length).replace(/^von /,'')};return null;}
 // Rom unter dem Papst: Alberich herrschte 932 bis 954 als „Fürst und Senator aller Römer“, vor ihm Theophylakt als Patricius
 function maTitel(f){if(kaiserMa(f)){const t=KAISER_MA[facPid(f)]==='der Rhomäer'?'Basileus':'Kaiser';return[[t,t,t,t],['Kaiserreich','Kaiserreich','Kaiserreich','Kaiserreich']];}
@@ -34,9 +34,9 @@ const OFF_MA={byz:{kanzler:'Logothet der Staatskasse',marschall:'Domestikos der 
  sizilien:{marschall:'Marschall',gelehrter:'Hofkaplan',diplomat:'Gesandter',heermeister:'Ammiratus',statthalter:'Großjustitiar',gov:'Justitiar'},
  eu:{marschall:'Marschall',gelehrter:'Hofkaplan',diplomat:'Gesandter',heermeister:'Bannerherr',statthalter:'Seneschall',gov:'Graf'}};
 function maAmt(o,f){const p=facPid(f),g=byzMa(f)?'byz':romMa(f)?'rom':p==='kirchenstaat'?'papst':p==='sizilien_kgr'?'sizilien':KOPF_EU.has(facCul(f))?'eu':null;return g?OFF_MA[g][o]||null:steppeAmt(o,f);}
-const maFeldherr=f=>nzFeldherr(f)||(byzMa(f)?'Turmarch':romMa(f)?'Tribun':null);
+const maFeldherr=f=>nzFeldherr(f)||napFeldherr(f)||(byzMa(f)?'Turmarch':romMa(f)?'Tribun':null);
 // ---------- Staatsform ----------
-function staatsformMa(f){if(nzFrei())return staatsformNz(f);if(!spFrei()||ep()!==2)return null;if(byzMa(f))return'Kaiserreich, in Themen geteilt';if(romMa(f))return'Kaiserreich';if(facPid(f)==='kirchenstaat')return'Patrimonium Petri';if(facPid(f)==='venedig')return'Republik unter dem Dogen';
+function staatsformMa(f){if(nzFrei())return staatsformNz(f);if(napFrei())return staatsformNap(f);if(!spFrei()||ep()!==2)return null;if(byzMa(f))return'Kaiserreich, in Themen geteilt';if(romMa(f))return'Kaiserreich';if(facPid(f)==='kirchenstaat')return'Patrimonium Petri';if(facPid(f)==='venedig')return'Republik unter dem Dogen';
   return{chinesisch:'Kaiserreich',japanisch:'Kaiserhof',koreanisch:'Königreich',suedostasiatisch:'Königreich',indisch:'Königreich',steppe:'Khanat',arabisch:'Kalifat und Emirate',persisch:'Emirat',berber:'Emirat',semitisch:'Emirat',aegyptisch:'Emirat',punisch:'Emirat',afrikanisch:'Königreich',habescha:'Königreich'}[facCul(f)]||null;}
 // ---------- Reformen: In Rom und Byzanz gab es keine Lehnsordnung ----------
 const REF_MA={byz:{lehnsrecht:'Soldatengüter',stadtrecht:'Buch des Eparchen',ritter:'Garde der Tagmata'},rom:{lehnsrecht:'Neues Kaiserrecht',stadtrecht:'Zünfte der Stadt',ritter:'Miliz der Scholen'}};
@@ -55,11 +55,11 @@ function familieNach(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D||D.pu||istRep(f)||!
   if(r.age>58)r.age=50+Math.floor(Math.random()*9);
   if(!r.sp){const sp=nam(newPerson(r.sex==='m'?'f':'m',clamp(r.age-6,18,44)));sp.from=null;r.sp=einheirat(sp,f)||sp;}
   const alt=Math.max(2,Math.min(r.age-20,24));for(let i=0;i<2;i++){const k=nam(newPerson(i?(Math.random()<.5?'f':'m'):(Math.random()<.75?'m':'f'),Math.max(1,Math.round(alt*(i?.45:.9)))));if(k.age>=16)adultTraits(k);D.kids.push(k);}}
-function familienNach(jahre){if(!spFrei()||jahre<40)return;for(const f of PLAYABLE)if(f!=='horde'&&S.fac[f]&&S.fac[f].alive)try{familieNach(f);}catch(e){console.warn('Familie',e);}}
+function familienNach(jahre){if(!spFrei()||jahre<25)return;for(const f of PLAYABLE)if(f!=='horde'&&S.fac[f]&&S.fac[f].alive)try{familieNach(f);}catch(e){console.warn('Familie',e);}}
 // Laufende Spielstände: Bewerber mit falschen Namen neu ausrufen, Namen von Hof und Haus des Spielers bleiben. Einmal je Spielstand
 function mittelalterHeilen(){if(!spFrei()||S.mp||ep()!==2||S.e2heil)return;S.e2heil=1;const F=S.fac[S.player];if(F&&F.alive&&(romMa(S.player)||byzMa(S.player))){F.cand=null;F.govC={};}}
 // ---------- Kapitel: prüfen, was der Spieler wirklich hält ----------
-function maKapitel(f){if(nzFrei())return nzKapitel(f);if(!spFrei()||ep()!==2)return null;const p=facPid(f),own=id=>PI[id]!=null&&S.prov[PI[id]].owner===f,da=id=>PI[id]!=null&&isAct(PI[id]),c=capitalOf(f);if(c==null)return null;
+function maKapitel(f){if(nzFrei())return nzKapitel(f);if(napFrei())return napKapitel(f);if(!spFrei()||ep()!==2)return null;const p=facPid(f),own=id=>PI[id]!=null&&S.prov[PI[id]].owner===f,da=id=>PI[id]!=null&&isAct(PI[id]),c=capitalOf(f);if(c==null)return null;
   const ort=PROV_DEF[c].city||PROV_DEF[c].name,fehlt=L=>L.filter(id=>da(id)&&!own(id)),auf=L=>{const n=L.map(id=>PROV_DEF[PI[id]].name);return n.length>1?n.slice(0,-1).join(', ')+' und '+n[n.length-1]:n[0];},
    bau=(k,wo)=>{const q=wo==='cap'?c:PI[wo];return[k,Math.min(3,(S.prov[q].b[k]||0)+1),wo];},
    nimm=(L,t,txt,sonst)=>{const x=fehlt(L).slice(0,4);return x.length?{t,txt:txt(auf(x),x.length),g:{any:[x,1]},rew:{gold:240,atk:.1}}:sonst;},

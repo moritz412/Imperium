@@ -276,7 +276,7 @@ function prepWorld(e,f,txt){const s=parseSave(txt);if(!s)return false;
     const F=S.fac[f];F.gold=Math.max(Math.round(F.gold||0),Math.round(400*EPOCH_COST[e]));
     F.met={};S.known=PROV_DEF.map(()=>false);{const t0=S.turn;S.turn=1;discover();S.turn=t0;}S.startN=provsOf(f).length;cleanStart(f);weltGlaube(e);return true;}
 function finishWorld(e,f){try{legacyInit();}catch(er){console.warn('Vermächtnis',er);}try{grantCulTechs();}catch(er){console.warn('Kulturwissen',er);}
-    addLog(`${FACTIONS[f].name}: ${fmtYear(S.year)}. Deine Geschichte beginnt mitten in ${EPOCHS[e].gen}.`,true,'info');
+    addLog(`${FACTIONS[f].name}: ${fmtYear(S.year)}. Deine Geschichte beginnt mitten im Zeitalter ${zaGen(e)}.`,true,'info');
     save(KEY_AUTO);loadGame(S);try{const c=capitalOf(f)??provsOf(f)[0];const P=c!=null&&CAP[c];if(P){CAM.tx=P.x;CAM.tz=P.z+0.4;CAM.d=Math.min(CAM.d||9,9);camTween=null;clampCam();applyCam();}}catch(er){}toast(`Ziel: ${winTarget()} Orte halten`);
     // Wie bei den Geschichten: Das erste Kapitel kommt sofort, nicht erst nach der ersten Runde
     setTimeout(()=>{try{if(S&&S.player===f){storyRound();runEvents(()=>refresh());}}catch(er){console.warn(er);}},900);}

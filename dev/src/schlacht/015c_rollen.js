@@ -6,7 +6,7 @@
 const ROLLE={art:{reiter:8,fuss:2.5,weit:18,flucht:.3},   // Mutverlust je Sekunde der Kanoniere ohne Deckung im Nahkampf; Deckung: eigenes Fußvolk so nah (m); flucht: so wenig steckt ihre Flucht die Nachbarn an
   schuetz:{reiter:5},speer:{schwert:.7,hieb:1.35,stich:.8,flanke:.35},ross:{hieb:.5,mut:.5,stoss:.35,schuetz:.5},
   reiter:{hieb:1,mut:5},ele:{speer:6,schwert:3,treffer:2},fern:{mut:[0,1.3,1,.3,0]},
-  zaeh:[.93,.58,.64,.94,1]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
+  zaeh:[.93,.58,.64,.94,.85]};   // Mutverlust je Epoche im Feld: gleicht aus, dass Rollen schneller brechen (Dauer und Tote der Schlacht wie zuvor)
 const rolleZaeh=u=>WA||u.art?1:ROLLE.zaeh[u.ein.epoche|0];
 /* 0 = leichte Reiter, 1 = schwere (aus der Kampagnenstärke der Reiterart) */
 const rossWucht=u=>{if(u.wucht==null){const V=KAMP.VARIANTS[u.ein.id];u.wucht=Math.max(0,Math.min(1,((V&&V.m.str||1)-.9)/.45));}return u.wucht;};
@@ -57,6 +57,8 @@ function rolleFern(F,d){
   if(d.ele)return ROLLE.ele.treffer;
   return schwertT(d)&&d.fa!=='schildwall'&&d.fa!=='schildkroete'?ROLLE.fern.mut[d.ein.epoche|0]*(F.zermuerbt||1):0;
 }
+/* Napoleonzeit: Fußvolk mit Ausrüstung der Frühen Neuzeit (Brustpanzer, tiefe Haufen, lange Übung) bricht im Musketenfeuer nicht gleich. Sonst verlor das gleich teure alte Heer neun von zehn Schlachten */
+const altPanzer=u=>(u.ein.epoche|0)===4&&u.ein.ausruestungEpoche===3&&!u.def.reit&&!u.art&&!WA?NAP_WERT.feuer:1;
 /* Für das Truppenfenster (i): [stark gegen, schwach gegen] in wenigen Worten, aus der gemessenen Matrix (dev/docs/rollen.md) */
 function rolleText(u){
   const K=u.def,nz=(u.ein.epoche|0)>=4;
