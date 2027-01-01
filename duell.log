@@ -1,0 +1,132 @@
+R {"sieg":"B","s0":1,"t":25,"bruch":25,"nah":24.8,"erst":"A","va":0.025,"vb":0.05,"satz":"alt","ep":4,"k":"sword-sword","saat":2}
+R {"sieg":"B","s0":0,"t":28,"bruch":28,"nah":27.6,"erst":"A","va":0.025,"vb":0.05,"satz":"alt","ep":4,"k":"sword-sword","saat":3}
+R {"sieg":"B","s0":1,"t":21,"bruch":21,"nah":21.1,"erst":"A","va":0.05,"vb":0.05,"satz":"alt","ep":4,"k":"sword-sword","saat":4}
+R {"sieg":"A","s0":1,"t":16,"bruch":16,"nah":null,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":5}
+R {"sieg":"B","s0":1,"t":28,"bruch":28,"nah":28.2,"erst":"A","va":0.025,"vb":0.025,"satz":"alt","ep":4,"k":"sword-sword","saat":6}
+R {"sieg":"B","s0":0,"t":21,"bruch":21,"nah":21.1,"erst":"A","va":0.05,"vb":0.025,"satz":"alt","ep":4,"k":"sword-sword","saat":7}
+R {"sieg":"A","s0":0,"t":17,"bruch":17,"nah":null,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":8}
+R {"sieg":"B","s0":0,"t":19,"bruch":19,"nah":18.5,"erst":"A","va":0,"vb":0.05,"satz":"alt","ep":4,"k":"sword-sword","saat":9}
+R {"sieg":"A","s0":0,"t":16,"bruch":16,"nah":null,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":10}
+R {"sieg":"A","s0":1,"t":16,"bruch":16,"nah":null,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":11}
+R {"sieg":"B","s0":1,"t":18,"bruch":18,"nah":18.3,"erst":"A","va":0.05,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":12}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.14,"satz":"alt","ep":4,"k":"spear-spear","saat":1}
+R {"sieg":"A","s0":0,"t":50,"bruch":50,"nah":15.6,"erst":"B","va":0.018,"vb":0.14,"satz":"alt","ep":4,"k":"spear-spear","saat":2}
+R {"sieg":"A","s0":1,"t":33,"bruch":33,"nah":null,"erst":"B","va":0,"vb":0.14,"satz":"alt","ep":4,"k":"spear-spear","saat":3}
+R {"sieg":"A","s0":0,"t":3,"bruch":3,"nah":null,"erst":"B","va":0,"vb":0.105,"satz":"alt","ep":4,"k":"spear-spear","saat":4}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.14,"satz":"alt","ep":4,"k":"spear-spear","saat":5}
+R {"sieg":"B","s0":0,"t":22,"bruch":22,"nah":22.1,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-sword","saat":1}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.088,"satz":"alt","ep":4,"k":"spear-spear","saat":7}
+R {"sieg":"A","s0":0,"t":3,"bruch":3,"nah":null,"erst":"B","va":0,"vb":0.105,"satz":"alt","ep":4,"k":"spear-spear","saat":8}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"spear-spear","saat":9}
+R {"sieg":"A","s0":0,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"spear-spear","saat":10}
+R {"sieg":"A","s0":1,"t":1,"bruch":1,"nah":null,"erst":"B","va":0,"vb":0.158,"satz":"alt","ep":4,"k":"spear-spear","saat":11}
+R {"sieg":"A","s0":0,"t":31,"bruch":31,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"spear-spear","saat":12}
+R {"sieg":"B","s0":0,"t":51,"bruch":51,"nah":17.3,"erst":"A","va":0.205,"vb":0.182,"satz":"alt","ep":4,"k":"missile-missile","saat":1}
+R {"sieg":"A","s0":0,"t":49,"bruch":49,"nah":null,"erst":"B","va":0.114,"vb":0.227,"satz":"alt","ep":4,"k":"missile-missile","saat":2}
+R {"sieg":"A","s0":1,"t":65,"bruch":65,"nah":18.9,"erst":"B","va":0.159,"vb":0.25,"satz":"alt","ep":4,"k":"missile-missile","saat":3}
+R {"sieg":"A","s0":0,"t":46,"bruch":46,"nah":18.9,"erst":"B","va":0.114,"vb":0.159,"satz":"alt","ep":4,"k":"missile-missile","saat":4}
+R {"sieg":"B","s0":0,"t":38,"bruch":38,"nah":8.5,"erst":"A","va":0.091,"vb":0.114,"satz":"alt","ep":4,"k":"missile-missile","saat":5}
+R {"sieg":"B","s0":1,"t":65,"bruch":65,"nah":26.9,"erst":"A","va":0.068,"vb":0.136,"satz":"alt","ep":4,"k":"missile-missile","saat":6}
+R {"sieg":"B","s0":0,"t":81,"bruch":81,"nah":25.4,"erst":"A","va":0.273,"vb":0.273,"satz":"alt","ep":4,"k":"missile-missile","saat":7}
+R {"sieg":"A","s0":0,"t":51,"bruch":51,"nah":10.3,"erst":"B","va":0.114,"vb":0.205,"satz":"alt","ep":4,"k":"missile-missile","saat":8}
+R {"sieg":"B","s0":0,"t":31,"bruch":31,"nah":null,"erst":"A","va":0.227,"vb":0.159,"satz":"alt","ep":4,"k":"missile-missile","saat":9}
+R {"sieg":"A","s0":0,"t":21,"bruch":21,"nah":15.5,"erst":"B","va":0,"vb":0.14,"satz":"alt","ep":4,"k":"spear-spear","saat":6}
+R {"sieg":"A","s0":1,"t":57,"bruch":57,"nah":21,"erst":"B","va":0.136,"vb":0.182,"satz":"alt","ep":4,"k":"missile-missile","saat":11}
+R {"sieg":"B","s0":1,"t":27,"bruch":27,"nah":null,"erst":"A","va":0.205,"vb":0.159,"satz":"alt","ep":4,"k":"missile-missile","saat":12}
+R {"sieg":"A","s0":1,"t":35,"bruch":23,"nah":22.6,"erst":"B","va":0,"vb":0.143,"satz":"alt","ep":4,"k":"cav-cav","saat":1}
+R {"sieg":"A","s0":0,"t":73,"bruch":58,"nah":58.3,"erst":"B","va":0.071,"vb":0.357,"satz":"alt","ep":4,"k":"cav-cav","saat":2}
+R {"sieg":"A","s0":1,"t":34,"bruch":21,"nah":21.5,"erst":"B","va":0,"vb":0.286,"satz":"alt","ep":4,"k":"cav-cav","saat":3}
+R {"sieg":"B","s0":1,"t":30,"bruch":19,"nah":18.7,"erst":"A","va":0.071,"vb":0,"satz":"alt","ep":4,"k":"cav-cav","saat":4}
+R {"sieg":"A","s0":1,"t":39,"bruch":27,"nah":27,"erst":"B","va":0,"vb":0.143,"satz":"alt","ep":4,"k":"cav-cav","saat":5}
+R {"sieg":"A","s0":0,"t":74,"bruch":61,"nah":61,"erst":"B","va":0.071,"vb":0.214,"satz":"alt","ep":4,"k":"cav-cav","saat":6}
+R {"sieg":"B","s0":0,"t":51,"bruch":26,"nah":25.9,"erst":"A","va":0.143,"vb":0,"satz":"alt","ep":4,"k":"cav-cav","saat":7}
+R {"sieg":"A","s0":0,"t":47,"bruch":34,"nah":33.5,"erst":"B","va":0,"vb":0.214,"satz":"alt","ep":4,"k":"cav-cav","saat":8}
+R {"sieg":"A","s0":1,"t":38,"bruch":25,"nah":25.3,"erst":"B","va":0,"vb":0.143,"satz":"alt","ep":4,"k":"cav-cav","saat":9}
+R {"sieg":"B","s0":1,"t":41,"bruch":27,"nah":27,"erst":"A","va":0.071,"vb":0,"satz":"alt","ep":4,"k":"cav-cav","saat":10}
+R {"sieg":"A","s0":1,"t":35,"bruch":22,"nah":22,"erst":"B","va":0,"vb":0.071,"satz":"alt","ep":4,"k":"cav-cav","saat":11}
+R {"sieg":"A","s0":0,"t":43,"bruch":29,"nah":28.6,"erst":"B","va":0,"vb":0.071,"satz":"alt","ep":4,"k":"cav-cav","saat":12}
+R {"sieg":"A","s0":1,"t":2,"bruch":2,"nah":null,"erst":"B","va":0,"vb":0.125,"satz":"alt","ep":4,"k":"spear-sword","saat":1}
+R {"sieg":"A","s0":0,"t":56,"bruch":56,"nah":14.5,"erst":"B","va":0.114,"vb":0.205,"satz":"alt","ep":4,"k":"missile-missile","saat":10}
+R {"sieg":"A","s0":1,"t":30,"bruch":30,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"spear-sword","saat":3}
+R {"sieg":"A","s0":0,"t":1,"bruch":1,"nah":null,"erst":"B","va":0,"vb":0.1,"satz":"alt","ep":4,"k":"spear-sword","saat":4}
+R {"sieg":"A","s0":1,"t":14,"bruch":14,"nah":9.9,"erst":"B","va":0,"vb":0.1,"satz":"alt","ep":4,"k":"spear-sword","saat":5}
+R {"sieg":"A","s0":0,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.125,"satz":"alt","ep":4,"k":"spear-sword","saat":6}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.15,"satz":"alt","ep":4,"k":"spear-sword","saat":7}
+R {"sieg":"A","s0":0,"t":1,"bruch":1,"nah":null,"erst":"B","va":0,"vb":0.1,"satz":"alt","ep":4,"k":"spear-sword","saat":8}
+R {"sieg":"A","s0":1,"t":56,"bruch":56,"nah":22.2,"erst":"B","va":0,"vb":0.125,"satz":"alt","ep":4,"k":"spear-sword","saat":9}
+R {"sieg":"A","s0":0,"t":31,"bruch":31,"nah":27.6,"erst":"B","va":0.018,"vb":0.15,"satz":"alt","ep":4,"k":"spear-sword","saat":10}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":null,"erst":"B","va":0,"vb":0.15,"satz":"alt","ep":4,"k":"spear-sword","saat":11}
+R {"sieg":"A","s0":0,"t":1,"bruch":1,"nah":null,"erst":"B","va":0,"vb":0.125,"satz":"alt","ep":4,"k":"spear-sword","saat":12}
+R {"sieg":"A","s0":1,"t":51,"bruch":51,"nah":51.1,"erst":"B","va":0.05,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":1}
+R {"sieg":"B","s0":1,"t":44,"bruch":44,"nah":43.7,"erst":"A","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":2}
+R {"sieg":"B","s0":0,"t":33,"bruch":33,"nah":32.6,"erst":"A","va":0.05,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":3}
+R {"sieg":"A","s0":0,"t":40,"bruch":40,"nah":40.4,"erst":"B","va":0.125,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":4}
+R {"sieg":"B","s0":0,"t":37,"bruch":37,"nah":37.4,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":5}
+R {"sieg":"B","s0":1,"t":39,"bruch":39,"nah":38.6,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":6}
+R {"sieg":"B","s0":0,"t":43,"bruch":43,"nah":43.2,"erst":"A","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":7}
+R {"sieg":"A","s0":0,"t":33,"bruch":33,"nah":33.2,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":8}
+R {"sieg":"A","s0":1,"t":32,"bruch":32,"nah":32.4,"erst":"B","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":9}
+R {"sieg":"B","s0":1,"t":38,"bruch":38,"nah":38.5,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":10}
+R {"sieg":"B","s0":0,"t":43,"bruch":43,"nah":42.6,"erst":"A","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":11}
+R {"sieg":"A","s0":0,"t":51,"bruch":51,"nah":51.2,"erst":"B","va":0.075,"vb":0,"satz":"alt","ep":4,"k":"sword-spear","saat":12}
+R {"sieg":"A","s0":1,"t":70,"bruch":70,"nah":62.6,"erst":"B","va":0.114,"vb":0.15,"satz":"alt","ep":4,"k":"missile-sword","saat":1}
+R {"sieg":"B","s0":1,"t":73,"bruch":73,"nah":68.5,"erst":"A","va":0.136,"vb":0.125,"satz":"alt","ep":4,"k":"missile-sword","saat":2}
+R {"sieg":"B","s0":0,"t":74,"bruch":74,"nah":67,"erst":"A","va":0.159,"vb":0.075,"satz":"alt","ep":4,"k":"missile-sword","saat":3}
+R {"sieg":"B","s0":1,"t":68,"bruch":68,"nah":62.8,"erst":"A","va":0.091,"vb":0.075,"satz":"alt","ep":4,"k":"missile-sword","saat":4}
+R {"sieg":"A","s0":1,"t":2,"bruch":2,"nah":null,"erst":"B","va":0,"vb":0.15,"satz":"alt","ep":4,"k":"missile-sword","saat":5}
+R {"sieg":"B","s0":1,"t":65,"bruch":65,"nah":59.1,"erst":"A","va":0.205,"vb":0.125,"satz":"alt","ep":4,"k":"missile-sword","saat":6}
+R {"sieg":"A","s0":1,"t":2,"bruch":2,"nah":null,"erst":"B","va":0,"vb":0.125,"satz":"alt","ep":4,"k":"missile-sword","saat":7}
+R {"sieg":"A","s0":0,"t":1,"bruch":1,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"missile-sword","saat":8}
+R {"sieg":"A","s0":1,"t":70,"bruch":70,"nah":63.9,"erst":"B","va":0.114,"vb":0.125,"satz":"alt","ep":4,"k":"missile-sword","saat":9}
+R {"sieg":"A","s0":0,"t":28,"bruch":28,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"spear-sword","saat":2}
+R {"sieg":"A","s0":1,"t":68,"bruch":68,"nah":60.8,"erst":"B","va":0.045,"vb":0.2,"satz":"alt","ep":4,"k":"missile-sword","saat":11}
+R {"sieg":"A","s0":0,"t":25,"bruch":25,"nah":null,"erst":"B","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"missile-sword","saat":12}
+R {"sieg":"B","s0":0,"t":39,"bruch":39,"nah":30.7,"erst":"A","va":0.023,"vb":0.193,"satz":"alt","ep":4,"k":"missile-spear","saat":1}
+R {"sieg":"A","s0":0,"t":4,"bruch":4,"nah":null,"erst":"B","va":0,"vb":0.07,"satz":"alt","ep":4,"k":"missile-spear","saat":2}
+R {"sieg":"B","s0":0,"t":45,"bruch":45,"nah":36.6,"erst":"A","va":0,"vb":0.123,"satz":"alt","ep":4,"k":"missile-spear","saat":3}
+R {"sieg":"A","s0":0,"t":5,"bruch":5,"nah":null,"erst":"B","va":0,"vb":0.158,"satz":"alt","ep":4,"k":"missile-spear","saat":4}
+R {"sieg":"B","s0":0,"t":55,"bruch":55,"nah":46.6,"erst":"A","va":0,"vb":0.175,"satz":"alt","ep":4,"k":"missile-spear","saat":5}
+R {"sieg":"A","s0":0,"t":4,"bruch":4,"nah":null,"erst":"B","va":0,"vb":0.088,"satz":"alt","ep":4,"k":"missile-spear","saat":6}
+R {"sieg":"A","s0":1,"t":5,"bruch":5,"nah":null,"erst":"B","va":0,"vb":0.158,"satz":"alt","ep":4,"k":"missile-spear","saat":7}
+R {"sieg":"B","s0":1,"t":120,"bruch":120,"nah":103.8,"erst":"A","va":0.159,"vb":0.105,"satz":"alt","ep":4,"k":"missile-spear","saat":8}
+R {"sieg":"A","s0":1,"t":5,"bruch":5,"nah":null,"erst":"B","va":0,"vb":0.105,"satz":"alt","ep":4,"k":"missile-spear","saat":9}
+R {"sieg":"A","s0":0,"t":4,"bruch":4,"nah":null,"erst":"B","va":0,"vb":0.14,"satz":"alt","ep":4,"k":"missile-spear","saat":10}
+R {"sieg":"B","s0":0,"t":37,"bruch":37,"nah":28.1,"erst":"A","va":0.023,"vb":0.07,"satz":"alt","ep":4,"k":"missile-spear","saat":11}
+R {"sieg":"B","s0":1,"t":128,"bruch":128,"nah":112.4,"erst":"A","va":0.159,"vb":0.088,"satz":"alt","ep":4,"k":"missile-spear","saat":12}
+R {"sieg":"B","s0":0,"t":1,"bruch":1,"nah":null,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":1}
+R {"sieg":"B","s0":1,"t":66,"bruch":66,"nah":60.4,"erst":"A","va":0.136,"vb":0.05,"satz":"alt","ep":4,"k":"missile-sword","saat":10}
+R {"sieg":"A","s0":1,"t":22,"bruch":22,"nah":18,"erst":"B","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":3}
+R {"sieg":"B","s0":1,"t":2,"bruch":2,"nah":null,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":4}
+R {"sieg":"A","s0":1,"t":7,"bruch":7,"nah":7.3,"erst":"B","va":0,"vb":0.023,"satz":"alt","ep":4,"k":"sword-missile","saat":5}
+R {"sieg":"A","s0":0,"t":25,"bruch":25,"nah":19.2,"erst":"B","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":6}
+R {"sieg":"A","s0":1,"t":15,"bruch":15,"nah":10.6,"erst":"B","va":0.05,"vb":0.023,"satz":"alt","ep":4,"k":"sword-missile","saat":7}
+R {"sieg":"A","s0":0,"t":13,"bruch":13,"nah":8.2,"erst":"B","va":0.05,"vb":0.023,"satz":"alt","ep":4,"k":"sword-missile","saat":8}
+R {"sieg":"A","s0":1,"t":5,"bruch":5,"nah":0,"erst":"B","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":9}
+R {"sieg":"B","s0":1,"t":2,"bruch":2,"nah":null,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":10}
+R {"sieg":"A","s0":1,"t":0,"bruch":0,"nah":0,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":11}
+R {"sieg":"A","s0":0,"t":0,"bruch":0,"nah":0,"erst":"B","va":0,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":12}
+R {"sieg":"A","s0":1,"t":28,"bruch":28,"nah":null,"erst":"B","va":0.018,"vb":0.182,"satz":"alt","ep":4,"k":"spear-missile","saat":1}
+R {"sieg":"B","s0":1,"t":30,"bruch":30,"nah":null,"erst":"A","va":0.035,"vb":0.114,"satz":"alt","ep":4,"k":"spear-missile","saat":2}
+R {"sieg":"A","s0":1,"t":29,"bruch":29,"nah":null,"erst":"B","va":0.053,"vb":0.227,"satz":"alt","ep":4,"k":"spear-missile","saat":3}
+R {"sieg":"A","s0":0,"t":30,"bruch":30,"nah":null,"erst":"B","va":0.053,"vb":0.182,"satz":"alt","ep":4,"k":"spear-missile","saat":4}
+R {"sieg":"A","s0":1,"t":16,"bruch":16,"nah":null,"erst":"B","va":0.035,"vb":0.159,"satz":"alt","ep":4,"k":"spear-missile","saat":5}
+R {"sieg":"B","s0":1,"t":2,"bruch":2,"nah":null,"erst":"A","va":0.025,"vb":0,"satz":"alt","ep":4,"k":"sword-missile","saat":2}
+R {"sieg":"A","s0":1,"t":31,"bruch":31,"nah":null,"erst":"B","va":0.018,"vb":0.227,"satz":"alt","ep":4,"k":"spear-missile","saat":7}
+R {"sieg":"A","s0":0,"t":47,"bruch":47,"nah":13.3,"erst":"B","va":0.088,"vb":0.182,"satz":"alt","ep":4,"k":"spear-missile","saat":8}
+R {"sieg":"A","s0":1,"t":27,"bruch":27,"nah":null,"erst":"B","va":0.035,"vb":0.136,"satz":"alt","ep":4,"k":"spear-missile","saat":9}
+R {"sieg":"A","s0":0,"t":28,"bruch":28,"nah":null,"erst":"B","va":0.07,"vb":0.273,"satz":"alt","ep":4,"k":"spear-missile","saat":10}
+R {"sieg":"A","s0":1,"t":25,"bruch":25,"nah":null,"erst":"B","va":0.035,"vb":0.182,"satz":"alt","ep":4,"k":"spear-missile","saat":11}
+R {"sieg":"A","s0":0,"t":23,"bruch":23,"nah":null,"erst":"B","va":0.018,"vb":0.227,"satz":"alt","ep":4,"k":"spear-missile","saat":12}
+R {"sieg":"A","s0":0,"t":32,"bruch":32,"nah":null,"erst":"B","va":0.018,"vb":0.205,"satz":"alt","ep":4,"k":"spear-missile","saat":6}
+ERG alt e4 cav-cav n=12 A=75% B=25% offen=0 Seite0=7 Seite1=5 Dauer=45s Bruch=31s TotA=4% TotB=14% Nah=31.0s
+ERG alt e4 missile-missile n=12 A=50% B=50% offen=0 Seite0=4 Seite1=8 Dauer=51s Bruch=51s TotA=15% TotB=19% Nah=18.0s
+ERG alt e4 missile-spear n=12 A=50% B=50% offen=0 Seite0=4 Seite1=8 Dauer=38s Bruch=38s TotA=3% TotB=12% Nah=59.7s
+ERG alt e4 missile-sword n=12 A=58% B=42% offen=0 Seite0=9 Seite1=3 Dauer=49s Bruch=49s TotA=8% TotB=13% Nah=63.1s
+ERG alt e4 spear-missile n=12 A=92% B=8% offen=0 Seite0=7 Seite1=5 Dauer=29s Bruch=29s TotA=4% TotB=19% Nah=13.3s
+ERG alt e4 spear-spear n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=12s Bruch=12s TotA=0% TotB=14% Nah=15.6s
+ERG alt e4 spear-sword n=12 A=100% B=0% offen=0 Seite0=6 Seite1=6 Dauer=14s Bruch=14s TotA=0% TotB=13% Nah=19.9s
+ERG alt e4 sword-missile n=12 A=67% B=33% offen=0 Seite0=8 Seite1=4 Dauer=8s Bruch=8s TotA=2% TotB=1% Nah=7.9s
+ERG alt e4 sword-spear n=12 A=42% B=58% offen=0 Seite0=5 Seite1=7 Dauer=40s Bruch=40s TotA=3% TotB=0% Nah=40.4s
+ERG alt e4 sword-sword n=12 A=33% B=67% offen=0 Seite0=6 Seite1=6 Dauer=21s Bruch=21s TotA=2% TotB=2% Nah=22.7s
+FERTIG 120 offen 0 nach 98 s
+ENDE 0 nach 100 s
