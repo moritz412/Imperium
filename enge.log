@@ -1,0 +1,45 @@
+PASS Antike Rom Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 3: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":24,"mann":792,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS China Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":25,"mann":825,"schwebt":0,"imStein":4,"blick":0,"arg":[[6,0,2,-0.6,0],[-11,0,1,-0.6,0],[4,0,1,-0.6,0]]}
+PASS Holz Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":18,"mann":594,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Höhenburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":11,"mann":363,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Ringburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":14,"mann":462,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Alcázar: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":8,"mann":264,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 2: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":20.5,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":0,"min":-0.02,"max":-0.02},"herunter":{"t":16.5,"luft":0},"unten":[true,8],"wieder":true,"hinauf":{"t":21.8,"luft":0},"oben":true,"bresche":{"t":8,"luft":7.9},"brTote":25,"brOben":false,"haengt":0}
+PASS Mittelalter Stufe 2: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":20.5,"luft":0},{"t":16.5,"luft":0},{"t":21.8,"luft":0}]
+PASS Mittelalter Stufe 2: nach der Bresche hängt niemand in der Luft  [0,25,{"t":8,"luft":7.9}]
+PASS Antike Rom Stufe 1: Wechsel, Abstieg und Aufstieg gelingen  {"weg":33,"gab":true,"hinueber":{"t":20.8,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":6,"min":-0.01,"max":0},"herunter":{"t":16.8,"luft":0},"unten":[true,9],"wieder":true,"hinauf":{"t":23.3,"luft":0},"oben":true,"bresche":{"t":8,"luft":6.3},"brTote":8,"brOben":false,"haengt":0}
+PASS Antike Rom Stufe 1: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":20.8,"luft":0},{"t":16.8,"luft":0},{"t":23.3,"luft":0}]
+PASS Antike Rom Stufe 1: nach der Bresche hängt niemand in der Luft  [0,8,{"t":8,"luft":6.3}]
+PASS Höhenburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":25,"gab":true,"hinueber":{"t":51.5,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":9,"min":-0.02,"max":0},"herunter":{"t":16.8,"luft":0},"unten":[true,1],"wieder":true,"hinauf":{"t":22.3,"luft":0},"oben":true}
+PASS Höhenburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":51.5,"luft":0},{"t":16.8,"luft":0},{"t":22.3,"luft":0}]
+PASS Ringburg: Wechsel, Abstieg und Aufstieg gelingen  {"weg":19,"gab":true,"hinueber":{"t":14,"luft":0},"da":true,"stand":{"n":33,"schwebt":0,"imStein":0,"blick":0,"min":-0.02,"max":0},"herunter":{"t":16.8,"luft":0},"unten":[true,4],"wieder":true,"hinauf":{"t":17.5,"luft":0},"oben":true}
+PASS Ringburg: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":14,"luft":0},{"t":16.8,"luft":0},{"t":17.5,"luft":0}]
+PASS Alcázar: Wechsel, Abstieg und Aufstieg gelingen  {"weg":30,"gab":true,"hinueber":{"t":55,"luft":0},"da":true,"stand":{"n":32,"schwebt":0,"imStein":0,"blick":4,"min":-0.02,"max":0},"herunter":{"t":18.5,"luft":0},"unten":[true,1],"wieder":true,"hinauf":{"t":22.8,"luft":0.1},"oben":true}
+PASS Alcázar: niemand gleitet durch Mauer oder Luft (höchstens 2 % der Zeit)  [{"t":55,"luft":0},{"t":18.5,"luft":0},{"t":22.8,"luft":0.1}]
+PASS Schwert gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Hastati","Hastati"],8,8]
+KAMPF Schwert gegen Schwert  {"geladen":true,"wer":["Hastati","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":6,"offen":0,"dauer":48,"zugleich":27.3,"totA":8.1,"totB":8.9,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":72,"zugleich":16.1,"totA":7.1,"totB":9.5,"inein":0,"reihe":6,"breite":7.3}}
+PASS Speer gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Triarii","Hastati"],8,8]
+KAMPF Speer gegen Schwert  {"geladen":true,"wer":["Triarii","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":6,"offen":0,"dauer":54,"zugleich":26.8,"totA":9,"totB":9.3,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":3,"offen":0,"dauer":83,"zugleich":15.3,"totA":10,"totB":7.4,"inein":0,"reihe":6,"breite":7.3}}
+PASS Phalanx gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Pikenphalanx","Hastati"],8,8]
+KAMPF Phalanx gegen Schwert  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":82,"zugleich":15.9,"totA":0.4,"totB":9.4,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":162,"zugleich":8.8,"totA":2.9,"totB":3.1,"inein":0,"reihe":6,"breite":7.3}}
+PASS Reiter gegen Schwert: Heer geladen, in jeder Schlacht Kontakt  [["Equites","Hastati"],8,8]
+KAMPF Reiter gegen Schwert  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":5.8,"totA":0,"totB":6.9,"inein":0.33,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":2,"offen":0,"dauer":80,"zugleich":13.9,"totA":19,"totB":5.9,"inein":0.01,"reihe":4.8,"breite":7.3}}
+PASS drei gegen eins: Heer geladen, in jeder Schlacht Kontakt  [["Hastati I","Hastati II","Hastati III","Hastati"],8,8]
+KAMPF drei gegen eins  {"geladen":true,"wer":["Hastati I","Hastati II","Hastati III","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":23,"zugleich":50.7,"totA":5.1,"totB":8.1,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":57,"zugleich":26.5,"totA":6.4,"totB":9.9,"inein":0.05,"reihe":6,"breite":7.3}}
+PASS In der Gasse kämpfen weniger Männer zugleich  [27.3,16.1]
+PASS Übermacht: eine Truppe hält die Enge deutlich länger als das Feld  [23,57]
+PASS aber nicht ewig (drei gegen eins entschieden)  {"kontakt":8,"siegeA":8,"offen":0,"dauer":57,"zugleich":26.5,"totA":6.4,"totB":9.9,"inein":0.05,"reihe":6,"breite":7.3}
+PASS Lange Spieße in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Pikenphalanx","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":82,"zugleich":15.9,"totA":0.4,"totB":9.4,"inein":0,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":8,"offen":0,"dauer":162,"zugleich":8.8,"totA":2.9,"totB":3.1,"inein":0,"reihe":6,"breite":7.3}}
+PASS Reiter in der Gasse schwächer als im Feld  {"geladen":true,"wer":["Equites","Hastati"],"strasse":75,"feld":{"kontakt":8,"siegeA":8,"offen":0,"dauer":5,"zugleich":5.8,"totA":0,"totB":6.9,"inein":0.33,"reihe":10,"breite":0},"gasse":{"kontakt":8,"siegeA":2,"offen":0,"dauer":80,"zugleich":13.9,"totA":19,"totB":5.9,"inein":0.01,"reihe":4.8,"breite":7.3}}
+PASS Niemand steht im andern (unter 0,42 m) in der Gasse kaum mehr als im Feld  [0,0.05]
+PASS Antike Rom Stufe 1 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[40.5,55.5,62.5],"an":[91,107,114],"weg":62,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Antike Rom Stufe 1 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,30.5,40.5],"an":[46.5,58.5,67],"weg":52,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,60]}
+PASS Mittelalter Stufe 2 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[29.5,46.5,52],"an":[127.5,151,156.5],"weg":65,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 2 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20.5,31,41.5],"an":[53.5,66,74.5],"weg":58,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,66]}
+PASS Mittelalter Stufe 3 bresche: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[31.5,48,56],"an":[107.5,132,143.5],"weg":67,"steht":1,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+PASS Mittelalter Stufe 3 tor: drei Truppen kommen zum Markt, keine bleibt hängen  {"drin":[20,31,41],"an":[54.5,67,75],"weg":59,"steht":0,"inWand":0,"inein":0,"br":[10,10,10],"markt":[0,67]}
+FEHLER []
+37/37
+ENDE 0 nach 439 s
