@@ -1,0 +1,1 @@
+[{"n": "sturm", "c": "VOLK=fr,it,ru node -r ./cloud.js speicher_mess.js hoch sturm2,sturm2,sturm2"}, {"n": "karte", "c": "node -r ./cloud.js speicher_mess.js hoch menue,karte0,karte2,karte4,feld2"}, {"n": "start", "c": "node -r ./cloud.js start_mess.js 3"}]
