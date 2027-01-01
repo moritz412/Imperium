@@ -46,17 +46,20 @@ const steppeAmt=(o,f)=>{const p=facPid(f);return p==='ungarn'?OFF_NZ.ungarn[o]:p
 function nzFeldherr(f){if(!nzFrei())return null;const p=facPid(f),c=facCul(f);if(p==='osmanen')return'Sandschakbey';if(p==='ungarn')return'Hauptmann';if(['ostrom','byzanz','rhomaeer'].includes(p))return'Stratege';
   return!nzFrueh()?null:c==='latein'?'Condottiere':c==='germanisch'?'Feldobrist':KOPF_EU.has(c)?'Feldhauptmann':null;}
 /* ---------- Staatsform: Absolutismus gab es erst im 17. Jahrhundert ---------- */
+const weltForm=c=>({chinesisch:'Kaiserreich',japanisch:'Fürsten unter dem Shogun',koreanisch:'Königreich',suedostasiatisch:'Königreich',indisch:'Sultanate und Königreiche',steppe:'Khanat',arabisch:'Sultanat',persisch:'Schahreich',berber:'Sultanat',semitisch:'Emirat',aegyptisch:'Sultanat',punisch:'Sultanat',afrikanisch:'Königreich',habescha:'Kaiserreich',indigen:'Bund der Städte'}[c]||null);
 function staatsformNz(f){if(!nzFrei())return null;const p=facPid(f),c=facCul(f),X={rom:'Kaiserreich',westrom:'Kaiserreich',ostrom:'Kaiserreich',byzanz:'Kaiserreich',rhomaeer:'Kaiserreich',hrr:'Wahlreich der Fürsten',kirchenstaat:'Herrschaft der Kirche',italien_staaten:'Bund der Signorien',venedig:'Republik unter dem Dogen',genua:'Republik unter dem Dogen',florenz:'Republik',
   niederlande:'Republik der Provinzen',schweiz:'Eidgenossenschaft',polen:'Adelsrepublik',osmanen:'Sultanat',moskau_gf:'Autokratie'};if(X[p]&&!fremdCul(f))return X[p];
   if(KOPF_EU.has(c))return nzFrueh()?'Ständemonarchie':'Absolutismus';
-  return{chinesisch:'Kaiserreich',japanisch:'Fürsten unter dem Shogun',koreanisch:'Königreich',suedostasiatisch:'Königreich',indisch:'Sultanate und Königreiche',steppe:'Khanat',arabisch:'Sultanat',persisch:'Schahreich',berber:'Sultanat',semitisch:'Emirat',aegyptisch:'Sultanat',punisch:'Sultanat',afrikanisch:'Königreich',habescha:'Kaiserreich',indigen:'Bund der Städte'}[c]||null;}
+  return weltForm(c);}
 /* ---------- Gesichter: vorhandene Bilder, deren Kleidung zwischen 1500 und 1690 möglich ist. Gehrock, Epauletten und Halsbinde des 19. Jh. bleiben draußen ---------- */
 const NZ_KOPF={latein:['vm_latein_m1','gp_e3_0','gp_e3_1','vm_iberisch_n1'],iberisch:['vm_iberisch_n1','gp_e3_0','gp_e3_1'],griechisch:['vm_griechisch_m1','vm_griechisch_n1','vm_kaukasisch_n1'],keltisch:['vm_keltisch_m1','gp_e3_0','gp_e3_1','hof_statthalter_eu_ma'],
  germanisch:['vm_germanisch_m1','gp_e3_0','gp_e3_1','hof_statthalter_eu_ma'],britisch:['vm_britisch_m1','gp_e3_0','gp_e3_1','hof_statthalter_eu_ma'],nordisch:['gp_e3_0','gp_e3_1','hof_statthalter_eu_ma','vm_thrakisch_n1']};
 const NZ_ERS_=['hof_statthalter_eu_nz','hof_berater_eu_ma','hof_berater_eu_nz','hof_statthalter_eu_ma','vm_iberisch_n1','vm_thrakisch_n1','vm_latein_m1'],
  NZ_ERSATZ={latein:NZ_ERS_,iberisch:NZ_ERS_,keltisch:NZ_ERS_,germanisch:NZ_ERS_,britisch:NZ_ERS_,nordisch:NZ_ERS_,griechisch:['hof_berater_orient','vm_kaukasisch_m1','vm_thrakisch_n1','hof_berater_eu_ma','gp_e3_0','hof_statthalter_eu_ma']};
 /* ---------- Bilder: Die Gemälde der „Neuzeit“ zeigen meist Perücken, Dreispitz und Uniformen von 1760. Vor 1660 stehen dafür Bilder der Renaissance ---------- */
-const NZ_BILD={ev_feldherr:'war_soeldner_n1',ev_denker:'ev_gelehrte_n1',ev_erbstreit:'ev_gegenkoenig_n1',ev_brautwerbung:'ev_heirat_n1',ev_krank:'ev_thronwarnung_n1',ev_conq:'ev_uebergabe_n1'};
+const NZ_BILD={ev_feldherr:'war_soeldner_n1',ev_denker:'ev_gelehrte_n1',ev_erbstreit:'ev_gegenkoenig_n1',ev_brautwerbung:'ev_heirat_n1',ev_krank:'ev_thronwarnung_n1',ev_conq:'ev_uebergabe_n1',
+ battle_win:'war_triumph_n1',battle_lose:'battle_lose_n2',ev_lost:'ev_lost_n3',ev_unrest:'ev_aufruhr_n1',hunger:'hist_preisrevolution_n1',war_frieden:'hist_religionsfrieden_n1',kr_nach_gut:'ev_haendler_n1',kr_nach_schlecht:'ev_seuche_n1',kr_vorzeichen_bruch:'hist_preisrevolution_n1',kr_vorzeichen_konf:'hist_reformation_n1',kr_koalition:'hist_religionsfrieden_n1',
+ amb_grenze:'ev_grenzmark_n1',amb_bauen:'ev_haendler_n1',amb_werke:'ev_haendler_n1',amb_haefen:'ev_seeherrschaft_n1',amb_wahl:'ev_talent_n1',amb_wertung:'ev_geistesblitz_n1'};
 const nzBildUrl=n=>{const u=PKU[n]||(PKOF[n]?pkUrl(n):`img/${n}.webp`);return u||null;};
 function nzBild(key,seed){if(!nzFrueh())return null;if(key==='ev_thron')return nzBildUrl(['ostrom','byzanz','rhomaeer'].includes(facPid(S.player))?'ev_thron_a1':seed===1?'ev_thronwarnung_n1':'hist_religionsfrieden_n1');const n=NZ_BILD[key];return n?nzBildUrl(n):null;}
 function nzVorladen(){for(const k of['ev_thron','ev_feldherr'])nzBild(k,0);nzBild('ev_thron',1);}
