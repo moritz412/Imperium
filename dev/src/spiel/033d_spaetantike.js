@@ -26,7 +26,7 @@ const OFF_F={rom:{kanzler:'Praefectus Praetorio',marschall:'Magister Militum',ge
  chinesisch:{gelehrter:'Boshi'},
  japanisch:{kanzler:'Ōomi',marschall:'Ōmuraji',gelehrter:'Fuhito',diplomat:'Gesandter',heermeister:'Heermeister',statthalter:'Reichsverweser',gov:'Kuni no Miyatsuko'},
  koreanisch:{kanzler:'Daedaero',marschall:'Feldherr des Reiches',gelehrter:'Baksa',gov:'Yoksal'}};
-function fruehAmt(o,f){if(nzFrei())return nzAmt(o,f);if(!spFrei()||ep()>2)return null;if(ep()===2)return maAmt(o,f);const c=facCul(f),p=facPid(f),e=ep();
+function fruehAmt(o,f){if(nzFrei())return nzAmt(o,f);if(napFrei())return napAmt(o,f);if(!spFrei()||ep()>2)return null;if(ep()===2)return maAmt(o,f);const c=facCul(f),p=facPid(f),e=ep();
   const g=e===1&&(c==='latein'||p==='ostrom')?'rom':e===1&&['germanisch','nordisch','britisch','slawisch','keltisch','iberisch'].includes(c)?'german':['chinesisch','japanisch','koreanisch'].includes(c)||(e===1&&['persisch','indisch','steppe'].includes(c))?c:null;
   return g&&OFF_F[g][o]||null;}
 // Der Kaiser bleibt Kaiser, auch wenn ihm nur noch eine Provinz gehorcht
@@ -41,7 +41,7 @@ function neuesVolkHof(f){const D=S.fac[f]&&S.fac[f].dyn;if(!D||D.pu||isHumanP(f)
 // Nach Jahrzehnten trägt eine neue Generation die Namen ihrer Zeit. Ein Herrscher, der den Sprung überlebt, behält seinen
 function generationNeu(f,jahre,altId){const F=S.fac[f],D=F&&F.dyn;if(!F||!F.alive||!spFrei())return;
   // Nur wenige Jahre: Es sind dieselben Menschen. Sie behalten ihr Amt, sonst räumt hofOf die Stühle, weil die Epoche eine andere ist
-  if(jahre<40){for(const o of OKEYS){const m=F.hof&&F.hof[o];if(m)m.e=ep();}F.cand=null;return;}
+  if(jahre<30){for(const o of OKEYS){const m=F.hof&&F.hof[o];if(m)m.e=ep();}F.cand=null;return;}
   if(D&&!D.pu){const L=(namenVorrat(f)||{}),da=new Set(),neu=p=>{if(!p||p.id===altId)return;const V=(p.sex==='f'?L.f:(L.k||L.m))||[];if(V.length&&!namePasst(p.n,V))for(let i=0;i<6;i++){nameNeu(p,f);if(!da.has(p.n))break;}p.e=ep();da.add(p.n);};
     for(const p of[D.ruler,...(D.kids||[]),...(D.kin||[])]){neu(p);if(p&&p.id!==altId&&p.sp&&!p.sp.from)neu(p.sp);}}
   // Statthalter: dieselbe Hand im Amt, ein neuer Mensch
@@ -68,11 +68,11 @@ function romKapitel(f){const own=id=>PI[id]!=null&&S.prov[PI[id]].owner===f,c=ca
 function staatsformE1(f){if(kaiserE1(f))return'Kaiserreich unter dem Augustus';const c=facCul(f);return{chinesisch:'Kaiserreich',persisch:'Großkönigtum',indisch:'Königreich',habescha:'Königreich',griechisch:'Königreich',latein:'Königreich',kaukasisch:'Königreich',koreanisch:'Königreich',japanisch:'Hof von Yamato',suedostasiatisch:'Königreich'}[c]||'Stammesreich';}
 // ---------- Gesichter: Hofbeamter in Purpurseide, Bart, spätrömischer Helm statt des Mannes mit Pelz und langem Haar (der bleibt den Germanen) ----------
 const SP_KOPF=['vm_griechisch_m1','vm_latein_x1','gp_e1_1'];
-function spaetKoepfe(f,e){if(e===3)return maKopf(f,NZ_KOPF);if(e===2)return maKopf(f,MA_KOPF);return e===1&&spFrei()&&['latein','griechisch'].includes(bildCul(f))?SP_KOPF:null;}
+function spaetKoepfe(f,e){if(e===3)return maKopf(f,NZ_KOPF);if(e===4)return maKopf(f,NAP_KOPF);if(e===2)return maKopf(f,MA_KOPF);return e===1&&spFrei()&&['latein','griechisch'].includes(bildCul(f))?SP_KOPF:null;}
 // Wenn mehr Leute am Tisch stehen als Gesichter da sind; alles, was hier steht, trägt Kleidung vor 700
 const SP_ERSATZ=['hof_statthalter_rom','hof_berater_rom','vm_griechisch_x1','gp_e0_0','gp_e0_1'];
 // In laufenden Spielständen haften noch Köpfe mit Barett (hof_…_eu_ma) an den Leuten
-const spErsatz=()=>ep()===3?maKopf(S.player,NZ_ERSATZ)||[]:ep()===2?maKopf(S.player,MA_ERSATZ)||[]:SP_ERSATZ;
+const spErsatz=()=>ep()===4?maKopf(S.player,NAP_ERSATZ)||[]:ep()===3?maKopf(S.player,NZ_ERSATZ)||[]:ep()===2?maKopf(S.player,MA_ERSATZ)||[]:SP_ERSATZ;
 const spaetKpOk=kp=>{const L=spaetKoepfe(S.player,ep()),n=kp.split('|')[0];return!L||L.includes(n)||spErsatz().includes(n);};
 // Direkt nach dem Wechsel gibt es genug zu lesen: Rang wartet eine Runde, die Vorstellung des Erzfeinds zwei (Kriege und Feldzüge nicht)
 // S.wechselT setzt nur doEpoch: Startwelten beginnen auch „frisch“, dort hat aber niemand einen Wechsel erlebt
