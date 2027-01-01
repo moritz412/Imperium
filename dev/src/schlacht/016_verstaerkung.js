@@ -295,7 +295,7 @@ function reitKI(u){
     if((!BD||BD.loesen)&&u.nahT>=5*ZK&&(u.pr>.2||u.strength<u.np*.65||(F&&F.def.speer&&u.nahT>=7*ZK))){u.nahT=0;loesen(u);}
     return;
   }
-  u.nahT=0;
+  u.nahT=0;if(rossHalt(u))return;
   let best=null,bs=1e9;
   for(const v of U){
     if(v.side===u.side||gone(v)||verst0(v))continue;
