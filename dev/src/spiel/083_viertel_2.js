@@ -144,7 +144,7 @@ function wzStart(pi,k){if(!WZ[k])return false;const V=wzVorschau(pi,k);if(!V.ok)
 function wzAb(pi){const P=S.prov[pi],B=P.wb;if(!B)return;S.fac[S.player].gold+=B.turn===S.turn?B.gold:Math.round(B.gold*.5);P.wb=null;}
 function wzRunde(){const f=S.player;S.prov.forEach((P,pi)=>{if(!P.wz&&!P.wb)return;if(P.owner!==f){delete P.wz;delete P.wb;return;}const B=P.wb;if(B&&!WZ[B.k])P.wb=null;else if(B&&!siegeAt(pi)&&--B.t<=0){P.wb=null;(P.wz=P.wz||[]).push({k:B.k,e:B.e});S.doneB=S.doneB||{};(S.doneB[f]=S.doneB[f]||[]).push(pi);addLog(`${PROV_DEF[pi].city} hat ein neues Wahrzeichen: ${wzName(B.k)}.`,true,'good');}
   const x=wzSum(pi,'x');if(x&&lvlOf(pi)<5&&!P.up&&!siegeAt(pi)&&P.sup&&P.sup.by&&(P.sup.by.food==null||P.sup.by.food>=.9))P.gr=Math.min(100,(P.gr||0)+x);});}
-{const _o=orderParts;orderParts=function(pi){const L=_o(pi);if(S&&S.prov[pi].owner===S.player&&vqAn())for(const j of landEig(PROV_DEF[pi].reg))if(j!==pi&&S.prov[j].wz){const s=wzSum(j,'R');if(s)L.push([`Wahrzeichen in ${PROV_DEF[j].city}`,Math.round(s*10)/10]);}return L;};}
+{NACH_ORDNUNG.push((pi,L)=>{if(S&&S.prov[pi].owner===S.player&&vqAn())for(const j of landEig(PROV_DEF[pi].reg))if(j!==pi&&S.prov[j].wz){const s=wzSum(j,'R');if(s)L.push([`Wahrzeichen in ${PROV_DEF[j].city}`,Math.round(s*10)/10]);}});}
 {const _p=provProd;provProd=function(pi){const o=_p(pi),P=S.prov[pi];if(P.wz&&P.owner===S.player){const s=wzSum(pi,'P');if(s)o.werkzeug=(o.werkzeug||0)+s;}return o;};}
 {const _r=recruit;recruit=function(f,pi){const a=_r.apply(this,arguments);if(a&&f===S.player&&S.prov[pi].wz){const s=Math.round(wzSum(pi,'X'));if(s){const u=a.units[a.units.length-1];u.xp=(u.xp||0)+s;}}return a;};}
 // Hinweise fürs Stundenglas und die Liste: nur was jetzt bezahlbar ist

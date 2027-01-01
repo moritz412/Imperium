@@ -278,7 +278,8 @@ function minSiege(ti){const P=S.prov[ti],l=lvlOf(ti),k=pKind(ti),w=Math.max(0,(P
 function artCut(a,ti){if(!a)return 0;const n=a.units.filter(u=>u.r==='art'&&u.men>0).length;let c=ep()>=3?Math.min(3,n):Math.min(1,Math.floor(n/2));if(ti!=null&&ep()>=3&&pKind(ti)==='burg')c=Math.floor(c/2);if(ti!=null&&a.f!==S.player&&S.prov[ti].owner===S.player)c=Math.min(c,1);return c;}
 function siegeNeed(f,ti,a){const s=S.sieges&&S.sieges[ti];a=a||(s&&s.f===f?getArmy(s.aid):null);const n=Math.max(0,minSiege(ti)-(techBonus(f,'storm')>0?1:0)-artCut(a,ti)-(a?genFx(a,'sr'):0)),v=gaTor(ti,f);return v==='offen'?Math.min(1,n):v&&n>1?n-1:n;}   // Geheimauftrag: P.tv
 function stormOk(f,ti,a){const m=siegeNeed(f,ti,a);if(!m)return true;const s=S.sieges&&S.sieges[ti];return!!(s&&s.f===f&&s.t>=m);}
-function siegeRound(){if(!S.sieges)return;for(const k of Object.keys(S.sieges)){const ti=+k,s=siegeAt(ti);if(!s)continue;const P=S.prov[ti],a=getArmy(s.aid);s.t++;
+function siegeRound(){belagerungBasis();for(const h of NACH_BELAGERUNG)h();}
+function belagerungBasis(){if(!S.sieges)return;for(const k of Object.keys(S.sieges)){const ti=+k,s=siegeAt(ti);if(!s)continue;const P=S.prov[ti],a=getArmy(s.aid);s.t++;
   const vor=typeof festVon==='function'&&festVon(ti).innen==='speicher';P.gar=Math.max(0,Math.round(P.gar*Math.min(.985,0.86+0.03*(P.b.walls||0)+(vor?.05:0)))-(vor?0:1));P.unrest=Math.min(6,(P.unrest||0)+0.5);
   if(blockaded(ti))P.gar=Math.round(P.gar*0.85);
   if(armiesAt(ti).some(x=>x.f===P.owner))continue;

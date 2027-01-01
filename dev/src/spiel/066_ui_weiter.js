@@ -53,7 +53,8 @@ function showBattle(res,cb){
   <div class="ag">${[[res.attF,res.attMen0,res.attLost],[res.defF,res.defMen0,res.defLost]].map(([f,m,l])=>`<div class="ags" style="--fc:${esc(FACTIONS[f].color)}"><div class="who"><span class="crest" style="${cst(f)}"></span>${esc(FACTIONS[f].name)}</div><b class="agm">${zahl(Math.round(l||0))}</b><small>gefallen von ${zahl(Math.round(m||0))}</small><div class="agr"><i style="width:${Math.round(100*clamp(1-(l||0)/Math.max(1,m||1),0,1))}%"></i></div></div>`).join('<span class="agx"></span>')}</div>
   <p class="verdict">${esc(verdict)}</p>${res.regH||''}${res.eleTxt?`<p class="note">${esc(res.eleTxt)}</p>`:''}${res.lauer?`<p class="note">${esc(res.lauer)}: Der Plan wirkte in dieser Schlacht.</p>`:''}`,[{label:'Weiter',cls:'primary',fn:cb||afterAction}]);
 }
-function afterAction(){
+function afterAction(){zugBasis();for(const h of NACH_ZUG)h();}
+function zugBasis(){
   if(S.over){showDefeat();return;}
   if(checkVictory())return;
   if(!S.wonE[S.epoch]&&eroZaehlt(S.player)>=winTarget()){S.wonE[S.epoch]=true;save(KEY_AUTO);AUDIO.sfx('win');showModal(`<h2>Herrscher ${EPOCHS[S.epoch].gen}</h2><p class="sub">${fmtYear(S.year)}</p><p>${esc(FACTIONS[S.player].name)} hält ${eroZaehlt(S.player)} von ${activeCount()} Orten. Diese Epoche gehört dir.</p><p class="note">Spiel weiter: Die nächste Epoche bringt neues Land und neue Gegner.</p>`,[{label:'Weiterspielen',cls:'primary'}]);}

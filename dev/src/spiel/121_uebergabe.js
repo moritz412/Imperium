@@ -78,7 +78,7 @@ function uebRunde(){for(const key of Object.keys(S.sieges||{})){const ti=+key,s=
       const k=n>=.72?'ohne':n>=.6?'tribut':'abzug';if(n>=UEB.abzug.ab+uebMiss(a.f)&&Math.random()<.17)frage('stadt',k);}
     else if(hd){if(n>=.4&&Math.random()<.17)frage('heer',n<.55?'abzug':n<.68?'tribut':'ohne');}
     else if(Math.random()<.07){const k=n<.6?'abzug':S.fac[a.f].gold<300?'tribut':'ohne';if(uebNimmtVerteidiger(ti,k)&&uebNimmtBelagerer(ti,k)){s.ueb=2;uebergeben(ti,k,genFx(a,'cruel')>0&&Math.random()<.1);}}}}
-{const _r=siegeRound;siegeRound=function(){const r=_r.apply(this,arguments);try{if(ausAn())uebRunde();}catch(e){console.warn('Übergabe',e);}return r;};}
+{NACH_BELAGERUNG.push(()=>{try{if(ausAn())uebRunde();}catch(e){console.warn('Übergabe',e);}});}
 {const _o=lOrt;lOrt=function(pi){let h=_o.apply(this,arguments);try{if(S.prov[pi].owner===S.player&&uebDarf(pi))h=h.replace('<div class="lsym">','<div class="lsym">'+lSym('uebergabe','Übergabe','uebergabe'));}catch(e){console.warn('Übergabe',e);}return h;};}
 {const _h=lHeer;lHeer=function(a){let h=_h.apply(this,arguments);try{if(a.f===S.player&&a.st==='belagern'&&uebDarf(a.sieg)){const i=h.indexOf('data-lt="sturm"'),j=i<0?-1:h.indexOf('</button>',i);if(j>0)h=h.slice(0,j+9)+lSym('uebergabe','Übergabe','uebergabe')+h.slice(j+9);}}catch(e){console.warn('Übergabe',e);}return h;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt="uebergabe"]');if(!b)return;e.stopPropagation();e.preventDefault();AUDIO.sfx('click');

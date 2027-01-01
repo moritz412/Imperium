@@ -115,8 +115,8 @@ function meerZeigen(){MEER_W=0;if(!S||!S.momQ||!S.momQ.length||S.over)return;if(
   else if(q.k==='strom')z('flusshandel','ev_haendler',q.t,q.s);
   else meerZeigen();}
 function meerMelden(){if(!MEER_W&&S&&S.momQ&&S.momQ.length)MEER_W=setTimeout(meerZeigen,600);}
-{const _r=refresh;refresh=function(){const r=_r.apply(this,arguments);try{meerMelden();}catch(e){}return r;};}
-{const _a=afterAction;afterAction=function(){const r=_a.apply(this,arguments);try{meerMelden();}catch(e){}return r;};}
+{NACH_BILD.push(()=>{try{meerMelden();}catch(e){}});}
+{NACH_ZUG.push(()=>{try{meerMelden();}catch(e){}});}
 setTimeout(()=>{try{pkLoad('pk_see');}catch(e){}},12000);
 
 /* ---------- Befehl: Welches Meer soll die Flotte halten? ---------- */

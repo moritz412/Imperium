@@ -418,9 +418,9 @@ scene.fog=new THREE.Fog(HOR,FOG_N,FOG_F);renderer.setClearColor(HOR);
    SONK_BODEN: immer Boden · SONK_V: je Ecke gelesen (Höhe über dem Fuß) · SONK_BAUM: nur Geländeschatten. Teil 2 (Backen): „SONNE“ ---- */
 const SKX=HX+36,SKZ=HZ+30,SKF=bildAn('eck')&&BILD_STUFE!=='mittel'&&!KNAPP?2:1,SKRT=SONNE_AN?new THREE.WebGLRenderTarget(768*SKF,640*SKF,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}):null,USK={value:SKRT?SKRT.texture:null},USKP={value:new THREE.Vector4(0,1,0,0)};
 const LFB0=THREE.ShaderChunk._lfb0||(THREE.ShaderChunk._lfb0=[THREE.ShaderChunk.lights_fragment_begin,THREE.ShaderChunk.shadowmask_pars_fragment,THREE.ShaderChunk.aomap_fragment]);
-const UWOLK={value:new THREE.Vector4()};UWOLK.value.clone=()=>UWOLK.value;
+const UWOLK={value:new THREE.Vector4()};UWOLK.value.clone=selbstKlon;
 if(SONNE_AN){
-  const f=x=>x.toFixed(6),st=HINT?.75:NACHT?.85:DECK>=1?.6:DECK>.3?.8:1,C=THREE.ShaderChunk;USKP.value.clone=()=>USKP.value;SKRT.texture.clone=()=>SKRT.texture;
+  const f=x=>x.toFixed(6),st=HINT?.75:NACHT?.85:DECK>=1?.6:DECK>.3?.8:1,C=THREE.ShaderChunk;USKP.value.clone=SKRT.texture.clone=selbstKlon;
   C.fog_pars_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\nuniform sampler2D uSonK;varying vec3 vSonK;\n#ifdef USE_INSTANCING\n#define SONFUSS instanceMatrix[3].y\n#else\n#define SONFUSS sonW.y\n#endif\n#endif';
   C.fog_vertex+='\n#if defined(USE_FOG)&&defined(SONK_V)\n{vec3 sonW=(vec4(mvPosition.xyz-viewMatrix[3].xyz,0.)*viewMatrix).xyz;vSonK=texture2D(uSonK,(sonW.xz-vec2('+f(SD.x/SD.y)+','+f(SD.z/SD.y)+')*(SONK_V))*vec2('+f(.5/SKX)+','+f(.5/SKZ)+')+.5).rgb;}\n#endif';
   // ziehende Wolkenschatten: nur die Sonne, gerechnet aus Wellen (kein Bild, kein Zugriff); Stärke und Zeit in uWolk

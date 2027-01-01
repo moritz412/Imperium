@@ -35,7 +35,7 @@ function landRunde(){if(!landAn()||!S.land)return;const f=S.player;for(const reg
 {const _e=epSysRound;epSysRound=function(){const r=_e.apply(this,arguments);try{landRunde();}catch(e){console.warn('Landesausbau',e);}return r;};}
 const landWirk=(pi,a)=>{const P=S&&S.prov[pi];if(!P||P.owner!==S.player||!S.land)return 0;const X=S.land[PROV_DEF[pi].reg];return X&&X.f===P.owner&&X.a===a&&landAn()?X.st:0;};
 {const _p=provIncome;provIncome=function(pi){const v=_p(pi);if(!(v>0)||!S.land||S.prov[pi].owner!==S.player)return v;const s=.04*landWirk(pi,'handel')+.02*landWirk(pi,'werk');return s?Math.round(v*(1+s)*10)/10:v;};}
-{const _o=orderParts;orderParts=function(pi){const L=_o(pi),s=landWirk(pi,'kult');if(s)L.push([landName('kult'),.5*s]);return L;};}
+{NACH_ORDNUNG.push((pi,L)=>{const s=landWirk(pi,'kult');if(s)L.push([landName('kult'),.5*s]);});}
 {const _g=garMax;garMax=function(pi){const s=landWirk(pi,'grenz');return s?Math.round(_g(pi)*(1+.12*s)):_g(pi);};}
 {const _c=recruitCost;recruitCost=function(f,pi){const v=_c.apply(this,arguments),s=f===S.player?landWirk(pi,'grenz'):0;return s?Math.round(v*(1-.04*s)):v;};}
 // Was passt zum Land? Ein Grund in Worten

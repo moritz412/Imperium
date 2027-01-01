@@ -2,6 +2,9 @@
 /* Schlachtkern: eine Fassung für die Testseite (dev/proto/schlacht_spiel.html) und das Hauptspiel (imperium.html, Abschnitt ESCH-KERN).
    Aufruf schlachtKern(OPT): OPT.root Wurzelelement (#esch) · OPT.renderer/OPT.canvas gemeinsamer Renderer (sonst eigener) · OPT.extern Hauptschleife von außen (api.schleife)
    · OPT.assets/img Pfade · OPT.onEnde(ergebnis) Hauptspiel-Modus · OPT.bdiff Schwierigkeit 0..3 (fehlt: alte Testwerte) · OPT.limit/zeitSieg Zeitgrenze (bei ruhigem Tempo länger) · OPT.tempo 'ruhig'|'zuegig' · OPT.punkt Eroberungspunkt {seite:Verteidiger,x,z,r,zeit} · OPT.farben Wappenfarben · OPT.ton Lautstärke aus dem Spiel */
+/* Für geteilte Uniformen: bewusst außerhalb der Schlacht. Übersetzt die Karte während einer Schlacht ein Material, behält sie diese Werte –
+   eine Funktion aus der Schlacht hielte dann die ganze beendete Schlacht im Speicher (rund 80 MB). */
+function selbstKlon(){return this;}
 function schlachtKern(OPT){
 'use strict';
 OPT=OPT||{};

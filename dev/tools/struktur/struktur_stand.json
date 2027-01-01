@@ -1,10 +1,10 @@
 {
- "spiel_mb": 8.0,
+ "spiel_mb": 8,
  "spiel_gepackt_mb": 2.85,
  "teile_ueber_90kb": 10,
- "groesster_teil_kb": 177,
- "zeilen_ueber_500": 922,
- "erweiterungen": 371,
- "laengste_kette": 11,
+ "groesster_teil_kb": 164,
+ "zeilen_ueber_500": 900,
+ "erweiterungen": 370,
+ "laengste_kette": 9,
  "unbenutzte_funktionen": 9
 }
