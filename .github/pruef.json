@@ -1,0 +1,1 @@
+[{"n": "rom", "c": "PRE=e4rom FORSCH=1 node -r ./cloud.js epoche4_t.js"}, {"n": "rhom", "c": "V1=ostrom V2=byzanz V3=rhomaeer PRE=e4rhom NUR=bilder node -r ./cloud.js epoche4_t.js"}, {"n": "ital", "c": "V1=westrom V2=kirchenstaat V3=italien_staaten V4=italien PRE=e4ital NUR=bilder node -r ./cloud.js epoche4_t.js"}]
