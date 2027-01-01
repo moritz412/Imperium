@@ -1,0 +1,1 @@
+[{"n": "rom", "c": "PRE=e3rom node -r ./cloud.js epoche3_t.js"}, {"n": "byz", "c": "V1=ostrom V2=byzanz V3=rhomaeer PRE=e3byz node -r ./cloud.js epoche3_t.js"}, {"n": "kirche", "c": "V1=westrom V2=kirchenstaat PRE=e3kirche node -r ./cloud.js epoche3_t.js"}, {"n": "siz", "c": "V1=westrom V2=sizilien_kgr PRE=e3siz NUR=regeln node -r ./cloud.js epoche3_t.js"}]
