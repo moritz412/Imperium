@@ -24,9 +24,8 @@
 
 ## Gerade in Arbeit (Stand 1.1., 00:30, online v538)
 - **Nur EINE Sitzung arbeitet am Spiel** (Moritz, 31.12., 23:27: „nicht unabhängig voneinander doppelarbeiten“). Das ist die Sitzung session_0126FgW6vSqHDHLcnyTPzJgP, die auf main veröffentlicht. Der Zweig `claude/project-thread-xb91pl` ist mit v538 vollständig enthalten: Wer von dort hier liest, beginnt bitte nichts Neues, sondern fragt Moritz. Vor jeder Veröffentlichung `git ls-remote origin` prüfen.
-- **Mittelalter-Prüfung für Rom und Byzanz** (Zweig `mareich`): Titel, Namen, Ämter, Gesichter, Kapitel, Mauern, Truppenbalance.
-- **Kniffe im Kampf für Frankreich und England** (Zweig `freng`, `004d_volkkniffe.js`): Pfähle der Langbogenschützen, Zugfeuer, Ordonnanz, Angriffskolonne.
-- Danach: Prüfung des Wechsels in die Frühe Neuzeit nach demselben Muster, Italien und Iberien.
+- **Napoleonische Zeit durchsehen** (Zweig `napreich`), gleiches Muster wie `befund_epoche1.md` bis `befund_epoche3.md`.
+- **Struktur, Speicher und Ladezeit** nach den vielen neuen Teilen (Zweig `schlank`), v533 gegen v542.
 
 ## Online, aber mit offenen Punkten
 - **Völkerwanderung (v534, v535)**: doppelte Landmauer Konstantinopels, germanische Holzstadt gleicht der keltischen, Wirtschaftskrise fehlt. Befunde `docs/befund_epoche1.md`, `docs/befund_epoche1_schlacht.md`.
@@ -39,6 +38,9 @@
 - **Fehlende Gemälde Völkerwanderung (PC)**: Rom um 400 mit Basilika und Aurelianischer Mauer, Taufe in früher Basilika, zwei bis drei Männer mit Chlamys und Diadem.
 - **Bresche und Lagerwall (v537)**: gerade Kante links am Mauerfuß, fleckige Steine, Aufgang wirkt wie Sandfleck. Höhenburg und Ringburg dauern Computer gegen Computer teils über 900 s. Scheinflucht bringt kaum Vorteil.
 - **personen_t**: Hofteil allein grün (12 von 12), nach den anderen Teilen im selben Lauf bricht er ab; Rivalen-Szene hängt vom Zufall ab.
+- **Mittelalter und Frühe Neuzeit (v539 bis v542)**: Balance außerhalb des Ziels: HRR gegen Mongolen 17 %, Rom gegen Seldschuken 33, Bulgaren 75, Venedig 72, Frankreich 33, Rhomäer gegen Osmanen 38. Griechische Städte sehen in der Neuzeit deutsch aus. Vorschlag: Vormauer und gemauerter Graben für Konstantinopel, Kreuzkuppelkirchen.
+- **Europas Städte**: Frankreich, England, Italien, Iberien, Al-Andalus, Norddeutschland, Polen/Ungarn/Böhmen, Russland, Skandinavien fertig (v534 bis v542). Offen: Balkan und Griechenland, Osmanen, danach Asien.
+- **Fehlende Gemälde Mittelalter und Neuzeit**: Listen in `docs/befund_epoche2.md` und `docs/befund_epoche3.md`.
 - **Veraltete Tests** (schon vor v534 rot, Spiel in Ordnung oder ungeklärt): epochen_t (UHR), epochenregeln_t (Verwaltungsgrenze zählt Besetztes halb), epochenregeln2_t, kapitel_t.
 
 ## Als Nächstes
