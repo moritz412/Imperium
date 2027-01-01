@@ -125,6 +125,7 @@ Erledigt mit v474: Handel zwischen Kontinenten, Amerika vor 1492, mehr Geschicht
 - Besondere Orte: Flut, abziehendes Lager, Vorhof als Falle: Ideen aus der Recherche zu Südostasien, der Steppe und China.
 
 ## Zuletzt erledigt
+- **v542 (erledigt):** Fruehe Neuzeit, Osten und Norden
 - **v541 (erledigt):** Bankrott
 - **v540 (erledigt):** Italien, Iberien
 - **v540 (erledigt):** Italien, Iberien, Ungarn
