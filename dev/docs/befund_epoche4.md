@@ -36,8 +36,8 @@ Nur Werte geändert, keine neuen Verhaltensregeln. Alte Spießhaufen brachen im 
 |---|---|---|---|---|---|---|
 | Rom – Frankreich | 28 % | 58 % | | Rom – Osmanen | 50 % | 58 % |
 | Rom – Preußen | 28 % | 47 % (64) | | Rhomäer – Osmanen | 41 % | 54 % |
-| Rom – Großbritannien | 34 % | @BRIT | | Frankreich – Österreich | 53 % | 54 % |
-| Rom – Russland | 50 % | @RUSS | | Frankreich – Großbritannien | 56 % | @FB |
+| Rom – Großbritannien | 34 % | 42 % (64) | | Frankreich – Österreich | 53 % | 54 % |
+| Rom – Russland | 50 % | 55 % (64) | | Frankreich – Großbritannien | 56 % | 53 % (64) |
 | Rom – Österreich | 13 % | 31 % | | Italien – Österreich | 9 % | 38 % |
 
 Offen: Österreich bleibt gegen Rom und Italien zu stark. Schwächere Werte (× 0,87 auf 0,83) änderten kaum etwas, es liegt an seinen zwei schweren Reitertrupps.
