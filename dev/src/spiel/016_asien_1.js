@@ -160,7 +160,7 @@ function checkEpoch(){
   const cap=yearCapHit();if(cap&&S.epCapT==null)S.epCapT=S.turn;if(!cap)S.epCapT=null;
   const cond=(S.turn>=I.min&&(I.wende||half))||cap,human=!S.mp&&alive(S.player);
   if(S.turn>=I.max||(cap&&S.turn>=S.epCapT+3)||(cond&&(!human||S.epGo))){S.epGo=false;S.epReady=false;S.epCapT=null;doEpoch();try{GATE_E=S.epoch;mapGate(true);}catch(e){}return;}
-  if(cond&&human&&!S.epReady){S.epReady=true;addLog(cap?`Das Zeitalter ${EPOCHS[I.e].gen} neigt sich dem Ende: Du kannst das Zeitalter ${EPOCHS[I.e+1].gen} jetzt ausrufen. Spätestens in Runde ${S.epCapT+3} beginnt es von selbst.`:`Eine neue Zeit kann beginnen: Du kannst das Zeitalter ${EPOCHS[I.e+1].gen} ausrufen. Spätestens in Runde ${I.max} beginnt es von selbst.`,true,'good');}
+  if(cond&&human&&!S.epReady){S.epReady=true;addLog(cap?`Das Zeitalter ${zaGen(I.e)} neigt sich dem Ende: Du kannst das Zeitalter ${zaGen(I.e+1)} jetzt ausrufen. Spätestens in Runde ${S.epCapT+3} beginnt es von selbst.`:`Eine neue Zeit kann beginnen: Du kannst das Zeitalter ${zaGen(I.e+1)} ausrufen. Spätestens in Runde ${I.max} beginnt es von selbst.`,true,'good');}
 }
 // Volkswechsel des Spielers beim Epochenwechsel: neues Herrscherhaus; bei anderem Kulturkreis kulturpassende Namen und – wenn die Untertanen mehrheitlich so glauben – der Glaube des neuen Volkes
 function peopleSwitch(f,c0){const F=S.fac[f],D=F&&F.dyn;if(!F)return;let c1=null;try{c1=facCul(f);}catch(e){}

@@ -8,6 +8,7 @@ const napFrei=()=>spFrei()&&ep()===4;
  const gr=Q('Alexandros,Konstantinos,Dimitrios,Ioannis,Nikolaos,Michail,Grigorios,Theodoros,Emmanouil,Andreas,Panagiotis','Ypsilantis,Mavrokordatos,Kantakouzinos,Kallergis,Soutsos,Karatzas,Mourouzis,Palaiologos,Laskaris,Notaras',
   'Konstantinos,Alexandros,Michail,Ioannis,Andronikos,Manouil,Theodoros','Manto,Laskarina,Eleni,Sofia,Ralou,Maria,Anna,Zoe');
  for(const k of['rom','westrom'])vor(k,rom);for(const k of['ostrom','byzanz','rhomaeer'])vor(k,gr);
+ {const q=(VN.italien||[]).find(x=>x.e[0]<=4&&x.e[1]>=4);if(q)vor('italien_staaten',Object.assign({},q,{e:[4,4],frei:1}));}
  {const q=(VN.neapel||[]).find(x=>x.e[0]<=4&&x.e[1]>=4);if(q)vor('sizilien_kgr',Object.assign({},q,{e:[4,4],frei:1}));}
  HAUS.rom[4]=HAUS.westrom[4]=['Colonna','Borghese','Chigi','Rospigliosi'];HAUS.sizilien_kgr[4]=['Bourbon-Sizilien','Ventimiglia'];HAUS.frankreich_nz[4]=['Bourbon','Orléans'];if(HAUS.frankreich)HAUS.frankreich[4]=HAUS.frankreich_nz[4];}
 /* Titel wie in 033g: [Titel, Reichsform, Zusatz, ab Rang]. Wer einen eigenen Thron hat, heißt nicht „König von Italien und Maghreb“ */
@@ -38,6 +39,6 @@ function staatsformNap(f){if(!napFrei())return null;const p=facPid(f),c=facCul(f
   if(X[p]&&!fremdCul(f))return X[p];return KOPF_EU.has(c)?'Monarchie mit Ministern':weltForm(c);}
 /* Gesichter: Kleidung von 1780 bis 1821; Barett, Halskrause und Pelzkragen der Renaissance bleiben draußen */
 const NAP_W=['gp_e4_0','gp_e4_1'],NAP_KOPF={latein:['vm_latein_n1',...NAP_W,'vm_britisch_n1'],iberisch:['vm_latein_n1',...NAP_W,'vm_britisch_n1'],griechisch:['vm_griechisch_n1','vm_kaukasisch_n1',...NAP_W],keltisch:[...NAP_W,'vm_latein_n1','vm_britisch_n1'],
- germanisch:[...NAP_W,'vm_germanisch_n1','vm_britisch_n1'],britisch:['vm_britisch_n1',...NAP_W,'vm_germanisch_n1'],nordisch:['vm_nordisch_n1',...NAP_W,'vm_germanisch_n1'],slawisch:['vm_slawisch_n1',...NAP_W,'vm_germanisch_n1']};
-const NAP_ERS_=['vm_britisch_n1','vm_latein_n1','vm_germanisch_n1','hof_berater_eu_nz','vm_nordisch_n1',...NAP_W,'vm_griechisch_n1','hof_statthalter_eu_nz','vm_keltisch_n1'],NAP_ERSATZ=Object.fromEntries(Object.keys(NAP_KOPF).map(k=>[k,NAP_ERS_]));
+ germanisch:[...NAP_W,'vm_latein_n1','vm_britisch_n1'],britisch:['vm_britisch_n1',...NAP_W,'vm_latein_n1'],nordisch:['vm_britisch_n1',...NAP_W,'vm_latein_n1'],slawisch:['vm_slawisch_n1',...NAP_W,'vm_latein_n1']};
+const NAP_ERS_=['vm_britisch_n1','vm_latein_n1','hof_berater_eu_nz',...NAP_W,'vm_griechisch_n1','hof_statthalter_eu_nz','vm_keltisch_n1','vm_nordisch_n1','vm_germanisch_n1']/* die letzten beiden tragen Hüte späterer Zeit */,NAP_ERSATZ=Object.fromEntries(Object.keys(NAP_KOPF).map(k=>[k,NAP_ERS_]));
 NAP_ERSATZ.griechisch=['hof_berater_orient','vm_kaukasisch_m1','vm_latein_n1','hof_berater_eu_nz','vm_slawisch_n1','vm_britisch_n1'];NAP_ERSATZ.slawisch=['vm_kaukasisch_n1',...NAP_ERS_];

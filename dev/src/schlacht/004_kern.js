@@ -197,11 +197,11 @@ function abgleichMa(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGL
    mut: wer ohne Feuerwaffen in die neue Zeit geht, traut sich weniger zu · bogen, pmut: Pfeile gegen Brustpanzer, Schaden und Schrecken (der Schrecken war der stärkste Hebel) · moral, nachl: Musketen erschüttern, Drill lädt schneller
    alt: Nahkampfwerte alter Ausrüstung Messung: dev/docs/befund_epoche3.md */
 const NZ_WERT={mut:5,bogen:.4,pmut:.5,moral:2.2,nachl:.7,alt:.95};
-const ABGLEICH_NZ=[[/^osman/,.79],[/^(rom|westrom)$/,1.06],[/^(rhomaeer|byzanz|ostrom)/,1.08],[/^frankreich/,.94],[/^venedig/,1.02],[/^kastil/,.97]];
+const ABGLEICH_NZ=[[/^osman/,.79],[/^(rom|westrom)$/,1.06],[/^(rhomaeer|byzanz|ostrom)/,1.08],[/^frankreich/,.94],[/^venedig/,1.06],[/^kastil/,.97]];
 function abgleichNz(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NZ)if(r.test(s))return k;return 1;}
 /* Napoleonische Zeit (01.01.2027), behutsam: alt = Truppen mit Ausrüstung der Frühen Neuzeit etwas zäher (vorher verlor das gleich teure alte Heer 88 bis 100 %), dazu ein Faktor je Volk. Messung: dev/docs/befund_epoche4.md */
-const NAP_WERT={alt:1.1,mut:4};
-const ABGLEICH_NAP=[[/^(oesterreich|habsburg)/,.9],[/^preuss/,.94],[/^(frankreich|frankrep)/,.95],[/^(grossbrit|england)/,.96],[/^italien/,1.04]];
+const NAP_WERT={alt:1.1,mut:4,feuer:.6};
+const ABGLEICH_NAP=[[/^(oesterreich|habsburg)/,.83],[/^preuss/,.91],[/^(frankreich|frankrep)/,.95],[/^(grossbrit|england)/,.96],[/^italien/,1.04]];
 function abgleichNap(e){const s=String(e.stamm||e.volk||'');for(const[r,k]of ABGLEICH_NAP)if(r.test(s))return k;return 1;}
 function schlachtEinheit(e){
   const D=KAMP;if(!D)throw new Error('Kampagnendaten nicht geladen');
