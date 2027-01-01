@@ -1,0 +1,39 @@
+PASS Hauswahl: it, es, al bekommen eigene Häuser  ["sued","it","es","al"]
+PASS Grundrisse (Trefferflächen) gleich wie ohne Volk  [113,113,113,113]
+PASS Vorwerktürme nur in Al-Andalus, zwei Stück, mit Trefferfläche  [2,2,0]
+PASS it: niemand steckt in Häusern  [0,473]
+PASS it: Weg von jedem Tor zum Markt frei  [3,3]
+PASS it: Zeichenaufrufe höchstens wie die größere der bisherigen Städte  {"it":{"auf":137,"mb":411.1,"tri":603325},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS it: Grafikspeicher höchstens wie antike Stadt oder 5 MB über der Mittelalterstadt  {"it":{"auf":137,"mb":411.1,"tri":603325},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS es: niemand steckt in Häusern  [0,473]
+PASS es: Weg von jedem Tor zum Markt frei  [3,3]
+PASS es: Zeichenaufrufe höchstens wie die größere der bisherigen Städte  {"es":{"auf":137,"mb":409.3,"tri":580263},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS es: Grafikspeicher höchstens wie antike Stadt oder 5 MB über der Mittelalterstadt  {"es":{"auf":137,"mb":409.3,"tri":580263},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS al: niemand steckt in Häusern  [0,473]
+PASS al: Weg von jedem Tor zum Markt frei  [3,3]
+PASS al: Zeichenaufrufe höchstens wie die größere der bisherigen Städte  {"al":{"auf":137,"mb":411.1,"tri":602949},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS al: Grafikspeicher höchstens wie antike Stadt oder 5 MB über der Mittelalterstadt  {"al":{"auf":137,"mb":411.1,"tri":602949},"antik":{"auf":136,"mb":393.9,"tri":467261},"ohne":{"auf":141,"mb":409.8,"tri":598983}}
+PASS Epoche 3 it: eigene Häuser, Grundrisse gleich  ["it",null]
+PASS Epoche 3 it: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 it: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"it":{"auf":121,"mb":375.7,"tri":495690}}
+PASS Epoche 3 es: eigene Häuser, Grundrisse gleich  ["es",null]
+PASS Epoche 3 es: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 es: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"es":{"auf":121,"mb":376.9,"tri":496078}}
+PASS Epoche 3 al: eigene Häuser, Grundrisse gleich  ["al",null]
+PASS Epoche 3 al: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 al: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"al":{"auf":122,"mb":375.5,"tri":497770}}
+PASS Epoche 4 it: eigene Häuser, Grundrisse gleich  ["it",null]
+PASS Epoche 4 it: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 it: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"it":{"auf":122,"mb":376,"tri":491652}}
+PASS Epoche 4 es: eigene Häuser, Grundrisse gleich  ["es",null]
+PASS Epoche 4 es: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 es: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"es":{"auf":122,"mb":377.3,"tri":491970}}
+PASS Epoche 4 al: eigene Häuser, Grundrisse gleich  ["al",null]
+PASS Epoche 4 al: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 al: höchstens 5 MB mehr als ohne Volk  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"al":{"auf":122,"mb":375.6,"tri":494142}}
+PASS Kampagne: Italien, Iberien, Al-Andalus im Mittelalter; Frankreich bleibt  {"venedig":"it","toskana":"it","kirchenstaat":"it","kastilien":"es","aragon":"es","portugal":"es","granada":"al","almohaden":"al","frankreich":"fr","rom":null}
+PASS Kampagne: nicht in der Antike, auch in der Neuzeit  {"m":{"venedig":"it","toskana":"it","kirchenstaat":"it","kastilien":"es","aragon":"es","portugal":"es","granada":"al","almohaden":"al","frankreich":"fr","rom":null},"a":{"venedig":null,"toskana":null,"kirchenstaat":null,"kastilien":null,"aragon":null,"portugal":null,"granada":null,"almohaden":null,"frankreich":null,"rom":null},"n":{"venedig":"it","toskana":"it","kirchenstaat":"it","kastilien":"es","aragon":"es","portugal":"es","granada":"al","almohaden":"al","frankreich":"fr","rom":null}}
+NICHT GEPRÜFT  Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+ITALIB 36/36
+ENDE 0 nach 844 s

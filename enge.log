@@ -1,0 +1,11 @@
+PASS Antike Rom Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":23,"mann":759,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Mittelalter Stufe 3: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":24,"mann":792,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS China Mittelalter Stufe 2: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":25,"mann":825,"schwebt":0,"imStein":4,"blick":0,"arg":[[6,0,2,-0.6,0],[-11,0,1,-0.6,0],[4,0,1,-0.6,0]]}
+PASS Holz Stufe 1: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":18,"mann":594,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Höhenburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":11,"mann":363,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Ringburg: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":14,"mann":462,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+PASS Alcázar: auf jedem Mauerabschnitt stehen alle auf dem Gang  {"n":8,"mann":264,"schwebt":0,"imStein":0,"blick":0,"arg":[]}
+FEHLER []
+8/8
+ENDE 0 nach 137 s

@@ -1,0 +1,38 @@
+PASS Epoche 2: eigene Häuser  ["nb","po","ru","sk"]
+PASS Epoche 2: Grundrisse (Trefferflächen) gleich wie ohne Volk  [113,113,113,113,113]
+PASS Barbakane nur bei po, mit Trefferfläche  [22,0]
+PASS Epoche 2 nb: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 2 nb: von außen zum Tor wie ohne Volk (geradeaus und schräg)  [[[true,true,true],[true,true,true],[true,true,true]],[[true,true,true],[true,true,true],[true,true,true]]]
+PASS Epoche 2 nb: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":141,"mb":409.8,"tri":598983},"nb":{"auf":137,"mb":412.8,"tri":590469}}
+PASS Epoche 2 po: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 2 po: von außen zum Tor wie ohne Volk (geradeaus und schräg)  [[[true,true,true],[true,true,true],[true,true,true]],[[true,true,true],[true,true,true],[true,true,true]]]
+PASS Epoche 2 po: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":141,"mb":409.8,"tri":598983},"po":{"auf":137,"mb":412.7,"tri":604419}}
+PASS Epoche 2 ru: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 2 ru: von außen zum Tor wie ohne Volk (geradeaus und schräg)  [[[true,true,true],[true,true,true],[true,true,true]],[[true,true,true],[true,true,true],[true,true,true]]]
+PASS Epoche 2 ru: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":141,"mb":409.8,"tri":598983},"ru":{"auf":137,"mb":406.5,"tri":540397}}
+PASS Epoche 2 sk: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 2 sk: von außen zum Tor wie ohne Volk (geradeaus und schräg)  [[[true,true,true],[true,true,true],[true,true,true]],[[true,true,true],[true,true,true],[true,true,true]]]
+PASS Epoche 2 sk: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":141,"mb":409.8,"tri":598983},"sk":{"auf":137,"mb":412.6,"tri":599017}}
+PASS Epoche 3: eigene Häuser  ["po","ru","sk"]
+PASS Epoche 3: Grundrisse (Trefferflächen) gleich wie ohne Volk  [79,79,79,79]
+PASS Epoche 3 po: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 po: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"po":{"auf":121,"mb":376.2,"tri":494692}}
+PASS Epoche 3 ru: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 ru: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"ru":{"auf":121,"mb":376.8,"tri":497878}}
+PASS Epoche 3 sk: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 3 sk: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":373.8,"tri":538000},"sk":{"auf":121,"mb":375.4,"tri":487162}}
+PASS Epoche 4: eigene Häuser  ["po","ru","sk"]
+PASS Epoche 4: Grundrisse (Trefferflächen) gleich wie ohne Volk  [78,78,78,78]
+PASS Epoche 4 po: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 po: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"po":{"auf":122,"mb":376.7,"tri":489548}}
+PASS Epoche 4 ru: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 ru: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"ru":{"auf":122,"mb":377.2,"tri":493888}}
+PASS Epoche 4 sk: niemand in Häusern, Wege vom Tor zum Markt frei  [0,473,3,3]
+PASS Epoche 4 sk: höchstens 5 MB mehr (Aufrufe, MB, Dreiecke)  {"ohne":{"auf":112,"mb":374.1,"tri":539532},"sk":{"auf":122,"mb":375.9,"tri":483202}}
+PASS Kampagne: po, ru, sk nach dem Volk; Frankreich und Spanien wie bisher  {"polen":"po","ungarn":"po","kiewer_rus":"ru","moskau_gf":"ru","russland":"ru","daenemark":"sk","schweden":"sk","wikinger":"sk","preussen":null,"brandenburg":null,"frankreich":"fr","kastilien":"es","rom":null}
+PASS Kampagne: nicht in der Antike, auch zur Zeit Napoleons  {"polen":"po","ungarn":"po","kiewer_rus":"ru","moskau_gf":"ru","russland":"ru","daenemark":"sk","schweden":"sk","wikinger":"sk","preussen":null,"brandenburg":null,"frankreich":"fr","kastilien":"es","rom":null}
+PASS Deutsche Länder: im Norden Backstein, sonst beim Fachwerk  {"pannonien":["fachwerk",47.6],"noricum":["fachwerk",46.9],"raetien":["fachwerk",47],"helvetier":["fachwerk",46.9],"treverer":["fachwerk",49.7],"ubier":["fachwerk",50.8],"chatten":["fachwerk",51.1],"cherusker":["nb",52.2],"friesen":["nb",52.9],"sugambrer":["fachwerk",51.7],"suebi":["fachwerk",48.6],"vindeliker":["fachwerk",48.7],"hermunduren":["fachwerk",50.4],"chauken":["nb",53.2],"boier":["fachwerk",49.9],"quaden":["fachwerk",49.3],"semnonen":["nb",52.6],"langobarden_g":["nb",53.3],"angeln":["nb",54.6],"rugier":["nb",53.7],"lugier":["fachwerk",51.1],"hermionen":["fachwerk",51.3],"skane":["nb",55.9],"nordalbingien":["nb",53.8],"seeland":["nb",55.5]}
+NICHT GEPRÜFT  Bilder je Sekunde, echtes iPad
+PASS Keine Seitenfehler  []
+OSTNORD 35/35
+ENDE 0 nach 1010 s
